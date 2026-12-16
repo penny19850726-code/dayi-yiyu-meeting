@@ -1,0 +1,204 @@
+<!-- ... existing code ... -->
+  <!-- Toast 通知區 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- 刪除與重設防呆確認對話框（避免誤按立即刪除） -->
+  <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-xl p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span id="confirm-delete-badge" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">防呆確認</span>
+            <h3 id="confirm-delete-title" class="text-base font-bold text-slate-900 mt-0.5">確認要執行此項刪除嗎？</h3>
+          </div>
+        </div>
+        <button id="btn-confirm-delete-close" type="button" aria-label="關閉確認視窗" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2.5 text-xs sm:text-sm">
+        <p id="confirm-delete-desc" class="text-slate-600 leading-relaxed">此操作將移除以下項目，請再次核對避免誤按：</p>
+        <div class="p-3.5 rounded-xl bg-gold-50/80 border border-gold-200 space-y-1">
+          <div id="confirm-delete-target-label" class="text-[11px] font-bold text-gold-700">目標項目</div>
+          <div id="confirm-delete-target-summary" class="font-bold text-slate-900 break-words"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+        <button id="btn-cancel-delete" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+          取消
+        </button>
+        <button id="btn-proceed-delete" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-2xs transition cursor-pointer">
+          確認刪除
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主內容容器 -->
+<!-- ... existing code ... -->
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">第一屆制定與修訂管理辦法總覽</h2>
+            <p class="text-xs text-slate-500">彙整 115 年 4 月至 11 月例會通過並公告施行之管理規範</p>
+          </div>
+          <div id="rules-list" class="space-y-2.5 max-h-[68vh] overflow-y-auto pr-1 text-xs"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 新增例會 Modal -->
+<!-- ... existing code ... -->
+    // Modal 開關與刪除防呆確認機制
+    let pendingConfirmAction = null;
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // 跳出防呆確認視窗，顯示目標項目名稱／摘要與明確的「確認刪除／取消」按鈕
+    function requestDeleteConfirmation({
+      badge = '防呆確認',
+      title = '確認要刪除此項目嗎？',
+      description = '請確認目標內容無誤後再執行，避免誤按造成資料遺失。',
+      targetLabel = '目標項目',
+      targetSummary = '',
+      confirmText = '確認刪除',
+      onConfirm
+    }) {
+      pendingConfirmAction = typeof onConfirm === 'function' ? onConfirm : null;
+      document.getElementById('confirm-delete-badge').textContent = badge;
+      document.getElementById('confirm-delete-title').textContent = title;
+      document.getElementById('confirm-delete-desc').textContent = description;
+      document.getElementById('confirm-delete-target-label').textContent = targetLabel;
+      document.getElementById('confirm-delete-target-summary').textContent = targetSummary || '（未命名項目）';
+      document.getElementById('btn-proceed-delete').textContent = confirmText;
+      openModal('modal-confirm-delete');
+    }
+
+    function closeDeleteConfirmModal() {
+      pendingConfirmAction = null;
+      closeModal('modal-confirm-delete');
+    }
+
+    // 綁定所有互動事件
+    function bindAllEvents() {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+      });
+
+      // 綁定防呆確認視窗的取消、關閉與確認刪除按鈕
+      document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteConfirmModal);
+      document.getElementById('btn-confirm-delete-close').addEventListener('click', closeDeleteConfirmModal);
+      document.getElementById('btn-proceed-delete').addEventListener('click', () => {
+        const action = pendingConfirmAction;
+        closeDeleteConfirmModal();
+        if (action) action();
+      });
+      document.getElementById('modal-confirm-delete').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-confirm-delete') closeDeleteConfirmModal();
+      });
+
+      // 切換左側例會場次列表收合／展開（支援按鈕與 Alt+[ 快捷鍵）
+<!-- ... existing code ... -->
+      renderAgendas(session);
+    }
+
+    // 渲染單一例會的討論案清單，刪除前先經過防呆確認
+    function renderAgendas(session) {
+      const container = document.getElementById('agenda-list');
+      container.innerHTML = session.agendas
+        .map(
+          (ag) => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+                <input type="text" data-ag-id="${escapeHtml(ag.id)}" data-field="code" value="${escapeHtml(ag.code)}" class="w-16 px-2 py-1 rounded-lg text-xs font-bold bg-brand-700 text-white text-center" />
+                <input type="text" data-ag-id="${escapeHtml(ag.id)}" data-field="topic" value="${escapeHtml(ag.topic)}" class="flex-1 px-3 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-900 bg-white border border-slate-200 focus:border-brand-500 focus:outline-none" />
+              </div>
+              <button type="button" data-del-ag="${escapeHtml(ag.id)}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer no-print" title="刪除此議案">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">說明與方案內容</label>
+              <textarea rows="2" data-ag-id="${escapeHtml(ag.id)}" data-field="summary" class="w-full p-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 bg-white focus:border-brand-500 focus:outline-none">${escapeHtml(ag.summary)}</textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-brand-800 mb-1">委員會決議結果</label>
+              <textarea rows="2" data-ag-id="${escapeHtml(ag.id)}" data-field="decision" class="w-full p-2.5 rounded-xl text-xs sm:text-sm border border-brand-200 bg-brand-50/40 font-medium text-slate-900 focus:bg-white focus:border-brand-500 focus:outline-none">${escapeHtml(ag.decision)}</textarea>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      container.querySelectorAll('[data-ag-id]').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          const id = e.target.getAttribute('data-ag-id');
+          const field = e.target.getAttribute('data-field');
+          const item = getActiveSession().agendas.find((x) => x.id === id);
+          if (item) {
+            item[field] = e.target.value;
+            saveState(state);
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-del-ag]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-ag');
+          const ses = getActiveSession();
+          const targetAg = ses.agendas.find((x) => x.id === id);
+          requestDeleteConfirmation({
+            badge: '議案刪除防呆',
+            title: '確定要刪除此討論案嗎？',
+            description: '刪除後將移除此議案的說明與決議內容，請確認是否繼續。',
+            targetLabel: `${ses.monthLabel} · 討論議案`,
+            targetSummary: targetAg ? `${targetAg.code || '議案'}｜${targetAg.topic || '未填寫主旨'}` : '討論議案',
+            confirmText: '確認刪除',
+            onConfirm: () => {
+              ses.agendas = ses.agendas.filter((x) => x.id !== id);
+              saveState(state);
+              renderAgendas(ses);
+              lucide.createIcons();
+              showToast('已刪除議案');
+            }
+          });
+        });
+      });
+    }
+// ... existing code ...
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        requestDeleteConfirmation({
+          badge: '系統重設防呆',
+          title: '確定要重設為原始資料嗎？',
+          description: '此操作會將目前瀏覽器中的修改還原為 115 年 03～12 月原始完整資料（建議先按「備份 JSON」留存）。',
+          targetLabel: '重設目標',
+          targetSummary: '大毅一嶼管理委員會系統（115/03～12 例會、合約與 64 筆修繕）',
+          confirmText: '確認重設',
+          onConfirm: () => {
+            state = getInitialData();
+            saveState(state);
+            switchView(currentView);
+            showToast('已還原為 115 年 03～12 月原始完整資料');
+          }
+        });
+      });
+    }
+// ... existing code ...
