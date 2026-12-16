@@ -1,4 +1,12 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>大毅一嶼管理委員會｜例會專用系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -7,28 +15,28 @@
         extend: {
           colors: {
             brand: {
-              50: '#f0f7f6',
-              100: '#d8ebe8',
-              200: '#b3d7d2',
-              300: '#82bab4',
-              400: '#529791',
-              500: '#387b76',
-              600: '#2b625f',
-              700: '#25504f',
-              800: '#214242',
-              900: '#1e3838',
+              50: '#f3f7fa',
+              100: '#e2edf3',
+              200: '#bfd7e4',
+              300: '#92bad0',
+              400: '#5b8fa8',
+              500: '#45768e',
+              600: '#375f74',
+              700: '#2f4e5f',
+              800: '#294250',
+              900: '#223642',
             },
             gold: {
-              50: '#fbf8f1',
-              100: '#f5edd9',
-              200: '#ead8b0',
-              500: '#c4964c',
-              600: '#ad7d39',
-              700: '#8d622c',
+              50: '#fcf9f2',
+              100: '#f7efe0',
+              200: '#eedcb9',
+              500: '#c89b54',
+              600: '#b1813b',
+              700: '#8f642b',
             }
           },
           fontFamily: {
-            sans: ['"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'system-ui', 'sans-serif'],
+            sans: ['"Noto Sans TC"', '"Inter"', '"PingFang TC"', '"Microsoft JhengHei"', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -36,7 +44,7 @@
   </script>
   <style>
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
@@ -48,64 +56,64 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
-  <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs no-print">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-100 selection:text-slate-900 overflow-x-hidden">
+  <!-- 單一俐落頂部導覽列（無多餘浮動或重疊文字） -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs no-print">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-        <!-- 品牌識別 -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-brand-800 text-gold-200 flex items-center justify-center shadow-sm font-bold text-base tracking-wider border border-brand-700">
+        <!-- 浮島品牌識別（暖沙金＋天光藍） -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-brand-700 to-brand-500 text-gold-100 flex items-center justify-center shadow-xs font-bold text-sm tracking-wider border border-gold-200/60">
             一嶼
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">大毅一嶼管理委員會｜例會專用系統</h1>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gold-50 text-gold-700 border border-gold-200">
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight whitespace-nowrap">大毅一嶼管理委員會｜例會專用系統</h1>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-50 text-gold-700 border border-gold-200 whitespace-nowrap shrink-0">
                 ONE ISLAND · 87戶純住宅
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-500">台中市北屯區豐樂北二路77號 · 第一屆管委會（115/03 ~ 115/12 例會＆二屆區權會籌備）</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 truncate">台中市北屯區豐樂北二路77號 · 第一屆管委會（115/03 ~ 115/12 例會＆二屆區權會籌備）</p>
           </div>
         </div>
 
         <!-- 主分頁導覽 -->
         <nav class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
-          <button type="button" data-view="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-brand-700 text-white shadow-2xs flex items-center gap-1.5">
-            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <button type="button" data-view="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-brand-600 text-white shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
             <span>總覽儀表板</span>
           </button>
-          <button type="button" data-view="meetings" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-white flex items-center gap-1.5">
-            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <button type="button" data-view="meetings" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-white flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
             <span>歷次例會紀錄 (03~12月)</span>
           </button>
-          <button type="button" data-view="contracts" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-white flex items-center gap-1.5">
-            <i data-lucide="file-clock" class="w-4 h-4"></i>
+          <button type="button" data-view="contracts" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-white flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <i data-lucide="file-clock" class="w-4 h-4 shrink-0"></i>
             <span>廠商合約＆保固預警</span>
           </button>
-          <button type="button" data-view="defects" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-white flex items-center gap-1.5">
-            <i data-lucide="wrench" class="w-4 h-4"></i>
+          <button type="button" data-view="defects" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-white flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <i data-lucide="wrench" class="w-4 h-4 shrink-0"></i>
             <span>公設異常修繕看板</span>
           </button>
-          <button type="button" data-view="owners" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-white flex items-center gap-1.5">
-            <i data-lucide="scale" class="w-4 h-4"></i>
+          <button type="button" data-view="owners" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-white flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <i data-lucide="scale" class="w-4 h-4 shrink-0"></i>
             <span>二屆區權會＆管理辦法</span>
           </button>
         </nav>
 
         <!-- 系統備份與還原 -->
-        <div class="flex items-center gap-1.5">
-          <button id="btn-export-json" type="button" title="匯出全系統 JSON 備份" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-export-json" type="button" title="匯出全系統 JSON 備份" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition cursor-pointer whitespace-nowrap">
+            <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
             <span class="hidden xl:inline">備份 JSON</span>
           </button>
-          <label title="匯入 JSON 備份" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition cursor-pointer">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <label title="匯入 JSON 備份" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition cursor-pointer whitespace-nowrap">
+            <i data-lucide="upload" class="w-3.5 h-3.5 shrink-0"></i>
             <span class="hidden xl:inline">匯入</span>
             <input id="input-import-json" type="file" accept=".json" class="hidden" />
           </label>
-          <button id="btn-reset-all" type="button" title="還原為 115年03~12月原始完整資料" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <button id="btn-reset-all" type="button" title="還原為 115年03~12月原始完整資料" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer whitespace-nowrap">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
             <span class="hidden sm:inline">重設原始資料</span>
           </button>
         </div>
@@ -121,133 +129,133 @@
     <!-- ==================== VIEW 1: 總覽儀表板 ==================== -->
     <section id="view-dashboard" class="view-section space-y-6">
       <!-- 頂部提醒橫幅：12/22 第十次例會 & 116/01/09 第二屆區權會 -->
-      <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-500 text-slate-950">近期重要日程</span>
-            <span class="text-xs text-brand-100">統計基準：115 年 12 月 20 日</span>
+      <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-gold-200/30">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-500 text-slate-950 whitespace-nowrap shrink-0">近期重要日程</span>
+            <span class="text-xs text-brand-100 whitespace-nowrap">統計基準：115 年 12 月 20 日</span>
           </div>
-          <h2 class="text-lg sm:text-xl font-bold">第一屆第十次例行會議（115/12/22 19:30）＆ 第二屆區分所有權人會議（116/01/09）</h2>
-          <p class="text-xs sm:text-sm text-brand-100">
+          <h2 class="text-lg sm:text-xl font-bold leading-snug">第一屆第十次例行會議（115/12/22 19:30）＆ 第二屆區分所有權人會議（116/01/09）</h2>
+          <p class="text-xs sm:text-sm text-brand-100 leading-relaxed">
             12 月例會將審議規約第 32 條第 4～5 款增訂、規約第 38 條違約金 3 個月宣導期追認、116 年廚餘清運續約及住戶意見單；並籌備 116/01/09 二屆區權會（會前 30 分鐘由太古機電辦理消防宣導）。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" onclick="jumpToMeeting('m-115-12')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-900 hover:bg-brand-50 transition cursor-pointer shadow-xs">
+          <button type="button" onclick="jumpToMeeting('m-115-12')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold-100 text-slate-900 hover:bg-gold-50 transition cursor-pointer shadow-2xs whitespace-nowrap">
             開啟 12 月例會編輯器 →
           </button>
-          <button type="button" onclick="switchView('owners')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600/80 text-white hover:bg-brand-600 border border-brand-400/40 transition cursor-pointer">
+          <button type="button" onclick="switchView('owners')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600/90 text-white hover:bg-brand-600 border border-brand-300/40 transition cursor-pointer whitespace-nowrap">
             檢視區權會 5+2 提案
           </button>
         </div>
       </div>
 
-      <!-- 6 大 KPI 卡片 -->
+      <!-- 6 大 KPI 卡片：確保數值與單位不拆字換行 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500">
-            <span>社區總戶數／入住率</span>
-            <i data-lucide="home" class="w-4 h-4 text-brand-600"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between min-w-0">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="font-medium truncate">社區總戶數／入住率</span>
+            <i data-lucide="home" class="w-4 h-4 text-brand-600 shrink-0"></i>
           </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-2xl font-bold text-slate-900">47.13%</span>
-            <span class="text-xs font-medium text-brand-700">41 / 87 戶</span>
+          <div class="mt-2.5 flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-xl xl:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">47.13%</span>
+            <span class="text-xs font-semibold text-brand-700 whitespace-nowrap shrink-0">41 / 87 戶</span>
           </div>
-          <p class="mt-1.5 text-[11px] text-slate-500">承租 2 戶 · 裝潢中 8 戶 · 未售 9 戶</p>
+          <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">承租 2 戶 · 裝潢中 8 戶 · 未售 9 戶</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500">
-            <span>社區資金總計 (12/20)</span>
-            <i data-lucide="wallet" class="w-4 h-4 text-gold-600"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between min-w-0">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="font-medium truncate">社區資金總計 (12/20)</span>
+            <i data-lucide="wallet" class="w-4 h-4 text-gold-600 shrink-0"></i>
           </div>
-          <div class="mt-2">
-            <span class="text-2xl font-bold text-slate-900">$9,100,654</span>
+          <div class="mt-2.5">
+            <span class="text-xl xl:text-[21px] font-extrabold text-slate-900 whitespace-nowrap tabular-nums block">$9,100,654</span>
           </div>
-          <p class="mt-1.5 text-[11px] text-slate-500">活儲 $3,090,654 · 定存 $6,000,000 · 零用金 $10,000</p>
+          <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">活儲 $3,090,654 · 定存 $6,000,000 · 零用金 $10,000</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500">
-            <span>不可動用公共基金</span>
-            <i data-lucide="lock" class="w-4 h-4 text-slate-600"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between min-w-0">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="font-medium truncate">不可動用公共基金</span>
+            <i data-lucide="lock" class="w-4 h-4 text-slate-600 shrink-0"></i>
           </div>
-          <div class="mt-2">
-            <span class="text-2xl font-bold text-slate-900">$6,557,646</span>
+          <div class="mt-2.5">
+            <span class="text-xl xl:text-[21px] font-extrabold text-slate-900 whitespace-nowrap tabular-nums block">$6,557,646</span>
           </div>
-          <p class="mt-1.5 text-[11px] text-slate-500">永豐定存 300萬 · 郵局定存 300萬 · 合庫活儲 55.76萬</p>
+          <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">永豐定存 300萬 · 郵局定存 300萬 · 合庫活儲 55.76萬</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500">
-            <span>可活用營運資金</span>
-            <i data-lucide="coins" class="w-4 h-4 text-emerald-600"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between min-w-0">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="font-medium truncate">可活用營運資金</span>
+            <i data-lucide="coins" class="w-4 h-4 text-brand-600 shrink-0"></i>
           </div>
-          <div class="mt-2">
-            <span class="text-2xl font-bold text-emerald-700">$2,543,008</span>
+          <div class="mt-2.5">
+            <span class="text-xl xl:text-[21px] font-extrabold text-brand-700 whitespace-nowrap tabular-nums block">$2,543,008</span>
           </div>
-          <p class="mt-1.5 text-[11px] text-slate-500">含 7～11 月已入帳管理費（較 9 月增加 27.9萬）</p>
+          <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">含 7～11 月已入帳管理費（較 9 月增加 27.9萬）</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500">
-            <span>10～12月管理費收繳率</span>
-            <i data-lucide="receipt" class="w-4 h-4 text-sky-600"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between min-w-0">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="font-medium truncate">10～12月管理費收繳率</span>
+            <i data-lucide="receipt" class="w-4 h-4 text-sky-600 shrink-0"></i>
           </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-2xl font-bold text-slate-900">93.15%</span>
-            <span class="text-xs font-semibold text-amber-700">剩 6 戶未繳</span>
+          <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
+            <span class="text-xl xl:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">93.15%</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 whitespace-nowrap shrink-0">剩 6 戶未繳</span>
           </div>
-          <p class="mt-1.5 text-[11px] text-slate-500">已收 $1,412,451 / 應收 $1,516,251（未繳 $103,800）</p>
+          <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">已收 $1,412,451 / 應收 $1,516,251（未繳 $103,800）</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500">
-            <span>115/12 大公用電度數</span>
-            <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between min-w-0">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="font-medium truncate">115/12 大公用電度數</span>
+            <i data-lucide="zap" class="w-4 h-4 text-gold-600 shrink-0"></i>
           </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-2xl font-bold text-slate-900">10,960</span>
-            <span class="text-xs font-medium text-emerald-700">度 (75kW)</span>
+          <div class="mt-2.5 flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-xl xl:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">10,960</span>
+            <span class="text-xs font-semibold text-brand-700 whitespace-nowrap shrink-0">度 (75kW)</span>
           </div>
-          <p class="mt-1.5 text-[11px] text-slate-500">最高需量 48kW，創 114/11 統計以來新低</p>
+          <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">最高需量 48kW，創 114/11 統計以來新低</p>
         </div>
       </div>
 
       <!-- 視覺化趨勢圖表區 (3 張互動圖表) -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- 圖表 1：入住率與裝潢戶數演變 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-          <div class="flex items-center justify-between mb-3">
-            <div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs min-w-0">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="min-w-0">
               <h3 class="text-sm font-bold text-slate-900">社區入住率演變（115/03 ～ 115/12）</h3>
-              <p class="text-xs text-slate-500">從 3 月 18 戶（20.7%）穩步成長至 41 戶（47.13%）</p>
+              <p class="text-xs text-slate-500 mt-0.5">從 3 月 18 戶（20.7%）穩步成長至 41 戶（47.13%）</p>
             </div>
-            <span class="text-xs font-semibold px-2 py-1 rounded-lg bg-brand-50 text-brand-700">總戶數 87 戶</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-200/70 whitespace-nowrap shrink-0">總戶數 87 戶</span>
           </div>
           <div id="chart-occupancy" class="w-full h-56"></div>
         </div>
 
         <!-- 圖表 2：大公用電度數與契約容量變化 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-          <div class="flex items-center justify-between mb-3">
-            <div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs min-w-0">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="min-w-0">
               <h3 class="text-sm font-bold text-slate-900">大公用電度數走勢（114/11 ～ 115/12）</h3>
-              <p class="text-xs text-slate-500">115/09 起契約容量由 85kW 調降至 75kW 節省基本電費</p>
+              <p class="text-xs text-slate-500 mt-0.5">115/09 起契約容量由 85kW 調降至 75kW 節省基本電費</p>
             </div>
-            <span class="text-xs font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-700">75 kW</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-gold-50 text-gold-700 border border-gold-200 whitespace-nowrap shrink-0">75 kW</span>
           </div>
           <div id="chart-electricity" class="w-full h-56"></div>
         </div>
 
         <!-- 圖表 3：社區資金與可活用金額走勢 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-          <div class="flex items-center justify-between mb-3">
-            <div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs min-w-0">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="min-w-0">
               <h3 class="text-sm font-bold text-slate-900">社區總資金與可活用金額（115/06 ～ 12）</h3>
-              <p class="text-xs text-slate-500">扣除不可動用公共基金 $6,557,646 後之可活用水位</p>
+              <p class="text-xs text-slate-500 mt-0.5">扣除不可動用公共基金 $6,557,646 後之可活用水位</p>
             </div>
-            <span class="text-xs font-semibold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700">單位：萬元</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-brand-50 text-brand-800 border border-brand-200/70 whitespace-nowrap shrink-0">單位：萬元</span>
           </div>
           <div id="chart-finance" class="w-full h-56"></div>
         </div>
@@ -258,10 +266,10 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-gold-600"></i>
               <span>近期合約到期與法定申報預警</span>
             </h3>
-            <button type="button" onclick="switchView('contracts')" class="text-xs font-semibold text-brand-700 hover:underline cursor-pointer">查看全部 15 項 →</button>
+            <button type="button" onclick="switchView('contracts')" class="text-xs font-semibold text-brand-700 hover:underline cursor-pointer whitespace-nowrap">查看全部 16 項 →</button>
           </div>
           <div id="dashboard-contract-alerts" class="space-y-2.5"></div>
         </div>
@@ -272,7 +280,7 @@
               <i data-lucide="clipboard-check" class="w-4 h-4 text-rose-600"></i>
               <span>公設異常修繕追蹤摘要（12/20 統計）</span>
             </h3>
-            <button type="button" onclick="switchView('defects')" class="text-xs font-semibold text-brand-700 hover:underline cursor-pointer">進入修繕看板 →</button>
+            <button type="button" onclick="switchView('defects')" class="text-xs font-semibold text-brand-700 hover:underline cursor-pointer whitespace-nowrap">進入修繕看板 →</button>
           </div>
           <div id="dashboard-defect-summary" class="space-y-2.5"></div>
         </div>
@@ -702,9 +710,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'DA_YI_YI_YU_COMMITTEE_SYSTEM_V2';
+    const STORAGE_KEY = 'DA_YI_YI_YU_COMMITTEE_SYSTEM_V3_REPAIRS64';
 
-    // 原始完整資料庫（115年03月 ～ 115年12月例會 + 合約 + 修繕 + 管理辦法）
+    // 原始完整資料庫（115年03月 ～ 115年12月例會 + 合約 + 64筆完整報修 + 管理辦法）
     function getInitialData() {
       return {
         activeSessionId: 'm-115-12',
@@ -1261,30 +1269,72 @@
           { id: 'c-16', category: 'statutory', name: '水井使用權展延與移轉', period: '120/09/14 止', amount: '法定水權登記', note: '115/10/14 已完成展延移轉；下次延長申請作業期為 120/07/15 ~ 120/09/14' }
         ],
 
-        // 公設異常修繕項目（12/20 統計基準）
+        // 公設與社區報修登記表完整 64 筆（源自 repairs_64.json，含 40 筆已完工結案、24 筆待處理/觀察/排定）
         defects: [
-          { id: 'd-1', status: 'pending', date: '4/15', location: '外圍前庭', issue: '三棵樹疑似枯萎', progress: '目前三棵樹都已經長新葉，繼續觀察中。' },
-          { id: 'd-2', status: 'pending', date: '4/18', location: '外圍前庭', issue: '白色裝置藝術前，插地燈不亮', progress: '已向工務主任報修（預計 12 月底完成）。' },
-          { id: 'd-3', status: 'pending', date: '4/26', location: '2、6、20、22 樓', issue: '嵌燈、感應燈、住戶門口燈、電梯口嵌燈不亮', progress: '已向工務主任報修（預計 12 月底完成）。' },
-          { id: 'd-4', status: 'pending', date: '5/2', location: '頂樓曬被場', issue: '階梯燈一盞故障', progress: '已報修工務主任（預計 12 月底完成）。' },
-          { id: 'd-5', status: 'pending', date: '8/11', location: 'B1 往 B2 車道口', issue: '牆面有抓漏痕跡，需重新補漆', progress: '已報修工務主任（原預計 11 月底，持續追蹤驗收）。' },
-          { id: 'd-6', status: 'pending', date: '8/16', location: '16 樓貨梯口', issue: '樓層牌掉落', progress: '主委已將掉落之樓層牌送至管理中心，並通知李主任復原。' },
-          { id: 'd-7', status: 'pending', date: '8/20', location: '1F 走道造型牆', issue: '造型牆圓形處有污漬，經高壓水槍清洗後仍無法去除', progress: '已通報工務主任處理。' },
-          { id: 'd-8', status: 'pending', date: '8/20', location: '1F 外走道屋簷', issue: '走道屋簷有手印及髒污', progress: '已報修工務主任處理。' },
-          { id: 'd-9', status: 'pending', date: '8/20', location: '12 樓梯廳（含各樓層）', issue: '排煙窗玻璃多處刮痕', progress: '各樓層梯廳玻璃修復排定於 116 年 3 月保固期滿前完成。' },
-          { id: 'd-10', status: 'pending', date: '9/22', location: '1F 前庭景觀池', issue: '右池邊有三支出水管沒有出水現象', progress: '已通報檢修水循環出水管路。' },
-          { id: 'd-11', status: 'pending', date: '9/24', location: 'B1 景觀機房', issue: '增設除毛器旁牆面防水板', progress: '已報修工務主任（預防再次發生漏水）。' },
-          { id: 'd-12', status: 'pending', date: '10/20', location: '環保室後門排風區', issue: '排風音量超過法定分貝並影響隔壁悅心幼兒園上課', progress: '主任將再安排人員到場改善（管委會不接受僅縮短時間而不降噪）。' },
-          { id: 'd-13', status: 'pending', date: '10/20', location: '空中酒吧、R2F 消防中繼室', issue: '玻璃窗皆有漏水、滲水狀況', progress: '11/25 回報修補完成，待雨天觀察確認。' },
-          { id: 'd-14', status: 'pending', date: '11/1', location: '1F 外圍＆交誼廳', issue: '右魚池旁圓型條燈、健身房外插地燈、交誼廳長桌小鳥燈閃爍', progress: '已通報工務主任檢修燈具變壓器/線路。' },
-          { id: 'd-15', status: 'pending', date: '11/22', location: 'RF 曬被場', issue: '左側花圃噴灌水量太強需調整（前後各 2 支）；後面花台滴灌頭脫落', progress: '已通報調整噴灌水壓並重新固定滴灌頭。' },
-          { id: 'd-16', status: 'pending', date: '11/25', location: 'B2F 83 車位旁', issue: '地面有腳印痕跡無法清除', progress: '已拍照建檔通報處理。' },
-          { id: 'd-17', status: 'closed', date: '4/21', location: '地下室 B2', issue: '發現地面凹洞', progress: '11/25 回報修補完成結案。' },
-          { id: 'd-18', status: 'closed', date: '8/11', location: 'B3 停車場', issue: '原本白色腳印變黑色塗鴉', progress: '11/25 回報清除復原完成結案。' },
-          { id: 'd-19', status: 'closed', date: '8/13', location: '1F 健身房', issue: '左 1 跑步機前玻璃有一條長刮痕', progress: '10/27 更換完成結案。' },
-          { id: 'd-20', status: 'closed', date: '8/19', location: 'R3F 屋頂層', issue: '遭雷擊導致壁磚剝落與水泥缺角', progress: '10/07 水泥修補、10/13 磁磚修補完成結案。' },
-          { id: 'd-21', status: 'closed', date: '9/15', location: '19F 防火門', issue: '防火門邊條脫落', progress: '10/19 補貼完成結案。' },
-          { id: 'd-22', status: 'closed', date: '4/12', location: '地下室 B2、B3 天花板', issue: 'B1 景觀機房馬達漏水外流至風管', progress: '5/6 馬達修繕完成結案。' }
+          { id: '260309001', status: 'closed', date: '2026-03-09', location: '環保室後區', issue: '排風區一塊壁磚破損（來源：社區經理／大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260415001', status: 'closed', date: '2026-04-15', location: '住戶專有室內', issue: '4/24主委告知有三戶室內有壁癌（來源：住戶報修／大毅建設）', progress: '已完工結案' },
+          { id: '260417001', status: 'pending', date: '2026-04-17', location: '外圍前庭', issue: '三棵樹疑似枯萎（廠商：九如園藝／費用：大毅建設）', progress: '🟡 待觀察（長新葉觀察中）' },
+          { id: '260418001', status: 'pending', date: '2026-04-18', location: '外圍前庭', issue: '白色裝置藝術前，插地燈不亮（廠商：大毅建設）', progress: '🔴 已報修（列入建設保固追蹤）' },
+          { id: '260421001', status: 'closed', date: '2026-04-21', location: 'R層lounge 吧', issue: '櫃檯缺角（廠商：大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260421002', status: 'closed', date: '2026-04-21', location: 'B3消防機械室', issue: '管線漏水（廠商：大毅建設）', progress: '2026-04-21 當日修繕完成結案' },
+          { id: '260421003', status: 'pending', date: '2026-04-21', location: '地下室B2', issue: '發現地面凹洞（廠商：大毅建設）', progress: '🔴 已報修（待確認修繕完工）' },
+          { id: '260425001', status: 'pending', date: '2026-04-25', location: '外圍前庭', issue: '造型球燈兩顆故障（廠商：大毅建設）', progress: '🔴 已報修（待確認處理方式）' },
+          { id: '260426001', status: 'pending', date: '2026-04-26', location: '2、6、20、22樓', issue: '崁燈、感應燈、住戶門口燈、電梯口崁燈不亮（廠商：大毅建設）', progress: '🔵 施工中/已排定' },
+          { id: '260429001', status: 'pending', date: '2026-04-29', location: '10樓梯廳', issue: '消防栓箱上壁磚內陷（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '260502001', status: 'pending', date: '2026-05-02', location: 'R樓曬被場階梯', issue: '階梯燈故障（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '260511001', status: 'pending', date: '2026-05-11', location: '18F', issue: '右邊逃生梯照明燈不亮（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '260517001', status: 'pending', date: '2026-05-17', location: '地下停車場車道', issue: '協助安裝限速牌（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '260527001', status: 'closed', date: '2026-05-27', location: 'B1-108車位', issue: '天花板疑似漏水及壁癌（廠商：大毅建設）', progress: '2026-10-20 完工結案（主任已完成修補）' },
+          { id: '260527002', status: 'closed', date: '2026-05-27', location: 'B1-B3電動車電箱', issue: '廠商充霸今日欲開啟電源，發現未接電以及未放集線盒（廠商：大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260528001', status: 'closed', date: '2026-05-28', location: '健身房', issue: '天花板燈有一截不亮（廠商：大毅建設）', progress: '2026-10-20 完工結案' },
+          { id: '260603001', status: 'pending', date: '2026-06-03', location: '大廳交誼廳', issue: '電視櫃多處掉漆（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '260604001', status: 'closed', date: '2026-06-04', location: '大廳', issue: '壁畫天花板崁燈一盞不亮（廠商：大毅建設）', progress: '2026-10-20 完工結案（更換完成）' },
+          { id: '260606001', status: 'closed', date: '2026-06-06', location: '1F外圍', issue: '社區右側植栽有兩棵明顯死亡（廠商：大毅建設）', progress: '2026-06-16 完工結案' },
+          { id: '260615001', status: 'closed', date: '2026-06-15', location: 'B1汽車停車格', issue: 'B1-114車位上面電燈不亮（廠商：大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260618001', status: 'closed', date: '2026-06-18', location: '1F往B1斜坡道', issue: '地磚脫落（廠商：大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260618002', status: 'closed', date: '2026-06-18', location: '1F交誼廳外', issue: '玻璃有噴漆痕跡（廠商：大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260701001', status: 'pending', date: '2026-07-01', location: '外圍造型牆(圓圈處)', issue: '有疑似脫漆、髒污，高壓水槍無法清除（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '260703001', status: 'closed', date: '2026-07-03', location: '媽媽教室', issue: '窗框處有壁磚破損（廠商：東方龍）', progress: '2026-08-03 完工結案' },
+          { id: '260711001', status: 'pending', date: '2026-07-11', location: 'R2F 消防中繼室', issue: '漏水(10/24第二次報修)（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '260711002', status: 'pending', date: '2026-07-11', location: '1F風室天花板', issue: '嵌燈閃爍（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '260711003', status: 'closed', date: '2026-07-11', location: 'B3水池A', issue: '水池旁牆面似疑漏水（廠商：大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260712001', status: 'closed', date: '2026-07-12', location: '左大門', issue: '門扇刮地（廠商：大毅建設）', progress: '2026-08-25 完工結案' },
+          { id: '260713001', status: 'closed', date: '2026-07-13', location: '前庭植栽區', issue: '造型球燈掉落（廠商：大毅建設）', progress: '2026-10-16 完工結案' },
+          { id: '260715001', status: 'closed', date: '2026-07-15', location: '1F魚池區', issue: '小橋接縫處原有石頭填補缺口，石頭已不見需補（廠商：大毅建設）', progress: '2026-10-15 完工結案' },
+          { id: '260718001', status: 'pending', date: '2026-07-18', location: '空中酒吧', issue: '往小陽台落地窗上方牆角漏水（廠商：大毅建設）', progress: '🟡 待觀察' },
+          { id: '260719001', status: 'closed', date: '2026-07-19', location: '1F大廳側門旁', issue: '側門旁玻璃左右兩個角落都有疑似水痕，但實際去擦拭完全觸碰不到。（廠商：大毅建設）', progress: '2026-09-01 完工結案' },
+          { id: '260728001', status: 'closed', date: '2026-07-28', location: '客梯', issue: '住戶搭乘客梯往下至2樓b2有異音（廠商：三菱電梯）', progress: '2026-10-14 完工結案' },
+          { id: '260802001', status: 'closed', date: '2026-08-02', location: '後欉林區', issue: '颱風後傾倒扶正後於7/28發現死亡（廠商：九如園藝）', progress: '2026-10-14 完工結案' },
+          { id: '260804001', status: 'closed', date: '2026-08-04', location: '1F梯廳', issue: '排煙窗玻璃因廠商做窗框美容時被噴漆噴到（來源：住戶報修／大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260804002', status: 'closed', date: '2026-08-04', location: '15樓梯廳', issue: '排煙窗開異常（來源：清潔人員回報／大毅建設）', progress: '2026-10-20 完工結案（測試後目前開關正常）' },
+          { id: '260808001', status: 'closed', date: '2026-08-05', location: '1F左側大門', issue: '門扇歪斜（來源：保全回報／大毅建設）', progress: '2026-08-25 完工結案' },
+          { id: '260813001', status: 'pending', date: '2026-08-13', location: '1F健身房', issue: '左1跑步機前玻璃一條長刮痕（來源：住戶報修／大毅建設）', progress: '🔴 已報修' },
+          { id: '260813002', status: 'closed', date: '2026-08-13', location: '環保室外', issue: '兩棵喬木死亡（來源：經理報修／九如園藝）', progress: '2026-10-15 完工結案' },
+          { id: '260819001', status: 'closed', date: '2026-08-19', location: 'R3F', issue: '外牆遭雷擊，磁磚破損（來源：經理／大毅建設）', progress: '2026-10-13 完工結案（10/6完成水泥修補及打底）' },
+          { id: '260825001', status: 'closed', date: '2026-08-25', location: '13F、1F', issue: '防火門會磨地卡住（來源：清潔人員回報／大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260828001', status: 'closed', date: '2026-08-28', location: '1F車道入口處', issue: '立柱型紅綠燈綠燈亮度幾乎全無（來源：經理／大毅建設）', progress: '2026-10-21 完工結案（更換紅、綠燈變壓器）' },
+          { id: '260906001', status: 'closed', date: '2026-09-06', location: '1F公廁拉門故障', issue: '門鎖平均每三個月就會出現異常(上鎖不易)（廠商：大毅建設）', progress: '2026-09-14 完工結案' },
+          { id: '260907001', status: 'closed', date: '2026-09-07', location: '19樓', issue: '梯廳防火門邊條脫落（廠商：大毅建設）', progress: '2026-10-19 完工結案' },
+          { id: '260908001', status: 'closed', date: '2026-09-08', location: '1F外圍(豐樂三街)', issue: '一棵流蘇疑似死亡（來源：主委／九如園藝）', progress: '2026-10-15 完工結案' },
+          { id: '260915001', status: 'closed', date: '2026-09-15', location: '櫃檯門禁系統', issue: '門禁系統 017反覆出現ETAG車道控制器斷線（來源：經理／宗科）', progress: '2026-09-30 完工結案（更換門禁系統完成）' },
+          { id: '260916001', status: 'pending', date: '2026-09-16', location: '1F交誼廳', issue: '長桌上方小鳥燈閃爍（來源：經理／大毅建設）', progress: '🔴 已報修' },
+          { id: '260915002', status: 'pending', date: '2026-09-15', location: '20樓梯廳', issue: '20樓排煙窗空制器異常嗶嗶音（來源：住戶／大毅建設）', progress: '🟡 待觀察（10/20排煙窗無法開啟且嗶嗶聲還有）' },
+          { id: '260922001', status: 'closed', date: '2026-09-22', location: '前庭右魚池', issue: '有三支排水孔無反應（來源：經理／大毅建設）', progress: '2026-10-14 完工結案' },
+          { id: '260924001', status: 'closed', date: '2026-09-24', location: 'R樓消防栓箱', issue: '消防栓啟用後運轉燈未亮（來源：經理／大毅建設）', progress: '2026-10-14 完工結案（運轉燈保險絲燒壞）' },
+          { id: '260924002', status: 'closed', date: '2026-09-24', location: '1F交誼廳、健身房', issue: '缺少防焰標籤，需改善 10/24前（來源：經理／大毅建設）', progress: '2026-10-20 完工結案（建設公司已送至社區）' },
+          { id: '260924003', status: 'pending', date: '2026-09-24', location: '環保室外排風扇', issue: '需檢測啟動時分貝音量（來源：經理／大毅建設）', progress: '🔴 已報修（主任已和主委至現場確認啟動音量）' },
+          { id: '261005001', status: 'closed', date: '2026-10-05', location: 'B2F卸貨車位', issue: '牆面弱電箱箱體被裝潢送貨廠商撞傷（來源：保全回報／C20裝潢廠商，$7,875）', progress: '2026-10-20 完工結案（10/14設計師已寄放費用給櫃檯）' },
+          { id: '261019001', status: 'closed', date: '2026-10-19', location: '櫃檯', issue: '左側大門斷線（來源：經理／宗科）', progress: '2026-10-20 完工結案（改為PIN線直接後恢復）' },
+          { id: '261019-001', status: 'closed', date: '2026-10-19', location: '環保室', issue: '後門上鎖秒數太短，門未完全關上就已上鎖（廠商：宗科）', progress: '2026-10-27 完工結案' },
+          { id: '261020-001', status: 'closed', date: '2026-10-20', location: '20F', issue: '梯廳排煙窗無法開啟，因異常導致一直有嗶嗶聲（來源：經理／大毅建設）', progress: '2026-11-05 完工結案' },
+          { id: '260811-001', status: 'pending', date: '2026-08-11', location: '地下停車場', issue: '地面epoxy有幾處原本白色腳印變黑色（廠商：大毅建設）', progress: '🔴 已報修' },
+          { id: '261024-001', status: 'closed', date: '2026-10-24', location: '櫃檯', issue: '大門右側控制器斷線（來源：保全／宗科）', progress: '2026-10-27 完工結案' },
+          { id: '261024-002', status: 'pending', date: '2026-10-24', location: '空中酒吧', issue: '窗戶從上面漏水（來源：保全／大毅建設）', progress: '🔴 已報修' },
+          { id: '261024-003', status: 'pending', date: '2026-10-24', location: 'R3F', issue: '消防中繼室窗戶漏水（來源：保全／大毅建設）', progress: '🔴 已報修' },
+          { id: '261025-001', status: 'closed', date: '2026-10-25', location: '外圍植栽區', issue: '樹倒、傾斜（來源：經理／九如園藝）', progress: '2026-10-26 完工結案' },
+          { id: '261101-001', status: 'pending', date: '2026-11-01', location: '1F造型牆', issue: '條燈閃爍（來源：經理／廠商待確認）', progress: '🔴 已報修' },
+          { id: '261101-002', status: 'pending', date: '2026-11-01', location: '交誼廳小鳥燈', issue: '閃爍（廠商待確認）', progress: '🔴 已報修' },
+          { id: '261101-003', status: 'pending', date: '2026-11-01', location: '媽媽教室外', issue: '插地燈閃爍（廠商待確認）', progress: '🔴 已報修' }
         ],
 
         // 社區管理辦法總覽
@@ -1530,10 +1580,10 @@
           const cy1 = padT + chartH - (it.total / maxVal) * chartH;
           const cy2 = padT + chartH - (it.usable / maxVal) * chartH;
           return `
-            <circle cx="${cx}" cy="${cy1}" r="3.5" fill="#25504f" />
-            <text x="${cx}" y="${cy1 - 7}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3838">${it.total}</text>
-            <circle cx="${cx}" cy="${cy2}" r="3.5" fill="#059669" />
-            <text x="${cx}" y="${cy2 - 7}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#047857">${it.usable}</text>
+            <circle cx="${cx}" cy="${cy1}" r="3.5" fill="#2f4e5f" />
+            <text x="${cx}" y="${cy1 - 7}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#223642">${it.total}</text>
+            <circle cx="${cx}" cy="${cy2}" r="3.5" fill="#b1813b" />
+            <text x="${cx}" y="${cy2 - 7}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8f642b">${it.usable}</text>
             <text x="${cx}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#64748b">${it.label}</text>
           `;
         })
@@ -1542,14 +1592,14 @@
       return `
         <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
           <line x1="${padL}" y1="${padT + chartH}" x2="${w - 8}" y2="${padT + chartH}" stroke="#cbd5e1" stroke-width="1" />
-          <polyline fill="none" stroke="#25504f" stroke-width="2.2" points="${totalPts}" />
-          <polyline fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="4 2" points="${usablePts}" />
+          <polyline fill="none" stroke="#2f4e5f" stroke-width="2.2" points="${totalPts}" />
+          <polyline fill="none" stroke="#c89b54" stroke-width="2.2" stroke-dasharray="4 2" points="${usablePts}" />
           ${dots}
           <g transform="translate(${padL}, 8)">
-            <rect x="0" y="0" width="10" height="3" fill="#25504f" />
+            <rect x="0" y="0" width="10" height="3" fill="#2f4e5f" />
             <text x="14" y="4" font-size="9.5" fill="#334155">總資金(萬)</text>
-            <rect x="78" y="0" width="10" height="3" fill="#10b981" />
-            <text x="92" y="4" font-size="9.5" fill="#047857">可活用資金(萬)</text>
+            <rect x="78" y="0" width="10" height="3" fill="#c89b54" />
+            <text x="92" y="4" font-size="9.5" fill="#8f642b">可活用資金(萬)</text>
           </g>
         </svg>
       `;
@@ -1675,61 +1725,61 @@
 
       document.getElementById('session-intuitive-cards').innerHTML = `
         <!-- 1. 社區資金總額 -->
-        <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200 flex flex-col justify-between gap-2">
+        <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200 flex flex-col justify-between gap-2 min-w-0">
           <div>
-            <div class="flex items-center justify-between text-xs font-bold text-brand-900">
-              <span>社區資金總額</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-white text-brand-800 border border-brand-200">${escapeHtml(m.totalDiff)}</span>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold text-brand-900">
+              <span class="whitespace-nowrap">社區資金總額</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-white text-brand-800 border border-brand-200 whitespace-nowrap shrink-0">${escapeHtml(m.totalDiff)}</span>
             </div>
-            <div class="text-xl sm:text-2xl font-extrabold text-brand-950 mt-1.5">${escapeHtml(m.totalNum)}</div>
+            <div class="text-lg sm:text-xl font-extrabold text-brand-950 mt-1.5 whitespace-nowrap tabular-nums">${escapeHtml(m.totalNum)}</div>
           </div>
           <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(m.totalSub)}</p>
         </div>
 
         <!-- 2. 可活用金額 vs 不可動用公共基金 -->
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col justify-between gap-2">
+        <div class="p-4 rounded-2xl bg-gold-50/80 border border-gold-200 flex flex-col justify-between gap-2 min-w-0">
           <div>
-            <div class="flex items-center justify-between text-xs font-bold text-emerald-900">
-              <span>可活用金額</span>
-              <span class="text-[11px] font-bold text-emerald-700">佔比 ${uPct}%</span>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold text-gold-700">
+              <span class="whitespace-nowrap">可活用金額</span>
+              <span class="text-[11px] font-bold text-brand-800 whitespace-nowrap shrink-0">佔比 ${uPct}%</span>
             </div>
-            <div class="text-xl sm:text-2xl font-extrabold text-emerald-800 mt-1.5">${escapeHtml(m.usableNum)}</div>
+            <div class="text-lg sm:text-xl font-extrabold text-brand-800 mt-1.5 whitespace-nowrap tabular-nums">${escapeHtml(m.usableNum)}</div>
           </div>
           <div>
             <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-              <div class="h-full bg-emerald-600 rounded-full" style="width:${uPct}%"></div>
+              <div class="h-full bg-gold-500 rounded-full" style="width:${uPct}%"></div>
             </div>
-            <p class="text-[11px] text-slate-600 mt-1">不可動用公共基金：<strong>${escapeHtml(m.publicFundNum)}</strong></p>
+            <p class="text-[11px] text-slate-600 mt-1">不可動用公共基金：<strong class="whitespace-nowrap">${escapeHtml(m.publicFundNum)}</strong></p>
           </div>
         </div>
 
         <!-- 3. 管理費收繳直觀進度 -->
-        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 flex flex-col justify-between gap-2">
+        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 flex flex-col justify-between gap-2 min-w-0">
           <div>
-            <div class="flex items-center justify-between text-xs font-bold text-sky-950">
-              <span>管理費收繳</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900">${fPct}%</span>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold text-sky-950">
+              <span class="whitespace-nowrap">管理費收繳</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900 whitespace-nowrap shrink-0">${fPct}%</span>
             </div>
-            <div class="text-lg sm:text-xl font-extrabold text-sky-950 mt-1.5">
+            <div class="text-base sm:text-lg font-extrabold text-sky-950 mt-1.5 whitespace-nowrap tabular-nums">
               ${escapeHtml(m.feeCollectedNum)} <span class="text-xs font-semibold text-slate-500">/ ${escapeHtml(m.feeReceivableNum)}</span>
             </div>
           </div>
           <div>
             <div class="w-full h-2 rounded-full bg-sky-100 overflow-hidden">
-              <div class="h-full bg-sky-600 rounded-full" style="width:${fPct}%"></div>
+              <div class="h-full bg-brand-500 rounded-full" style="width:${fPct}%"></div>
             </div>
-            <p class="text-[11px] text-slate-700 mt-1 font-medium">${escapeHtml(m.feeUnpaidText)}</p>
+            <p class="text-[11px] text-slate-700 mt-1 font-medium leading-relaxed">${escapeHtml(m.feeUnpaidText)}</p>
           </div>
         </div>
 
         <!-- 4. 下次例會時間直觀卡片 -->
-        <div class="p-4 rounded-2xl bg-gold-50 border border-gold-200 flex flex-col justify-between gap-2">
+        <div class="p-4 rounded-2xl bg-gold-50 border border-gold-200 flex flex-col justify-between gap-2 min-w-0">
           <div>
-            <div class="flex items-center justify-between text-xs font-bold text-gold-700">
-              <span>下次例會時間</span>
-              <i data-lucide="calendar-clock" class="w-4 h-4 text-gold-600"></i>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold text-gold-700">
+              <span class="whitespace-nowrap">下次例會時間</span>
+              <i data-lucide="calendar-clock" class="w-4 h-4 text-gold-600 shrink-0"></i>
             </div>
-            <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">${escapeHtml(m.nextDateBadge)}</div>
+            <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">${escapeHtml(m.nextDateBadge)}</div>
           </div>
           <p class="text-[11px] text-slate-700 font-medium leading-relaxed">${escapeHtml(m.nextTimeVenue)}</p>
         </div>
@@ -1873,17 +1923,17 @@
           const isPending = d.status === 'pending';
           return `
             <div class="p-4 rounded-2xl border ${
-              isPending ? 'bg-white border-rose-200/90' : 'bg-slate-50/80 border-slate-200'
+              isPending ? 'bg-white border-gold-200' : 'bg-slate-50/80 border-slate-200'
             } shadow-2xs flex flex-col justify-between gap-3">
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-slate-500">報修日期：${escapeHtml(d.date)}</span>
-                  <button type="button" data-toggle-defect="${escapeHtml(d.id)}" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer transition ${
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold text-slate-500 whitespace-nowrap">#${escapeHtml(d.id)} · ${escapeHtml(d.date)}</span>
+                  <button type="button" data-toggle-defect="${escapeHtml(d.id)}" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer transition whitespace-nowrap shrink-0 ${
                     isPending
-                      ? 'bg-rose-100 text-rose-800 hover:bg-rose-200'
-                      : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                      ? 'bg-gold-100 text-gold-700 hover:bg-gold-200'
+                      : 'bg-brand-100 text-brand-800 hover:bg-brand-200'
                   }">
-                    ${isPending ? '待處理 / 觀察中（點此結案）' : '已完成結案（點此重開）'}
+                    ${isPending ? '追蹤中（點此結案）' : '已完工結案（點此重開）'}
                   </button>
                 </div>
                 <h4 class="text-sm font-bold text-slate-900 mt-2">${escapeHtml(d.location)}</h4>
