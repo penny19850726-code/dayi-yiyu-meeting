@@ -643,4 +643,1449 @@
           <div class="info-cell-label">委託出席委員</div>
           <input type="text" id="fin-proxy" style="width: 100%;" placeholder="例如：0 員" />
         </div>
-        <div class
+        <div class="info-cell">
+          <div class="info-cell-label">下次會議時間</div>
+          <input type="text" id="fin-next" style="width: 100%;" placeholder="例如：116年01月09日 19:30" />
+        </div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <div class="info-cell-label" style="margin-bottom: 4px;">出席委員名單</div>
+        <input type="text" id="fin-members" style="width: 100%;" placeholder="例如：監委-林欣逸、財委-翁宜岑、行政委員-李怡慶、行政委員-彭玉安" />
+      </div>
+      <div style="margin-bottom: 10px;">
+        <div class="info-cell-label" style="margin-bottom: 4px;">列席人員</div>
+        <input type="text" id="fin-attendees" style="width: 100%;" placeholder="例如：伯克錸處長-石心怡" />
+      </div>
+      <div id="fin-agendas-container"></div>
+      <div style="margin-top: 10px;">
+        <div class="info-cell-label" style="margin-bottom: 4px;">臨時動議與決議</div>
+        <textarea id="fin-motion" placeholder="填寫臨時動議說明與決議內容"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="fin-cancel-btn">取消</button>
+        <button class="btn btn-success" id="fin-save-btn">確認轉為正式會議紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 正式會議紀錄 A4 預覽與下載 PDF 視窗 -->
+  <div class="modal-backdrop" id="pdf-modal" aria-hidden="true">
+    <div class="modal-box" style="max-width: 900px;">
+      <div class="card-header no-print">
+        <h3 class="modal-title" style="margin: 0;">正式會議紀錄 A4 預覽與下載</h3>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-primary" id="pdf-download-btn">下載 PDF 版</button>
+          <button class="btn" id="pdf-close-btn">關閉</button>
+        </div>
+      </div>
+      <div id="pdf-preview-content"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "dayi_yiyu_meeting_system_v2026_12";
+    const SIDEBAR_KEY = "dayi_yiyu_sidebar_collapsed";
+
+    const INITIAL_DATA = {
+      activeTab: "dashboard",
+      selectedMeetingId: "m-115-12",
+      contractFilter: "ALL",
+      repairFilter: "ALL",
+      meetings: [
+        {
+          id: "m-115-03",
+          monthLabel: "115年03月",
+          title: "第一屆第一次例會會議紀錄",
+          status: "official",
+          dateTime: "115年03月23日 星期一 19:30",
+          location: "1F 媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年03月22日",
+          shouldAttend: "5員",
+          presentCount: "5員",
+          proxyCount: "0員",
+          totalAttend: "5員",
+          members: "監委-林欣逸、財委-翁宜岑、行政委員-彭玉安、行政委員-李怡慶",
+          attendees: "A16、D11、伯克錸處長-石心怡",
+          units: { total: 87, occupancyRate: "20.7%", occupied: 18, rented: 1, decorating: 15, unsold: 14 },
+          financeSummary: "建商預收6個月管理費支應至115/03/31；自115/04/01起社區自行負擔各項公共支出。",
+          collectionSummary: "建商預收6個月支應至3/31；7～9月起收管理費於後續例會確認。",
+          extraReport: "住戶提案：1. 接待中心展示白色沙發是否與社區交誼廳交換（保留至4月例會）；2. 社區外圍劃設紅線或停車格（已函請里長協助會勘）。臨時動議：公共意外險由伯克錸贊助回饋；大廳交誼廳及健身房4/1起開放；劃設5個物業人員機車停車位。",
+          nextMeeting: "115年04月24日 19:30",
+          agendas: [
+            {
+              id: "ag-03-1",
+              title: "案一、物業公司合約討論事宜",
+              desc: "邀請伯克錸物業及另外二家公司提供標單參與評選（第三家放棄投標）。",
+              decision: "由現行「伯克錸物業公司」續約，持續提供物業管理服務。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-03-2",
+              title: "案二、各項合約討論事宜",
+              desc: "確認建設保固至116/03/20止；電梯三菱2號機115/10/31、1號機116/01/31（建設回饋）；園藝九如保固維養至116/01止；瀧鍠資源回收每週2次月$1,000（含稅）；健發垃圾清運每週3次月$10,500（含稅）；鈞頓廚餘清運每月1次每桶$1,250（含稅）；富源事務機月$1,500（含稅）；機電待國霖、太古、真禾報價；充電樁充壩說明會另行公告；公意險伯克錸贊助投保中。",
+              decision: "依說明確認各項合約承接、續約與報價追蹤事項。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-03-3",
+              title: "案三、公設點交討論事宜",
+              desc: "討論管委會與大毅建設移交相關事宜。",
+              decision: "辦理第一屆管理委員會組織報備流程，申請統一編號後進行見證移交。",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "動議一、公共意外險由物業公司提供回饋方式投保；動議二、大廳交誼廳及健身房自4/1起開放；動議三、劃設5個物業人員機車停車位。"
+        },
+        {
+          id: "m-115-04",
+          monthLabel: "115年04月",
+          title: "第一屆第二次例會會議資料",
+          status: "official",
+          dateTime: "115年04月24日 星期五 19:30",
+          location: "1F 媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年04月21日",
+          shouldAttend: "5員",
+          presentCount: "3員",
+          proxyCount: "2員",
+          totalAttend: "5員",
+          members: "出席：監察委員-林欣逸、財務委員-翁宜岑；未出席：事務委員-彭玉安、事務委員-李怡慶（委託出席2員）",
+          attendees: "B09、C20",
+          units: { total: 87, occupancyRate: "29.89%", occupied: 26, rented: 2, decorating: 16, unsold: 11 },
+          financeSummary: "建設保固至116/03/20止；太古機電115/04/01～116/04/30每月$7,000（第一年簽13個月）；瀧鍠清潔&特清115/05/01～116/04/30 $96,000/2人；富源影印機115/05/01～116/04/30 $18,000/年；公意險115/04/01～116/03/31中國信託（伯克錸回饋）。",
+          collectionSummary: "臨時動議決議第一屆管理費自第三季（7月）起收取，收費期間為7月至9月。",
+          extraReport: "地下室排風時段由08:00~08:30、17:30~18:00調整為09:00~09:30、18:30~19:00；交誼廳白色沙發交換先以Google表單調查；外圍紅線及車格由交通局會勘丈量中。",
+          nextMeeting: "115年05月23日 19:30",
+          agendas: [
+            {
+              id: "ag-04-1",
+              title: "案一、各項合約討論案",
+              desc: "機電保養、清潔特清、充電樁、公共意外險及今網合約討論。",
+              decision: "機電由太古華電接任（每月2次/$7,000含稅）；清潔特清由瀧鍠環保接任；充壩已於04/18召開說明會；公意險由中國信託承保（115/04/02～116/04/02）；今網合約流程進行中。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-04-2",
+              title: "案二、服勤人員設置討論案",
+              desc: "依消防法第13-1條配置合格證照服勤人員，先行公告調查住戶是否持有證照並願意提供使用。",
+              decision: "公告向全體住戶調查證照意願，審核通過後每月支付新台幣2,000元津貼。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-04-3",
+              title: "案三、社區管理辦法及公設各項管理辦法討論案",
+              desc: "制定13項社區與公設管理辦法（公設、公布欄、外觀、仲介帶看、地下室停車場、空調、門禁、租售、郵件包裹、裝潢施工、電動車充電設備、管理費收支、環境清潔及垃圾分類）。",
+              decision: "決議制定上述13項管理辦法（115.04.24）。",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "動議一、第一屆管理費自第三季（7月）起收取，收費期間為7月至9月。"
+        },
+        {
+          id: "m-115-05",
+          monthLabel: "115年05月",
+          title: "第一屆第三次例會會議資料",
+          status: "official",
+          dateTime: "115年05月23日 星期六 19:30",
+          location: "1F 媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年04月19日（公設／郵務統計至115年5月19日止）",
+          shouldAttend: "5員",
+          presentCount: "5員",
+          proxyCount: "0員",
+          totalAttend: "5員",
+          members: "監察委員 林欣逸、財務委員 翁宜岑、事務委員 彭玉安、事務委員 李怡慶",
+          attendees: "伯克錸處長石心怡",
+          units: { total: 87, occupancyRate: "29.89%", occupied: 26, rented: 2, decorating: 23, unsold: 11 },
+          financeSummary: "5/18見證移交完成、5/20申請公共基金核退、5/29財務移交、6/22公共基金入帳永豐銀行；今網社區網路及代收委託期間115/05/20～117/05/19。",
+          collectionSummary: "收取115年07月至09月管理費作為社區營運備用金；信用卡繳費手續費採外扣由住戶負擔；代影印收費A4黑白2元/頁、彩色5元/頁。",
+          extraReport: "公設使用（4/1~5/19）：健身房139次、媽媽教室包場1次/$900；郵務領取：掛號110、包裹392、寄物69、現金8、退貨5；大公用電115/05期（115/03/24~115/04/23）14,720度；膠囊咖啡機每顆25元；環保室後門紗網及排風扇洽詢報價。",
+          nextMeeting: "115年06月25日(四) 19:30",
+          agendas: [
+            {
+              id: "ag-05-1",
+              title: "案一、修訂門禁、租售、管理費收支及電動車充電設備裝設辦法部分條文",
+              desc: "配合門禁分級權限、租售與管理費作業及電動車改採台電「簡易型（二段式）時間電價」。",
+              decision: "全體出席委員決議通過修訂上述四項辦法部分條文。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-05-2",
+              title: "案二、社區服勤人員證照提供及津貼案",
+              desc: "4月公告詢問住戶尚無提供證照，擬由社區經理提供服勤人員證照供社區使用。",
+              decision: "同意由社區經理提供服勤人員證照，管委會每月提撥新台幣2,000元津貼。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-05-3",
+              title: "案三、社區開放電動車充電設備安裝申請案",
+              desc: "電動車專用電表過戶及時間電價調整已完成。",
+              decision: "同意自民國115年6月1日起開放住戶申請安裝電動車充電設備。",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "動議一、管理費信用卡手續費外扣；動議二、管理中心代影印黑白2元/彩色5元；動議三、收取07月-09月管理費。"
+        },
+        {
+          id: "m-115-06",
+          monthLabel: "115年06月",
+          title: "第一屆第四次例會會議紀錄",
+          status: "official",
+          dateTime: "115年06月25日 星期四 19:30",
+          location: "1F 媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年06月20日",
+          shouldAttend: "5員",
+          presentCount: "5員",
+          proxyCount: "0員",
+          totalAttend: "5員",
+          members: "監察委員 林欣逸、財務委員 翁宜岑、事務委員 彭玉安、事務委員 李怡慶",
+          attendees: "B06",
+          units: { total: 87, occupancyRate: "41.38%", occupied: 36, rented: 2, decorating: 19, unsold: 9 },
+          financeSummary: "資金合計 $8,947,961 元（合作金庫昌平分行活儲 $374,580 + 永豐銀行南台中分行活儲 $8,563,381 = $8,937,961 元；管理中心零用金 $10,000 元）。定存配置：永豐300萬、中華郵政300萬、合庫200萬。",
+          collectionSummary: "6/15伯克錸代管裝潢保證金及管理費匯入社區帳戶；6/22公共基金核退匯入永豐銀行。",
+          extraReport: "公設使用（5/20~6/20）：健身房85次、媽媽教室包場1次/600元；大公用電115/06期（115/04/24~115/05/24）15,600度；建設增設清單外送置物架請重提、健身房增購訓練椅1張及把手1組；宜居陽台洽詢單次保養報價；前庭魚池由綠禾園試行3個月（每月10,000元未稅）。",
+          nextMeeting: "115年07月23日(四) 19:30",
+          agendas: [
+            {
+              id: "ag-06-1",
+              title: "案四、社區公共基金定期存款銀行討論案",
+              desc: "比較合庫、永豐、台中、高雄、中華郵政定存利率，提升資金運用效益。",
+              decision: "決議將公共基金300萬存永豐銀行、300萬存中華郵政、200萬存合作金庫辦理定存。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-06-2",
+              title: "案五、前庭魚池（水生植物）維養廠商討論案",
+              desc: "綠禾園報價每月2次、10,000元/月（未稅）。",
+              decision: "由綠禾園景觀園藝社辦理前庭魚池維養，先採三個月短期合約試行。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-06-3",
+              title: "案六、電動車充電設備裝設辦法第六條條文修正案",
+              desc: "電價名稱由「低壓電力電價——電動車充換電設施電價」修正為「簡易型時間電價（二段式）」。",
+              beforeRule: "第六條、本社區已向台灣電力公司完成「專設一戶」電動車專用電表之申請，作為本社區電動車充電設備之電力來源。該電表適用電價總類為「低壓電力電價——電動車充換電設施電價」，並依台灣電力公司公告之尖、離峰用電時段標準計收電費。",
+              afterRule: "第六條、本社區已向台灣電力公司完成「專設一戶」電動車專用電表之申請，作為本社區電動車充電設備之電力來源。該電表適用電價總類為「簡易型時間電價（二段式）」，並依台灣電力公司公告之尖、離峰用電時段標準計收電費。",
+              decision: "同意修正《電動車充電設備裝設辦法》第六條條文。",
+              isRuleAmendment: true
+            }
+          ],
+          motion: "動議一、制定膠囊咖啡機使用辦法（每顆25元）；動議二、環保室後門紗網及排風扇洽報價；動議三、修訂門禁及地下室停車場管理辦法（私有車位訪客及代步車登記流程）。"
+        },
+        {
+          id: "m-115-07",
+          monthLabel: "115年07月",
+          title: "第一屆第五次例行會議<115年07月>",
+          status: "official",
+          dateTime: "115年07月23日 星期四 19:30",
+          location: "1F 媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年07月20日",
+          shouldAttend: "5員",
+          presentCount: "4員",
+          proxyCount: "1員",
+          totalAttend: "5員",
+          members: "財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安（委託1員）",
+          attendees: "B06",
+          units: { total: 87, occupancyRate: "42.53%", occupied: 37, rented: 2, decorating: 19, unsold: 9 },
+          financeSummary: "資金合計 $8,750,037 元（合庫昌平 $5,286,073、永豐管理費活儲 $424,864、永豐電動車儲 $9,000、中華郵政 $100 = 合計a $5,720,037；永豐定存 $3,000,000；零用金 $30,000；前期 $8,947,961）。",
+          collectionSummary: "維持自115年7月起收取115年7月至9月管理費；回覆A06及B13住戶書面意見；如仍有住戶反對，授權召開臨時區權會改以「營運備用金」再收3個月為替代方案。",
+          extraReport: "公設使用（6/21~7/20）：健身房115次、媽媽教室包場4次/3,300元；大公用電115/07期（115/05/25~115/06/24）15,520度；宜居陽台不指定統一維養廠商，由住戶自行選擇並維持植栽規定；前庭生態池7/13第一次投藥清理，7~9月觀察期。",
+          nextMeeting: "115年08月20日(四) 19:30",
+          agendas: [
+            {
+              id: "ag-07-1",
+              title: "案一、115年7月至9月管理費收取住戶意見討論案",
+              desc: "審閱A06及B13住戶書面意見、財務資料及法律顧問意見。",
+              decision: "維持原決議自115年7月起收取7月至9月管理費，依附件四正式回覆住戶；必要時得召開臨時區權會以營運備用金3個月為替代方案。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-07-2",
+              title: "案二、訂定「搬家管理辦法」討論案",
+              desc: "規範搬家、家具配送及大型物品搬運管理，維護公設安全。",
+              decision: "同意訂定「搬家管理辦法」，自公告日起實施。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-07-3",
+              title: "案三、社區大公用電契約容量調整討論案",
+              desc: "依太古華冠電力規控報告，大公用電契約容量由85kW調降至75kW。",
+              decision: "同意將社區公共用電契約容量調降至75kW，授權管理中心向台電辦理。",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "無另列臨時動議。"
+        },
+        {
+          id: "m-115-08",
+          monthLabel: "115年08月",
+          title: "第一屆第六次例行會議<115年08月>",
+          status: "official",
+          dateTime: "115年08月20日 星期四 19:30",
+          location: "1F 媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年08月19日",
+          shouldAttend: "5員",
+          presentCount: "5員",
+          proxyCount: "0員",
+          totalAttend: "5員",
+          members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
+          attendees: "無",
+          units: { total: 87, occupancyRate: "43.68%", occupied: 38, rented: 2, decorating: 9, unsold: 9 },
+          financeSummary: "資金合計 $8,538,641 元（合庫昌平 $2,166,832、永豐管理費活儲 $351,709、永豐電動車儲 $10,000、中華郵政 $100 = 合計a $2,528,641；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,750,037）。",
+          collectionSummary: "07-09月管理費：總應收 $1,513,200 元、已收 $798,120 元、未繳 $715,080 元、未繳41戶。",
+          extraReport: "公設使用（7/21~8/19）：健身房165次、媽媽教室扣點5次；大公用電115/08期（115/06/25~115/07/26）15,840度；仲介違規（8/12永慶機捷敦富春賞謝芷榕未經同意投遞信件於住戶信箱）；10月擬辦手作活動課程。",
+          nextMeeting: "115年09月22日(二) 19:30",
+          agendas: [
+            {
+              id: "ag-08-1",
+              title: "案一、115年度消防安全設備檢修申報討論案",
+              desc: "由太古機電協助辦理115年度消防安全設備檢修及申報，報價28,000元（含稅）。",
+              decision: "消防安全設備檢修申報由太古機電辦理（含稅28,000元），以零瑕疵申報為目標。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-08-2",
+              title: "案二、建設公司借用社區公共設施管理方式討論案",
+              desc: "規範大毅建設借用媽媽教室等公設之申請、使用與費用。",
+              decision: "建立借用管理原則，非住戶性質或較早預約應由管委會知悉並決議；同意9/8(二)上午嘉義市不動產開發公會參訪由大毅接待。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-08-3",
+              title: "案三、垃圾清運設備及費用調整討論案",
+              desc: "660L垃圾子車更換為1,100L（子車免費提供），8/12起分段計費（8月合計11,666元未稅、含稅12,249元），9月起每月12,000元（未稅）、含稅12,600元。",
+              decision: "追認8/12起更換1,100L子車及分段計費，並同意自115年9月起垃圾清運費調整為每月12,000元（未稅）、含稅12,600元。",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "動議一、修訂裝潢施工管理辦法裝潢保證金及裝潢管理費改採匯款並指定中華郵政專戶；動議二、修訂仲介帶看收費為「每組每戶收取100元」；動議三、115年10月辦理社區手作活動課程。"
+        },
+        {
+          id: "m-115-09",
+          monthLabel: "115年09月",
+          title: "第一屆第七次例行會議<115年09月>",
+          status: "official",
+          dateTime: "115年09月22日 星期二 19:30",
+          location: "1F 媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年09月21日",
+          shouldAttend: "5員",
+          presentCount: "5員",
+          proxyCount: "0員",
+          totalAttend: "5員",
+          members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-彭玉安、事務委員-李怡慶",
+          attendees: "伯克錸處長-石心怡",
+          units: { total: 87, occupancyRate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
+          financeSummary: "資金合計 $8,820,987 元（合庫昌平 $2,142,021、永豐管理費活儲 $586,699、永豐電動車儲 $10,455、中華郵政 $71,812 = 合計a $2,810,987；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,538,641）。公共基金 $6,557,646 元（不可動用，其中 $557,646 暫存合庫）；可活用金額 $2,263,341 元。",
+          collectionSummary: "07-09月管理費：總應收 $1,513,200 元、已收 $1,477,680 元、未繳 $35,520 元、未繳2戶（B10、C20）。",
+          extraReport: "公設使用（8/20~9/21）：健身房189次、媽媽教室包場5次、扣點4次、空中酒吧1次；大公用電115/09期（115/07/27~115/08/25）12,800度（75kW/最高需量54kW）；9/5發電機噪音60.3分貝限期30日改善；9/24消防複檢1F交誼廳、健身房地毯缺防焰標籤；住戶意見：媽媽教室包場上限調為15人、空中酒吧10人、維持禁明火烤肉。",
+          nextMeeting: "115年10月20日(一) 19:30",
+          agendas: [
+            {
+              id: "ag-09-1",
+              title: "案一、媽媽教室濾水器濾芯更換討論",
+              desc: "比較偉能、亞洲淨水（更換濾芯2,520元含稅／六道RO首次安裝4,557元含稅）、仟水飲水工程行。",
+              decision: "決議採用亞洲淨水六道RO逆滲透設備方案，首次安裝費用4,557元（含稅）。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-09-2",
+              title: "案二、社區電梯維護保養新約方案討論",
+              desc: "115/11/01起由管委會簽訂新約，比較新機方案、三年方案、配合交接方案。",
+              decision: "二次議價後採三年期（36個月，115/11/01～118/10/31）每月25,800元（含稅），三年總額928,800元（含稅）。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-09-3",
+              title: "案三、115年7月至9月管理費起收事由提報第二屆區權會說明",
+              desc: "依規約第30條第2款授權訂定起收日期，說明預繳款支應情形與7月起收理由。",
+              decision: "於第二屆區分所有權人會議就115年7月至9月管理費起收事由進行說明。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-09-4",
+              title: "案四、修訂裝潢施工、公設使用、搬家、管理費收支、電動車充電設備及地下室停車場管理辦法",
+              desc: "增訂遺失收據退款切結書流程、信用卡手續費10元外扣、B1-066機車位600元/月（6個月一期）、B1-77及B1-84無障礙車位700元/月（6個月一期）、專有車位清潔自理。",
+              beforeRule: "管理費收支辦法第七款第一目之3、4、5：電話柔性通知後，於次月21日至月底前郵寄催繳函；未繳再寄發存證信函；再未繳向法院申請支付命令、取得債權憑證並強制執行。",
+              afterRule: "管理費收支辦法第七款第一目之3、4：電話柔性通知後，於次月21日至月底前由主委用印寄發「存證信函」正式催告；7日內未繳且無異議者，即向法院申請「支付命令」、「取得債權憑證」並訴請強制執行。",
+              decision: "同意依討論內容修訂相關管理辦法並公告實施。",
+              isRuleAmendment: true
+            },
+            {
+              id: "ag-09-5",
+              title: "案五、垃圾清運合約廠商討論",
+              desc: "比價健發（12,000元未稅/12,600元含稅）與廣銓、台安。",
+              decision: "仍由健發廢棄物清理續行承作。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-09-6",
+              title: "案六、生態池水生植物維養狀況及後續合作討論",
+              desc: "綠禾園3個月試做到期，提供每月2次10,500元/月、每月1次6,300元/月、單次保養8,400元/次。",
+              decision: "暫採方案三：單次保養（8,400元/次）辦理，持續觀察。",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "動議一、B1-77、B1-84無障礙車位每月700元（6個月一期）及B1-066機車位每月600元（6個月一期）納入地下室停車場管理辦法。"
+        },
+        {
+          id: "m-115-10",
+          monthLabel: "115年10月",
+          title: "第一屆第八次例行會議<115年10月>",
+          status: "official",
+          dateTime: "115年10月20日 星期二 19:30",
+          location: "1F 媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年10月16日",
+          shouldAttend: "5員",
+          presentCount: "5員",
+          proxyCount: "0員",
+          totalAttend: "5員",
+          members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
+          attendees: "B10、伯克錸處長-石心怡",
+          units: { total: 87, occupancyRate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
+          financeSummary: "資金合計 $8,939,378 元（合庫昌平活儲 $2,132,273 內含公共基金 $557,646、永豐管理費儲 $680,660、永豐電動車 $8,421、中華郵政 $108,024 = 合計a $2,929,378；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,820,987）。公共基金 $6,557,646 元（不可動用）；可活用金額 $2,381,732 元。",
+          collectionSummary: "07-09月：總應收 $1,513,200、已收 $1,495,440、未繳 $17,760、未繳1戶（B10）；10-12月：總應收 $1,530,657、已收 $469,631、未繳 $1,061,026、未繳61戶。C20免除存證信函郵寄費；B10依規約第32條辦理支付命令。",
+          extraReport: "公設使用（9/22~10/16）：健身房121次、媽媽教室包場3次/2,100元、扣點+空調1次/360元；大公用電115/10期11,760度（75kW/最高需量50kW）；10月份電動車電表（115/08/26~115/09/22）：B1F 0度/$75、B2F 480度/$1,188、B3F 960度/$2,177；水井使用權10/14完成；10/12消音箱4座送達、10/19更換完成；10/20交誼廳地毯防焰標籤送達；瀧鍠資源回收維持月$1,000（含稅）並增保麗龍包月$500/月，合計$1,500/月。",
+          nextMeeting: "115年11月17日(二) 19:30",
+          agendas: [
+            {
+              id: "ag-10-1",
+              title: "案一、第二屆區分所有權人會議召開日期及籌備討論",
+              desc: "第一屆管委會任期屆滿前需召開第二屆區權會並選任第二屆管理委員。",
+              decision: "第二屆區分所有權人會議訂於116年1月9日（星期六）召開，由管理中心辦理籌備作業。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-10-2",
+              title: "案二、建築物公共安全檢查廠商討論",
+              desc: "比較大台北（18,900元含稅）、大台中（15,750元含稅）、戴台津建築師事務所（30,000元）。",
+              decision: "委由「大台中建築物公共安全檢查有限公司」辦理，委託費用新台幣15,750元（含稅）。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-10-3",
+              title: "案三、新增「監視器影像調閱管理辦法」討論",
+              desc: "規範監視器影像申請、審核、調閱及保密作業，維護住戶隱私與影像安全。",
+              decision: "同意新增「大毅一嶼社區監視器影像調閱管理辦法」並公告實施。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-10-4",
+              title: "案四、12月份彩虹愛家劇團演出暨聖誕市集活動討論案",
+              desc: "彩虹劇團12/19演出費6,000元，聖誕市集華市集檔期無法同日辦理。",
+              decision: "考量現階段參與人數有限，決議取消原訂115年12月19日彩虹愛家劇團演出及12月份聖誕市集活動。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-10-5",
+              title: "案五、資源回收清運廠商合約及報價比較討論案",
+              desc: "比較瀧鍠（1,000元/月含稅、保麗龍包月500元/月）、豐揚、翔佑。",
+              decision: "繼續委由「瀧鍠環保」承作，資源回收月1,000元（含稅）加保麗龍包月500元/月，合計每月1,500元。",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "動議一、B2F-104卸貨車位由建設公司提供社區使用期間免收車位清潔費，待不再提供時再依規定收取。"
+        },
+        {
+          id: "m-115-11",
+          monthLabel: "115年11月",
+          title: "第一屆第九次例行會議<115年11月>",
+          status: "official",
+          dateTime: "115年11月17日 星期二 19:30",
+          location: "1F媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年11月14日（管理費收繳統計至115年10月16日止）",
+          shouldAttend: "5員",
+          presentCount: "4員",
+          proxyCount: "1員",
+          totalAttend: "5員",
+          members: "財務委員-翁宜岑、行政委員-李怡慶、行政委員-彭玉安（委託1員）",
+          attendees: "伯克錸協理-石心怡",
+          units: { total: 87, occupancyRate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
+          financeSummary: "資金合計 $9,292,928 元（合庫昌平活儲 $1,988,032 內含公共基金 $557,646、永豐管理費儲 $1,028,452、永豐電動車 $10,939、中華郵政 $255,505 = 合計a $3,282,928；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,939,378）。公共基金 $6,557,646 元；可活用金額 $2,741,652 元。水井使用權期限至120/09/14；宜居陽台回報第一年期限至116/06/30。",
+          collectionSummary: "統計至115/10/16：07-09月總應收 $1,513,200、已收 $1,495,440、未繳 $17,760、未繳1戶（B10）；10-12月總應收 $1,516,251、已收 $1,219,811、未繳 $296,440、未繳17戶。",
+          extraReport: "公設使用（10/17~11/14）：健身房82次、媽媽教室包場0次/0元、扣點+空調2次/0元、空中酒吧2次/750元；大公用電115/11期（115/09/23~115/10/26）13,760度（75kW/最高需量57kW）；10月份電動車電表（115/09/23~115/10/26）：B1F 0度/$75、B2F前480本600度/前$1,188本$1,399、B3F前960本960度/前$2,177本$2,241；11/10消音海棉送達並包覆完成；8/12仲介違規禁止帶看已過3個月結案；C06住戶意見回覆維持媽媽教室20點＋空調30元/HR收費。",
+          nextMeeting: "115年12月22日(二) 19:30",
+          agendas: [
+            {
+              id: "ag-11-1",
+              title: "案一、第二屆區分所有權人會議提案及社區規約修訂討論",
+              desc: "擬提送116年1月9日第二屆區權會5大提案：1.管理費逾期繳納規約修訂；2.增訂違反社區規約違約金（停車場違規停車、社區禁菸、垃圾分類、公設及地下停車場堆放雜物）；3.管理費年繳95折優惠（3/31前完成、欠繳前期不適用、四捨五入）；4.宜居陽台政府回饋金運用；5.管委會席次增加及規約修訂。",
+              decision: "同意本次社區規約修訂及第二屆區權會各項提案方向，由管理中心彙整條文與提案後提送區權會審議表決。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-11-2",
+              title: "案二、社區園藝維護廠商合約討論案",
+              desc: "建設園藝保固至116年1月31日止，116年2月1日起由管委會負擔；已比價綠禾園（12次、23,100元/次、含稅總價277,200元）與綠常春（8次、53,500元/次、含稅總價428,000元），第三家和景園藝尚未報價。",
+              decision: "因第三家園藝廠商尚未提供報價，決議暫緩審議，待三家報價資料齊全後再提下次例會討論。",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-11-3",
+              title: "案三、邀請太古瑋倫機電辦理社區消防安全講習討論案",
+              desc: "提升住戶及物業人員消防安全觀念與應變能力。",
+              decision: "邀請太古瑋倫機電於第二屆區分所有權人會議前30分鐘辦理住戶消防安全及滅火器宣導，並安排委員、住戶及管理中心進行受信總機及廣播設備實機操作訓練。",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "動議一、依規約第32條第3款修訂「管理費收支辦法」逾期繳費提醒及未繳戶別公告機制，並增訂公設使用點數發放流程，公告實施。"
+        },
+        {
+          id: "m-115-12",
+          monthLabel: "115年12月",
+          title: "第一屆第十次例會會議資料（會前草案・尚未成會）",
+          status: "draft",
+          dateTime: "115年12月22日 星期二 19:30",
+          location: "1F媽媽教室",
+          chair: "主任委員 林培君",
+          recorder: "社區經理 陳鉦沛",
+          statDate: "115年12月20日（公設／郵務表載區間沿用前期）",
+          shouldAttend: "（尚未成會，待會中填寫）",
+          presentCount: "（尚未成會，待會中填寫）",
+          proxyCount: "（尚未成會，待會中填寫）",
+          totalAttend: "（尚未成會，待會中填寫）",
+          members: "（尚未成會，待會中填寫）",
+          attendees: "（尚未成會，待會中填寫）",
+          units: { total: 87, occupancyRate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
+          financeSummary: "合庫活儲 $1,983,422 元（內含公共基金 $557,646 元）、永豐管理費 $861,176 元、永豐電動車專戶 $13,339 元、中華郵政裝潢專戶 $232,717 元 → 活儲合計(a) $3,090,654 元；永豐定存 $3,000,000 元 + 中華郵政定存 $3,000,000 元 → 定存合計(b) $6,000,000 元（公共基金 $6,557,646 元不可動用，其中 $557,646 元暫存合庫）；零用金(c) $10,000 元；合計金額(a+b+c) $9,100,654 元（前期 $9,292,928 元）；可活用金額 $2,543,008 元（含7-11月已入帳管理費）。",
+          collectionSummary: "10-12月管理費（統計至115年12月20日止）：總應收 $1,516,251 元、已收 $1,412,451 元、未繳 $103,800 元、未繳6戶（A03、A22、B02、B22、C07、D14）。",
+          extraReport: "大公用電115/12期（115/10/27~115/11/24）契約容量75kW、經常最高需量48kW、10,960度；11月份電動車電表（115/10/27~115/11/24）：B1F(4樁:112,113,115,118) 0度/$75、B2F(5樁:54,57,65,81,86) 前600/本720度/前$1,399本$1,625、B3F(5樁:18,28,36,48,51) 前960/本800度/前$2,241本$1,667；12/1環保室後門DIY紗窗安裝完成（結案）；園藝維護四家完成報價並統整比價表（12/2綠常春重新報價、12/3園藝場勘待報價）；115年度應報備水井使用權10/14完成、建築物公共安全檢查12/3檢查；11/20大毅協理與毛先生噪音測試，11/25毛先生簽署發電機噪音改善同意切結書並傳送稽查人員（改案完成結案）；下次會議時間：116年01月  日(  ）19:30。",
+          nextMeeting: "116年01月  日(  ）19:30",
+          agendas: [
+            {
+              id: "ag-12-1",
+              title: "案一、規約第三十二條第四款至第五款增訂案",
+              desc: "為健全管理費催繳及違規處置機制，增訂訴訟及律師費負擔（10萬以下6萬、逾10～150萬10萬、逾150萬20萬，並另給付等額款項納入公共基金）及房屋出售／移轉欠費結清或書面承接並經管委會同意，通過後納入第二屆區權會表決。",
+              beforeRule: "（現行規約第三十二條尚無第四款、第五款規定）",
+              afterRule: "四、區分所有權人、住戶或訪客因故意或過失行為致社區受有損害，或有積欠管理費、違約金及其他依本規約或相關管理辦法應繳納之費用，經管理委員會催告後仍未履行義務，致管理委員會須依法採取民事或刑事法律程序並委任律師者，依法或依有效約定負有給付義務之人，除應負擔原應繳納之費用及損害賠償外，另應負擔管理委員會因此支出之合理且必要之律師費、裁判費及其他相關訴訟費用，並另行給付與前述訴訟所生各項費用等額之款項，納入社區公共基金帳戶。各審級律師費以實際支出金額為準，其請求上限依下列標準辦理：訴訟標的（請求金額）新臺幣10萬元以下：6萬元；逾新臺幣10萬元至150萬元：10萬元；逾新臺幣150萬元：20萬元。前述費用之請求及負擔，應符合相關法令規定，並留存相關支出憑證。\n五、區分所有權人或住戶如有積欠管理費及其他應繳費用，應於房屋出售、所有權移轉或搬遷前全數結清。尚未結清者，管理中心得於必要範圍內主動告知受委託之房屋仲介及繼受人相關欠費情形，並提醒其於房屋交易及交屋前確認欠費清償事宜。原區分所有權人未結清之管理費用，應於所有權移轉前由原區分所有權人與繼受人就欠費承接及清償責任作成書面約定，並取得管理委員會同意。",
+              decision: "（尚未成會，待會中決議）",
+              isRuleAmendment: true
+            },
+            {
+              id: "ag-12-2",
+              title: "案二、規約第卅八條增訂違約金宣導及適應期條文追認案",
+              desc: "明定本次規約新增或修訂之違約金規定，區權會決議通過並公告日起三個月為宣導及適應期，第四個月起正式執行，不因年度更替、管委會任期屆滿或改選重新起算。",
+              beforeRule: "（現行規約尚無第卅八條違約金宣導及適應期規定）",
+              afterRule: "第卅八條：本次規約新增或修訂之違約金相關規定，經區分所有權人會議決議通過後，自公告之日起三個月內為宣導及適應期，期間僅予以勸導、制止及違規紀錄，不收取違約金。自宣導及適應期屆滿之次日起，正式依本規約及相關管理辦法所定之違約金金額及處理程序執行。前述宣導及適應期僅適用於本次規約修訂，不因年度更替、管理委員會任期屆滿或改選而重新起算。",
+              decision: "（尚未成會，待會中決議）",
+              isRuleAmendment: true
+            },
+            {
+              id: "ag-12-3",
+              title: "案三、116年度廚餘清運合約續約案",
+              desc: "廠商115/12/15通知：116年1月至6月暫不收焚化廠處理費，每月新台幣1,313元整（含稅）；116年7月至12月含焚化廠處理費，每月新台幣1,730元整（含稅）；若市府延長減免則續按每月1,313元整（含稅）。",
+              decision: "（尚未成會，待會中決議）",
+              isRuleAmendment: false
+            },
+            {
+              id: "ag-12-4",
+              title: "案四、住戶意見單討論",
+              desc: "截至12月16日止，收到意見單共計1份，詳如（附件一）。",
+              decision: "（尚未成會，待會中決議）",
+              isRuleAmendment: false
+            }
+          ],
+          motion: "（尚未成會，待會中填寫）"
+        }
+      ],
+      contracts: [
+        { name: "大毅建設保固", period: "保固至 116/03/20 止", amount: "保固期內", alert: "warning", note: "全棟建設保固倒數追蹤（含公設／梯廳排煙窗玻璃116/03前修復）" },
+        { name: "園藝維護 - 九如園藝", period: "保固至 116/01/31 止（含維養）", amount: "保固／報價比價中", alert: "warning", note: "116/02/01 起由管委會負擔，已完成四家報價比價表" },
+        { name: "廚餘清運 - 鈞頓（阿祥牧場）", period: "115/01/31 ~ 115/12/31", amount: "$1,313/桶（含稅）", alert: "warning", note: "116年度續約案：1~6月$1,313/月、7~12月$1,730/月（含稅）" },
+        { name: "保全與物管 - 伯克錸物業", period: "115/04/01 ~ 116/03/31", amount: "依合約", alert: "normal", note: "搭配公共意外責任險回饋" },
+        { name: "公共意外責任險 - 中國信託", period: "115/04/01 ~ 116/03/31", amount: "伯克錸回饋", alert: "normal", note: "社區公共意外責任險" },
+        { name: "電梯維護 - 台灣三菱電梯", period: "115/11/01 ~ 118/10/31", amount: "$25,800/月（含稅）", alert: "normal", note: "三年期（36個月）合約，總額 $928,800 元" },
+        { name: "機電保養 - 太古瑋倫", period: "115/04/01 ~ 116/04/30", amount: "$7,000/月（含稅）", alert: "normal", note: "每月2次，第一年簽訂13個月" },
+        { name: "清潔＆特清 - 瀧鍠環保", period: "115/05/01 ~ 116/04/30", amount: "$96,000/月（含稅）", alert: "normal", note: "清潔人員2名及11項特清項目" },
+        { name: "影印機租賃 - 富源科技", period: "115/05/01 ~ 116/04/30", amount: "$18,000/年", alert: "normal", note: "彩色可抵6000張或全印黑白可抵60000張" },
+        { name: "垃圾清運 - 健發廢棄物清理", period: "115/12/01 ~ 116/11/30", amount: "$12,600/月（含稅）", alert: "normal", note: "每週3次、1,100L子車免費提供" },
+        { name: "資源回收 - 瀧鍠環保", period: "115/12/15 ~ 116/12/14", amount: "$1,000/月（含稅）", alert: "normal", note: "每週1~2次清運，另保麗龍包月$500/月（合計$1,500/月）" },
+        { name: "今網 - 社區網路", period: "115/05/20 ~ 117/05/19", amount: "電費回饋 $3,600/年", alert: "normal", note: "3月回饋1-6月、9月回饋7-12月電費補助" },
+        { name: "今網 - 代收委託", period: "115/05/20 ~ 117/05/19", amount: "依合約", alert: "normal", note: "社區代收委託服務" },
+        { name: "水井使用權", period: "期限至 120/09/14", amount: "應報備項目", alert: "normal", note: "10/14完成展延/移轉；延長申請作業期120/07/15~120/09/14" },
+        { name: "宜居陽台回報", period: "第一年至 116/06/30", amount: "應報備項目", alert: "normal", note: "管理維護表＋陽台照" },
+        { name: "充電樁 - 充壩", period: "尚無正式合約", amount: "待確認", alert: "normal", note: "6/1起開放住戶申請安裝，採簡易型二段式時間電價" }
+      ],
+      repairs: [
+        { date: "4/15", location: "外圍前庭", desc: "三棵樹疑似枯萎", progress: "目前三棵樹都已經長新葉，繼續觀察", status: "open" },
+        { date: "4/18", location: "外圍前庭", desc: "白色裝置藝術前，插地燈不亮", progress: "已向工務主任報修。(12月底完成)", status: "open" },
+        { date: "4/21", location: "地下室B2", desc: "發現地面凹洞", progress: "11/25回報完成 結案", status: "closed" },
+        { date: "4/26", location: "2、6、20、22樓", desc: "嵌燈、感應燈、住戶門口燈、電梯口嵌燈不亮", progress: "已向工務主任報修(12月底完成)", status: "open" },
+        { date: "5/2", location: "頂樓曬被場", desc: "階梯燈一盞故障", progress: "已報修工務主任(12月底完成)", status: "open" },
+        { date: "8/11", location: "B1往B2車道口", desc: "牆面有抓漏痕跡，需重新補漆", progress: "已報修工務主任(11月底完成)", status: "open" },
+        { date: "8/11", location: "B3停車場", desc: "有幾處原本白色腳印變黑色塗鴉", progress: "11/25回報完成 結案", status: "closed" },
+        { date: "8/13", location: "1F健身房", desc: "左1跑步機前玻璃有一條長刮痕", progress: "10/27完成 結案", status: "closed" },
+        { date: "8/16", location: "16樓貨梯口", desc: "樓層牌掉落", progress: "主委已將掉落之樓層牌送至管理中心，並通知李主任。", status: "open" },
+        { date: "8/20", location: "1F走道造型牆", desc: "造型牆圓形處有污漬，經高壓水槍清洗後仍無法去除", progress: "已通報工務主任(10/31完成)", status: "open" },
+        { date: "8/20", location: "1F外走道屋簷", desc: "走道屋簷有手印及髒污", progress: "已報修工務主任(10/31完成)", status: "open" },
+        { date: "115/08", location: "12樓梯廳", desc: "排煙窗玻璃多處刮痕", progress: "各樓層梯廳修復於116年3月前完成", status: "open" },
+        { date: "9/22", location: "1F前庭景觀池", desc: "右池邊有三支出水管沒有出水現象", progress: "追蹤檢修中", status: "open" },
+        { date: "9/24", location: "B1景觀機房", desc: "增設除毛器旁牆面防水板", progress: "已報修工務主任", status: "open" },
+        { date: "10/20", location: "環保室後門排風區", desc: "排風音量超過法定分貝音量；11/20噪音測試、11/25簽署切結書", progress: "11/25完成切結書並傳送稽查人員，改案完成結案", status: "closed" },
+        { date: "10/20", location: "空中酒吧、R2F消防中繼室", desc: "玻璃窗皆有漏水、滲水狀況", progress: "11/25回報修補完成，待觀察", status: "open" },
+        { date: "11/1", location: "1F外圍", desc: "右魚池旁圓型條燈閃爍、健身房外插地燈閃爍", progress: "已列入12月例會追蹤", status: "open" },
+        { date: "11/1", location: "1F交誼廳", desc: "長型桌上面小鳥燈閃爍", progress: "已列入12月例會追蹤", status: "open" },
+        { date: "11/22", location: "RF曬被場", desc: "1.左側花圃噴灌水量太強需調整 2.曬被場後面花台滴灌頭脫落", progress: "已列入12月例會追蹤", status: "open" },
+        { date: "11/25", location: "B2F", desc: "83車位旁有腳印無法清除", progress: "已列入12月例會追蹤", status: "open" },
+        { date: "12/1", location: "環保室後門", desc: "環保室後門紗網增設", progress: "12/1保全完成DIY紗窗備件安裝，已完成結案", status: "closed" }
+      ],
+      proposals: [
+        {
+          no: "提案一",
+          title: "管理費逾期繳納相關規約修訂案（含規約第32條第4、5款增訂）",
+          before: "現行規約第32條無第4、5款訴訟／律師費上限與所有權移轉欠費承接明文。",
+          after: "增訂第32條第4款（各審級律師費上限：10萬以下6萬、逾10～150萬10萬、逾150萬20萬，另給付等額款項納入公共基金）及第5款（移轉前結清欠費或書面承接並經管委會同意）。",
+          note: "12月例會審議後提送116/01/09第二屆區權會表決"
+        },
+        {
+          no: "提案二",
+          title: "增訂違反社區規約之違約金規定案（含規約第38條宣導及適應期）",
+          before: "現行規約無違約金宣導及適應期專條。",
+          after: "涵蓋停車場違規停車、社區禁菸、垃圾分類、公設及地下停車場堆放雜物；第38條明定公告日起3個月為宣導及適應期，第4個月起正式執行。",
+          note: "宣導及適應期不因年度更替或改選重新起算"
+        },
+        {
+          no: "提案三",
+          title: "管理費年繳95折優惠規定案",
+          before: "無年繳95折優惠條款。",
+          after: "年繳管理費須於3/31前完成，欠繳前期管理費無法享有本優惠，折扣優惠以四捨五入計費。",
+          note: "列入116/01/09第二屆區權會議程"
+        },
+        {
+          no: "提案四",
+          title: "宜居陽台政府回饋金運用方式討論案",
+          before: "尚待研議運用方式。",
+          after: "依政府宜居陽台相關規定與回饋金用途研議社區運用方式。",
+          note: "列入116/01/09第二屆區權會議程"
+        },
+        {
+          no: "提案五",
+          title: "管理委員會席次增加及規約修訂案",
+          before: "現行第一屆管理委員會委員配置。",
+          after: "研議管理委員會席次增加及對應社區規約條文修訂。",
+          note: "列入116/01/09第二屆區權會議程"
+        }
+      ]
+    };
+
+    let state = loadState();
+    let pendingDeleteCallback = null;
+    let finalizingMeetingId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(INITIAL_DATA);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.meetings) || parsed.meetings.length === 0) {
+          return structuredClone(INITIAL_DATA);
+        }
+        return parsed;
+      } catch (e) {
+        return structuredClone(INITIAL_DATA);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function openConfirmModal(title, desc, targetLabel, onConfirm) {
+      pendingDeleteCallback = onConfirm;
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-desc").textContent = desc;
+      document.getElementById("confirm-modal-target").textContent = targetLabel;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeConfirmModal() {
+      pendingDeleteCallback = null;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirmModal);
+    document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+      const fn = pendingDeleteCallback;
+      closeConfirmModal();
+      if (typeof fn === "function") fn();
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMultiline(str) {
+      return escapeHtml(str).replace(/\n/g, "<br />");
+    }
+
+    function render() {
+      document.querySelectorAll("#main-nav .nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+
+      const root = document.getElementById("app-root");
+      if (state.activeTab === "dashboard") {
+        root.innerHTML = renderDashboard();
+      } else if (state.activeTab === "meetings") {
+        root.innerHTML = renderMeetings();
+        bindMeetingsEvents();
+      } else if (state.activeTab === "contracts") {
+        root.innerHTML = renderContracts();
+        bindContractsEvents();
+      } else if (state.activeTab === "repairs") {
+        root.innerHTML = renderRepairs();
+        bindRepairsEvents();
+      } else if (state.activeTab === "rules") {
+        root.innerHTML = renderRules();
+      }
+    }
+
+    function renderDashboard() {
+      const latest = state.meetings.find((m) => m.id === "m-115-12") || state.meetings[state.meetings.length - 1];
+      const openRepairs = state.repairs.filter((r) => r.status === "open").length;
+      const closedRepairs = state.repairs.filter((r) => r.status === "closed").length;
+
+      return `
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">社區入住現況（統計至 115/12/20）</div>
+            <div class="kpi-value">47.13%（41 / 87 戶）</div>
+            <div class="kpi-sub">承租 2 戶｜裝潢中 8 戶｜未售 9 戶</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">社區資金總計（115/12/20）</div>
+            <div class="kpi-value">$9,100,654</div>
+            <div class="kpi-sub">活儲/專戶 $3,090,654｜定存 $6,000,000｜零用金 $10,000</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">可活用金額 / 公共基金</div>
+            <div class="kpi-value">$2,543,008</div>
+            <div class="kpi-sub">公共基金 $6,557,646（不可動用）</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">10～12 月管理費收繳（115/12/20）</div>
+            <div class="kpi-value">$1,412,451 / $1,516,251</div>
+            <div class="kpi-sub">未繳 $103,800（6 戶：A03、A22、B02、B22、C07、D14）</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">115/12 大公用電（10/27~11/24）</div>
+            <div class="kpi-value">10,960 度</div>
+            <div class="kpi-sub">契約容量 75 kW｜經常最高需量 48 kW</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">修繕追蹤 / 12月例會狀態</div>
+            <div class="kpi-value">追蹤 ${openRepairs} 項 / 結案 ${closedRepairs} 項</div>
+            <div class="kpi-sub">${latest ? escapeHtml(latest.title) : ""}（預定 115/12/22 19:30）</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">115 年 03 月～12 月歷次例會重點一覽</h2>
+            <button class="btn btn-primary" onclick="switchTab('meetings')">前往例會紀錄與定稿</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>月份／期別</th>
+                  <th>會議時間</th>
+                  <th>統計基準日</th>
+                  <th>入住率／戶數</th>
+                  <th>出席人數</th>
+                  <th>財務／收繳重點</th>
+                  <th>狀態</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.meetings.map((m) => `
+                  <tr>
+                    <td><strong>${escapeHtml(m.monthLabel)}</strong></td>
+                    <td>${escapeHtml(m.dateTime)}</td>
+                    <td>${escapeHtml(m.statDate)}</td>
+                    <td>${escapeHtml(m.units.occupancyRate)}（入住 ${m.units.occupied} 戶）</td>
+                    <td>應到 ${escapeHtml(m.shouldAttend)}／實到 ${escapeHtml(m.presentCount)}／委託 ${escapeHtml(m.proxyCount)}</td>
+                    <td>${escapeHtml(m.collectionSummary)}</td>
+                    <td>
+                      <span class="pill ${m.status === "official" ? "pill-official" : "pill-draft"}">
+                        ${m.status === "official" ? "正式會議紀錄" : "會前草案・尚未成會"}
+                      </span>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMeetings() {
+      const collapsed = localStorage.getItem(SIDEBAR_KEY) === "1";
+      const current = state.meetings.find((m) => m.id === state.selectedMeetingId) || state.meetings[0];
+      state.selectedMeetingId = current.id;
+
+      return `
+        <div class="meetings-layout ${collapsed ? "collapsed" : ""}" id="meetings-layout">
+          <aside class="sidebar-panel">
+            <div class="sidebar-top">
+              <span class="sidebar-title" style="font-weight: 700; font-size: 0.92rem;">例會場次列表</span>
+              <button class="icon-btn" id="toggle-sidebar-btn" title="收合／展開例會場次列表 (Alt+[)">
+                ${collapsed ? "展開 »" : "« 收合"}
+              </button>
+            </div>
+            <div class="session-list">
+              ${state.meetings.map((m) => `
+                <button class="session-item ${m.id === current.id ? "active" : ""}" data-select-meeting="${m.id}">
+                  <div class="session-item-top">
+                    <span>${escapeHtml(m.monthLabel)}</span>
+                    <span class="pill ${m.status === "official" ? "pill-official" : "pill-draft"}">
+                      ${m.status === "official" ? "正式紀錄" : "會前草案"}
+                    </span>
+                  </div>
+                  <div class="session-item-meta">${escapeHtml(m.title)}</div>
+                  <div class="session-item-meta">${escapeHtml(m.dateTime)}</div>
+                </button>
+              `).join("")}
+            </div>
+          </aside>
+
+          <section>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <h2 class="card-title" style="font-size: 1.2rem;">${escapeHtml(current.title)}</h2>
+                    <span class="pill ${current.status === "official" ? "pill-official" : "pill-draft"}">
+                      ${current.status === "official" ? "正式會議紀錄（已定稿）" : "會前草案（尚未成會）"}
+                    </span>
+                  </div>
+                </div>
+                <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  ${current.status !== "official" ? `
+                    <button class="btn btn-success" id="open-finalize-btn">會議完成・轉為正式會議紀錄</button>
+                  ` : `
+                    <button class="btn" id="revert-draft-btn">轉回會前草案</button>
+                  `}
+                  <button class="btn btn-primary" id="open-pdf-btn">下載 PDF 版</button>
+                  <button class="btn btn-danger" id="delete-meeting-btn">刪除場次</button>
+                </div>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-cell">
+                  <div class="info-cell-label">會議時間</div>
+                  <div class="info-cell-val">${escapeHtml(current.dateTime)}</div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-cell-label">會議地點</div>
+                  <div class="info-cell-val">${escapeHtml(current.location)}</div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-cell-label">主席</div>
+                  <div class="info-cell-val">${escapeHtml(current.chair)}</div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-cell-label">紀錄</div>
+                  <div class="info-cell-val">${escapeHtml(current.recorder)}</div>
+                </div>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-cell">
+                  <div class="info-cell-label">出席人數統計</div>
+                  <div class="info-cell-val">應出席 ${escapeHtml(current.shouldAttend)}｜實際出席 ${escapeHtml(current.presentCount)}｜委託出席 ${escapeHtml(current.proxyCount)}</div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-cell-label">出席委員</div>
+                  <div class="info-cell-val">${escapeHtml(current.members)}</div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-cell-label">列席人員</div>
+                  <div class="info-cell-val">${escapeHtml(current.attendees)}</div>
+                </div>
+                <div class="info-cell">
+                  <div class="info-cell-label">下次會議時間</div>
+                  <div class="info-cell-val">${escapeHtml(current.nextMeeting)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">貳、社區概況、財務報告與管理費收繳</h3>
+                <span style="font-size: 0.82rem; color: var(--text-muted);">統計基準：${escapeHtml(current.statDate)}</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width: 190px;">項目類別</th>
+                      <th>內容明細</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>社區戶數概況</strong></td>
+                      <td>總戶數 ${current.units.total} 戶｜入住率 ${escapeHtml(current.units.occupancyRate)}｜入住戶數 ${current.units.occupied} 戶｜承租戶數 ${current.units.rented} 戶｜裝潢中 ${current.units.decorating} 戶｜未售戶數 ${current.units.unsold} 戶</td>
+                    </tr>
+                    <tr>
+                      <td><strong>財務資金明細</strong></td>
+                      <td>${escapeHtml(current.financeSummary)}</td>
+                    </tr>
+                    <tr>
+                      <td><strong>管理費收繳概況</strong></td>
+                      <td>${escapeHtml(current.collectionSummary)}</td>
+                    </tr>
+                    <tr>
+                      <td><strong>公用電、電表與工作報告</strong></td>
+                      <td>${escapeHtml(current.extraReport)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">參、議題討論與規約修訂／增訂並排對照</h3>
+              </div>
+              ${current.agendas.map((ag, idx) => `
+                <div class="agenda-card">
+                  <div class="agenda-head">
+                    <div class="agenda-title">${escapeHtml(ag.title)}</div>
+                    <button class="btn btn-danger no-print" data-delete-agenda="${idx}">刪除議案</button>
+                  </div>
+                  <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px;">
+                    <strong>說明：</strong>${escapeHtml(ag.desc)}
+                  </div>
+                  ${ag.isRuleAmendment ? `
+                    <div class="side-by-side">
+                      <div class="side-col">
+                        <div class="side-col-title">修訂／增訂前</div>
+                        <div style="font-size: 0.88rem;">${formatMultiline(ag.beforeRule)}</div>
+                      </div>
+                      <div class="side-col">
+                        <div class="side-col-title">修訂／增訂後</div>
+                        <div style="font-size: 0.88rem;">${formatMultiline(ag.afterRule)}</div>
+                      </div>
+                    </div>
+                  ` : ""}
+                  <div style="margin-top: 10px; font-size: 0.9rem;">
+                    <strong>決議：</strong>${escapeHtml(ag.decision)}
+                  </div>
+                </div>
+              `).join("")}
+
+              <div class="agenda-card" style="margin-bottom: 0;">
+                <div class="agenda-title" style="margin-bottom: 6px;">肆、臨時動議</div>
+                <div style="font-size: 0.9rem;">${escapeHtml(current.motion)}</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderContracts() {
+      const warningItems = state.contracts.filter((c) => c.alert === "warning");
+      const list = state.contractFilter === "ALL"
+        ? state.contracts
+        : state.contracts.filter((c) => c.alert === state.contractFilter);
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">廠商合約＆保固預警（共 ${state.contracts.length} 項）</h2>
+            <div class="filter-row" style="margin: 0;">
+              <button class="btn ${state.contractFilter === "ALL" ? "btn-primary" : ""}" data-cfilter="ALL">全部項目 (${state.contracts.length})</button>
+              <button class="btn ${state.contractFilter === "warning" ? "btn-primary" : ""}" data-cfilter="warning">保固／續約預警 (${warningItems.length})</button>
+            </div>
+          </div>
+
+          <div style="background: var(--warning-soft); border: 1px solid #fde68a; border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem;">
+            <strong>近期重點預警：</strong>
+            大毅建設保固至 <strong>116/03/20</strong> 止；園藝保固至 <strong>116/01/31</strong> 止（116/02/01 起由管委會負擔，已完成四家報價比價表）；鈞頓廚餘清運 <strong>115/12/31</strong> 到期（116年1～6月 $1,313/月含稅、7～12月 $1,730/月含稅）。
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>廠商／項目</th>
+                  <th>合約／保固期間</th>
+                  <th>合約金額／費用</th>
+                  <th>備註說明</th>
+                  <th class="no-print">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map((c, idx) => `
+                  <tr>
+                    <td><strong>${escapeHtml(c.name)}</strong></td>
+                    <td>${escapeHtml(c.period)}</td>
+                    <td>${escapeHtml(c.amount)}</td>
+                    <td>${escapeHtml(c.note)}</td>
+                    <td class="no-print">
+                      <button class="btn btn-danger" data-delete-contract="${idx}">刪除</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRepairs() {
+      const openCount = state.repairs.filter((r) => r.status === "open").length;
+      const closedCount = state.repairs.filter((r) => r.status === "closed").length;
+      const rows = state.repairs.filter((r) => state.repairFilter === "ALL" || r.status === state.repairFilter);
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">公設異常修繕看板</h2>
+            <div class="filter-row" style="margin: 0;">
+              <button class="btn ${state.repairFilter === "ALL" ? "btn-primary" : ""}" data-rfilter="ALL">全部 (${state.repairs.length})</button>
+              <button class="btn ${state.repairFilter === "open" ? "btn-primary" : ""}" data-rfilter="open">追蹤中 (${openCount})</button>
+              <button class="btn ${state.repairFilter === "closed" ? "btn-primary" : ""}" data-rfilter="closed">已完成／結案 (${closedCount})</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>報修日期</th>
+                  <th>位置</th>
+                  <th>異常內容</th>
+                  <th>處理進度</th>
+                  <th>狀態</th>
+                  <th class="no-print">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r, idx) => `
+                  <tr>
+                    <td>${escapeHtml(r.date)}</td>
+                    <td><strong>${escapeHtml(r.location)}</strong></td>
+                    <td>${escapeHtml(r.desc)}</td>
+                    <td>${escapeHtml(r.progress)}</td>
+                    <td>
+                      <span class="pill ${r.status === "closed" ? "pill-official" : "pill-draft"}">
+                        ${r.status === "closed" ? "已完成／結案" : "追蹤中"}
+                      </span>
+                    </td>
+                    <td class="no-print">
+                      <button class="btn btn-danger" data-delete-repair="${idx}">刪除</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRules() {
+      return `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">第二屆區分所有權人會議（116年01月09日 星期六）擬提送提案與規約修訂並排對照</h2>
+          </div>
+          ${state.proposals.map((p) => `
+            <div class="agenda-card">
+              <div class="agenda-head">
+                <div class="agenda-title">${escapeHtml(p.no)}、${escapeHtml(p.title)}</div>
+                <span class="pill pill-draft">${escapeHtml(p.note)}</span>
+              </div>
+              <div class="side-by-side">
+                <div class="side-col">
+                  <div class="side-col-title">修訂／增訂前</div>
+                  <div style="font-size: 0.88rem;">${formatMultiline(p.before)}</div>
+                </div>
+                <div class="side-col">
+                  <div class="side-col-title">修訂／增訂後</div>
+                  <div style="font-size: 0.88rem;">${formatMultiline(p.after)}</div>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function toggleSidebar() {
+      const layout = document.getElementById("meetings-layout");
+      const btn = document.getElementById("toggle-sidebar-btn");
+      if (!layout) return;
+      const nextCollapsed = !layout.classList.contains("collapsed");
+      layout.classList.toggle("collapsed", nextCollapsed);
+      localStorage.setItem(SIDEBAR_KEY, nextCollapsed ? "1" : "0");
+      if (btn) btn.textContent = nextCollapsed ? "展開 »" : "« 收合";
+    }
+
+    function openFinalizeModal() {
+      const m = state.meetings.find((item) => item.id === state.selectedMeetingId);
+      if (!m) return;
+      finalizingMeetingId = m.id;
+      document.getElementById("fin-should").value = m.shouldAttend.includes("尚未成會") ? "5員" : m.shouldAttend;
+      document.getElementById("fin-present").value = m.presentCount.includes("尚未成會") ? "" : m.presentCount;
+      document.getElementById("fin-proxy").value = m.proxyCount.includes("尚未成會") ? "" : m.proxyCount;
+      document.getElementById("fin-next").value = m.nextMeeting;
+      document.getElementById("fin-members").value = m.members.includes("尚未成會") ? "" : m.members;
+      document.getElementById("fin-attendees").value = m.attendees.includes("尚未成會") ? "" : m.attendees;
+      document.getElementById("fin-motion").value = m.motion.includes("尚未成會") ? "" : m.motion;
+
+      const agContainer = document.getElementById("fin-agendas-container");
+      agContainer.innerHTML = m.agendas.map((ag, idx) => `
+        <div style="margin-bottom: 10px;">
+          <div class="info-cell-label" style="margin-bottom: 4px;">${escapeHtml(ag.title)} — 決議</div>
+          <textarea data-fin-decision="${idx}" placeholder="輸入本案決議">${ag.decision.includes("尚未成會") ? "" : escapeHtml(ag.decision)}</textarea>
+        </div>
+      `).join("");
+
+      const modal = document.getElementById("finalize-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeFinalizeModal() {
+      finalizingMeetingId = null;
+      const modal = document.getElementById("finalize-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("fin-cancel-btn").addEventListener("click", closeFinalizeModal);
+    document.getElementById("fin-save-btn").addEventListener("click", () => {
+      const m = state.meetings.find((item) => item.id === finalizingMeetingId);
+      if (!m) return;
+      m.shouldAttend = document.getElementById("fin-should").value.trim() || m.shouldAttend;
+      m.presentCount = document.getElementById("fin-present").value.trim() || m.presentCount;
+      m.proxyCount = document.getElementById("fin-proxy").value.trim() || m.proxyCount;
+      m.nextMeeting = document.getElementById("fin-next").value.trim() || m.nextMeeting;
+      m.members = document.getElementById("fin-members").value.trim() || m.members;
+      m.attendees = document.getElementById("fin-attendees").value.trim() || m.attendees;
+      m.motion = document.getElementById("fin-motion").value.trim() || m.motion;
+
+      document.querySelectorAll("[data-fin-decision]").forEach((ta) => {
+        const idx = Number(ta.dataset.finDecision);
+        if (m.agendas[idx]) {
+          m.agendas[idx].decision = ta.value.trim() || m.agendas[idx].decision;
+        }
+      });
+
+      m.status = "official";
+      saveState();
+      closeFinalizeModal();
+      render();
+      showToast("已轉為正式會議紀錄");
+    });
+
+    function buildPdfHtml(m) {
+      return `
+        <div class="pdf-sheet">
+          <div class="pdf-header">
+            <h2 style="margin: 0 0 4px;">大毅一嶼管理委員會</h2>
+            <div style="font-size: 1rem; font-weight: 700;">${escapeHtml(m.title)}（${m.status === "official" ? "正式會議紀錄" : "會前草案"}）</div>
+          </div>
+
+          <table style="margin-bottom: 14px;">
+            <tbody>
+              <tr>
+                <th style="width: 140px;">會議時間</th>
+                <td>${escapeHtml(m.dateTime)}</td>
+                <th style="width: 140px;">會議地點</th>
+                <td>${escapeHtml(m.location)}</td>
+              </tr>
+              <tr>
+                <th>主席</th>
+                <td>${escapeHtml(m.chair)}</td>
+                <th>紀錄</th>
+                <td>${escapeHtml(m.recorder)}</td>
+              </tr>
+              <tr>
+                <th>出席人數</th>
+                <td colspan="3">應出席 ${escapeHtml(m.shouldAttend)}｜實際出席 ${escapeHtml(m.presentCount)}｜委託出席 ${escapeHtml(m.proxyCount)}</td>
+              </tr>
+              <tr>
+                <th>出席委員</th>
+                <td colspan="3">${escapeHtml(m.members)}</td>
+              </tr>
+              <tr>
+                <th>列席人員</th>
+                <td colspan="3">${escapeHtml(m.attendees)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 style="margin: 14px 0 8px; font-size: 0.98rem;">貳、社區概況、財務報告與管理費收繳（統計至 ${escapeHtml(m.statDate)}）</h3>
+          <table style="margin-bottom: 14px;">
+            <tbody>
+              <tr>
+                <th style="width: 170px;">社區戶數概況</th>
+                <td>總戶數 ${m.units.total} 戶｜入住率 ${escapeHtml(m.units.occupancyRate)}｜入住 ${m.units.occupied} 戶｜承租 ${m.units.rented} 戶｜裝潢中 ${m.units.decorating} 戶｜未售 ${m.units.unsold} 戶</td>
+              </tr>
+              <tr>
+                <th>財務資金明細</th>
+                <td>${escapeHtml(m.financeSummary)}</td>
+              </tr>
+              <tr>
+                <th>管理費收繳概況</th>
+                <td>${escapeHtml(m.collectionSummary)}</td>
+              </tr>
+              <tr>
+                <th>公用電、電表與工作報告</th>
+                <td>${escapeHtml(m.extraReport)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 style="margin: 14px 0 8px; font-size: 0.98rem;">參、議題討論</h3>
+          ${m.agendas.map((ag) => `
+            <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
+              <div style="font-weight: 700; margin-bottom: 4px;">${escapeHtml(ag.title)}</div>
+              <div style="font-size: 0.88rem; margin-bottom: 6px;">說明：${escapeHtml(ag.desc)}</div>
+              ${ag.isRuleAmendment ? `
+                <div class="side-by-side" style="margin: 8px 0;">
+                  <div class="side-col">
+                    <div class="side-col-title">修訂／增訂前</div>
+                    <div style="font-size: 0.85rem;">${formatMultiline(ag.beforeRule)}</div>
+                  </div>
+                  <div class="side-col">
+                    <div class="side-col-title">修訂／增訂後</div>
+                    <div style="font-size: 0.85rem;">${formatMultiline(ag.afterRule)}</div>
+                  </div>
+                </div>
+              ` : ""}
+              <div style="font-size: 0.88rem; font-weight: 600;">決議：${escapeHtml(ag.decision)}</div>
+            </div>
+          `).join("")}
+
+          <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
+            <div style="font-weight: 700; margin-bottom: 4px;">肆、臨時動議</div>
+            <div style="font-size: 0.88rem;">${escapeHtml(m.motion)}</div>
+          </div>
+
+          <div style="font-size: 0.9rem; font-weight: 600;">伍、下次會議時間：${escapeHtml(m.nextMeeting)}</div>
+
+          <div class="pdf-sign-box">
+            <div class="pdf-sign-card">主任委員簽章</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPdfModal() {
+      const m = state.meetings.find((item) => item.id === state.selectedMeetingId);
+      if (!m) return;
+      document.getElementById("pdf-preview-content").innerHTML = buildPdfHtml(m);
+      const modal = document.getElementById("pdf-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    document.getElementById("pdf-close-btn").addEventListener("click", () => {
+      const modal = document.getElementById("pdf-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    });
+
+    document.getElementById("pdf-download-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    function bindMeetingsEvents() {
+      const toggleBtn = document.getElementById("toggle-sidebar-btn");
+      if (toggleBtn) toggleBtn.addEventListener("click", toggleSidebar);
+
+      document.querySelectorAll("[data-select-meeting]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedMeetingId = btn.dataset.selectMeeting;
+          saveState();
+          render();
+        });
+      });
+
+      const finBtn = document.getElementById("open-finalize-btn");
+      if (finBtn) finBtn.addEventListener("click", openFinalizeModal);
+
+      const revertBtn = document.getElementById("revert-draft-btn");
+      if (revertBtn) {
+        revertBtn.addEventListener("click", () => {
+          const m = state.meetings.find((item) => item.id === state.selectedMeetingId);
+          if (!m) return;
+          m.status = "draft";
+          saveState();
+          render();
+          showToast("已轉回會前草案");
+        });
+      }
+
+      const pdfBtn = document.getElementById("open-pdf-btn");
+      if (pdfBtn) pdfBtn.addEventListener("click", openPdfModal);
+
+      const delMeetingBtn = document.getElementById("delete-meeting-btn");
+      if (delMeetingBtn) {
+        delMeetingBtn.addEventListener("click", () => {
+          const m = state.meetings.find((item) => item.id === state.selectedMeetingId);
+          if (!m) return;
+          if (state.meetings.length <= 1) {
+            showToast("至少需保留一場例會紀錄");
+            return;
+          }
+          openConfirmModal(
+            "確認刪除例會場次",
+            "刪除後將無法復原此例會場次紀錄，是否確定刪除？",
+            `${m.monthLabel} — ${m.title}`,
+            () => {
+              state.meetings = state.meetings.filter((item) => item.id !== m.id);
+              state.selectedMeetingId = state.meetings[0].id;
+              saveState();
+              render();
+              showToast("已刪除例會場次");
+            }
+          );
+        });
+      }
+
+      document.querySelectorAll("[data-delete-agenda]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.deleteAgenda);
+          const m = state.meetings.find((item) => item.id === state.selectedMeetingId);
+          if (!m || !m.agendas[idx]) return;
+          const target = m.agendas[idx];
+          openConfirmModal(
+            "確認刪除討論議案",
+            "刪除後將移除此討論議案內容，是否確定刪除？",
+            target.title,
+            () => {
+              m.agendas.splice(idx, 1);
+              saveState();
+              render();
+              showToast("已刪除討論議案");
+            }
+          );
+        });
+      });
+    }
+
+    function bindContractsEvents() {
+      document.querySelectorAll("[data-cfilter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.contractFilter = btn.dataset.cfilter;
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-delete-contract]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.deleteContract);
+          const item = state.contracts[idx];
+          if (!item) return;
+          openConfirmModal(
+            "確認刪除合約／保固項目",
+            "是否確定刪除此筆合約／保固紀錄？",
+            item.name,
+            () => {
+              const realIdx = state.contracts.indexOf(item);
+              if (realIdx > -1) state.contracts.splice(realIdx, 1);
+              saveState();
+              render();
+              showToast("已刪除合約／保固項目");
+            }
+          );
+        });
+      });
+    }
+
+    function bindRepairsEvents() {
+      document.querySelectorAll("[data-rfilter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.repairFilter = btn.dataset.rfilter;
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-delete-repair]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.deleteRepair);
+          const item = state.repairs[idx];
+          if (!item) return;
+          openConfirmModal(
+            "確認刪除修繕紀錄",
+            "是否確定刪除此筆公設異常修繕紀錄？",
+            `${item.date}｜${item.location}：${item.desc}`,
+            () => {
+              const realIdx = state.repairs.indexOf(item);
+              if (realIdx > -1) state.repairs.splice(realIdx, 1);
+              saveState();
+              render();
+              showToast("已刪除修繕紀錄");
+            }
+          );
+        });
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+      render();
+    }
+
+    document.querySelectorAll("#main-nav .nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey && e.key === "[") {
+        if (state.activeTab === "meetings") {
+          e.preventDefault();
+          toggleSidebar();
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
