@@ -1,29 +1,126 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大毅一嶼管理委員會｜例會專用系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // 設定輕盈浮島配色（天光藍、暖沙金與雲霧白，完全不使用墨綠色）
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            island: {
+              50: '#f4f9fc',
+              100: '#e6f2fa',
+              200: '#c7e3f5',
+              300: '#98cceb',
+              400: '#62b0df',
+              500: '#3c94cc',
+              600: '#2b77ad',
+              700: '#245f8c',
+              800: '#215074',
+              900: '#1f4461'
+            },
+            sand: {
+              50: '#fdfaf3',
+              100: '#faf2e1',
+              200: '#f3e1be',
+              300: '#e9cb94',
+              400: '#ddb069',
+              500: '#cf9547',
+              600: '#b87b38',
+              700: '#99602e',
+              800: '#7c4e2a',
+              900: '#654025'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', '"PingFang TC"', '"Microsoft JhengHei"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 輕盈浮島背景與卷軸樣式 */
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(152, 204, 235, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(233, 203, 148, 0.24) 0%, transparent 45%),
+        linear-gradient(180deg, #f7fbfe 0%, #fdfaf4 55%, #f6fafe 100%);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .island-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(199, 227, 245, 0.85);
+      box-shadow: 0 10px 28px -12px rgba(36, 95, 140, 0.12), 0 2px 6px -1px rgba(184, 123, 56, 0.06);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .island-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
   <!-- Toast 通知區 -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
 
   <!-- 刪除與重設防呆確認對話框（避免誤按立即刪除） -->
-  <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
-    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-xl p-6 space-y-4">
+  <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-sand-200 shadow-2xl p-6 space-y-4">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center justify-center shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
             <i data-lucide="shield-alert" class="w-5 h-5"></i>
           </div>
           <div>
-            <span id="confirm-delete-badge" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">防呆確認</span>
-            <h3 id="confirm-delete-title" class="text-base font-bold text-slate-900 mt-0.5">確認要執行此項刪除嗎？</h3>
+            <span id="confirm-delete-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sand-100 text-sand-800 border border-sand-200">刪除防呆確認</span>
+            <h3 id="confirm-delete-title" class="text-base font-bold text-slate-900 mt-1">確認要刪除此項目嗎？</h3>
           </div>
         </div>
-        <button id="btn-confirm-delete-close" type="button" aria-label="關閉確認視窗" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+        <button id="btn-confirm-delete-close" type="button" aria-label="關閉確認視窗" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="space-y-2.5 text-xs sm:text-sm">
-        <p id="confirm-delete-desc" class="text-slate-600 leading-relaxed">此操作將移除以下項目，請再次核對避免誤按：</p>
-        <div class="p-3.5 rounded-xl bg-gold-50/80 border border-gold-200 space-y-1">
-          <div id="confirm-delete-target-label" class="text-[11px] font-bold text-gold-700">目標項目</div>
+        <p id="confirm-delete-desc" class="text-slate-600 leading-relaxed">請再次核對以下目標內容，確認無誤後再點擊「確認刪除」，避免誤按導致資料遺失。</p>
+        <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 space-y-1">
+          <div id="confirm-delete-target-label" class="text-[11px] font-bold text-sand-700">目標項目</div>
           <div id="confirm-delete-target-summary" class="font-bold text-slate-900 break-words"></div>
         </div>
       </div>
@@ -32,116 +129,1455 @@
         <button id="btn-cancel-delete" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
           取消
         </button>
-        <button id="btn-proceed-delete" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-2xs transition cursor-pointer">
+        <button id="btn-proceed-delete" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition cursor-pointer">
           確認刪除
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 主內容容器 -->
-<!-- ... existing code ... -->
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">第一屆制定與修訂管理辦法總覽</h2>
-            <p class="text-xs text-slate-500">彙整 115 年 4 月至 11 月例會通過並公告施行之管理規範</p>
-          </div>
-          <div id="rules-list" class="space-y-2.5 max-h-[68vh] overflow-y-auto pr-1 text-xs"></div>
+  <!-- 頂部導覽列（浮島品牌識別） -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-island-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- 簡約浮島 SVG 標誌 -->
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-island-100 via-white to-sand-100 border border-island-200 flex items-center justify-center shrink-0 shadow-xs">
+          <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9 22L20 12L31 22L20 29L9 22Z" fill="#e6f2fa" stroke="#245f8c" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M16 20L20 15L24 20" stroke="#cf9547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <ellipse cx="20" cy="33" rx="9" ry="2.2" stroke="#62b0df" stroke-width="1.5" />
+          </svg>
         </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">大毅一嶼管理委員會｜例會專用系統</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sand-100 text-sand-800 border border-sand-200">
+              ONE ISLAND · 87戶純住宅 · 保固至 116/03/20
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 truncate">台中市北屯區豐樂北二路77號 · 第一屆管委會（115/03～115/12 例會 &amp; 116/01/09 第二屆區權會籌備）</p>
+        </div>
+      </div>
+
+      <!-- 工具按鈕區 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-export-json" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-island-50 text-island-800 border border-island-200 hover:bg-island-100 transition cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          備份 JSON
+        </button>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          匯入
+          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="btn-reset-all" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          重設原始資料
+        </button>
+      </div>
+    </div>
+
+    <!-- 分頁導覽列 -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-view="dashboard" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-island-700 text-white shadow-xs">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        總覽儀表板
+      </button>
+      <button type="button" data-view="sessions" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-island-50 hover:text-island-800">
+        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+        歷次例會紀錄 (03~12月)
+      </button>
+      <button type="button" data-view="contracts" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-island-50 hover:text-island-800">
+        <i data-lucide="file-check-2" class="w-4 h-4"></i>
+        廠商合約 &amp; 保固預警
+      </button>
+      <button type="button" data-view="repairs" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-island-50 hover:text-island-800">
+        <i data-lucide="wrench" class="w-4 h-4"></i>
+        公設異常修繕看板 (64)
+      </button>
+      <button type="button" data-view="assembly" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-island-50 hover:text-island-800">
+        <i data-lucide="scale" class="w-4 h-4"></i>
+        第二屆區權會 &amp; 管理辦法
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- 1. 總覽儀表板 -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- 近期重要日程橫幅 -->
+      <div class="rounded-2xl bg-gradient-to-r from-island-800 via-island-700 to-island-600 text-white p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-sand-100">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sand-300"></i>
+            近期重要日程 · 統計基準：115 年 12 月 20 日
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold">
+            第一屆第十次例行會議（115/12/22 19:30）＆ 第二屆區分所有權人會議（116/01/09）
+          </h2>
+          <p class="text-xs sm:text-sm text-island-100 leading-relaxed">
+            12 月例會審議規約第 32 條第 4～5 款增訂、規約第 38 條違約金 3 個月宣導期追認、116 年廚餘清運續約及住戶意見單；並籌備 116/01/09 二屆區權會（會前 30 分鐘由太古機電辦理消防宣導）。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+          <button type="button" id="btn-jump-dec" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sand-400 text-slate-900 hover:bg-sand-300 transition cursor-pointer">
+            開啟 12 月例會編輯器 →
+          </button>
+          <button type="button" id="btn-jump-assembly" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 text-white border border-white/25 hover:bg-white/25 transition cursor-pointer">
+            檢視區權會籌備
+          </button>
+        </div>
+      </div>
+
+      <!-- 六大核心指標卡片 -->
+      <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4"></div>
+
+      <!-- 數據走勢與修繕摘要 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="island-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">社區入住率演變（115/03～12）</h3>
+            <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-island-100 text-island-800">87 戶</span>
+          </div>
+          <p class="text-xs text-slate-500">從 115 年 3 月 18 戶（20.69%）穩定成長至 12 月 41 戶（47.13%）。</p>
+          <div id="occupancy-bars" class="space-y-2 pt-1"></div>
+        </div>
+
+        <div class="island-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">大公用電度數走勢（75kW）</h3>
+            <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-sand-100 text-sand-800">節電成效</span>
+          </div>
+          <p class="text-xs text-slate-500">115/09 起契約容量由 85kW 調降至 75kW，115/12 降至 10,960 度。</p>
+          <div id="power-bars" class="space-y-2 pt-1"></div>
+        </div>
+
+        <div class="island-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">公設報修案件進度（共 64 筆）</h3>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-island-100 text-island-800">即時同步</span>
+            </div>
+            <p class="text-xs text-slate-500">完整整合報修登記表 64 筆案件，建設保固期限至 116/03/20。</p>
+            <div id="dashboard-repair-stats" class="grid grid-cols-2 gap-2.5 pt-1"></div>
+          </div>
+          <button type="button" id="btn-jump-repairs" class="mt-4 w-full py-2 rounded-xl text-xs font-bold bg-island-50 text-island-800 border border-island-200 hover:bg-island-100 transition cursor-pointer">
+            前往修繕看板管理 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 歷次例會紀錄 (03~12月) -->
+    <section id="view-sessions" class="hidden space-y-4">
+      <!-- 側欄收合狀態下的快速恢復條（當左側例會場次列表收合時顯示） -->
+      <div id="collapsed-sidebar-bar" class="hidden island-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-island-100 text-island-800">
+            <i data-lucide="panel-left-open" class="w-4 h-4"></i>
+          </span>
+          <span>左側「例會場次列表」目前已收合，會議編輯區已展開為全寬檢視。</span>
+        </div>
+        <button id="btn-expand-sessions" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-island-700 text-white hover:bg-island-800 transition cursor-pointer">
+          <i data-lucide="panel-left-open" class="w-3.5 h-3.5"></i>
+          展開例會場次列表（Alt+[）
+        </button>
+      </div>
+
+      <!-- 主雙欄／單欄容器：收合時隱藏左側欄，右側自動 100% 寬度 -->
+      <div id="sessions-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- 左側：可收合的例會場次列表 -->
+        <aside id="sessions-sidebar" class="lg:col-span-4 island-card rounded-2xl p-4 space-y-3 no-print">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="flex items-center gap-1.5">
+              <button id="btn-collapse-sessions" type="button" title="收合例會場次列表（Alt+[）" aria-label="收合例會場次列表" class="p-1.5 rounded-lg text-slate-600 bg-slate-100 hover:bg-island-100 hover:text-island-800 transition cursor-pointer">
+                <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+              </button>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">例會場次列表</h2>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-collapse-sessions-text" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                收合
+              </button>
+              <button id="btn-open-new-session" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-island-700 text-white hover:bg-island-800 transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                新增例會
+              </button>
+            </div>
+          </div>
+
+          <div id="session-list" class="space-y-2 max-h-[72vh] overflow-y-auto pr-1"></div>
+        </aside>
+
+        <!-- 右側：例會紀錄編輯區（側欄收合時自動擴展為 lg:col-span-12） -->
+        <div id="session-editor-col" class="lg:col-span-8 space-y-5">
+          <div id="session-editor" class="island-card rounded-2xl p-5 sm:p-6 space-y-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 廠商合約 & 保固預警 -->
+    <section id="view-contracts" class="hidden space-y-5">
+      <div class="island-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">廠商合約管理 ＆ 建設保固預警</h2>
+          <p class="text-xs sm:text-sm text-slate-500">全棟建設保固期限至 <strong>116 年 03 月 20 日</strong>，請於保固屆滿前完成缺失複驗與結案。</p>
+        </div>
+        <button id="btn-add-contract" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-island-700 text-white hover:bg-island-800 transition cursor-pointer self-start sm:self-auto no-print">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          新增合約項目
+        </button>
+      </div>
+      <div id="contracts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 4. 公設異常修繕看板（64 筆完整資料） -->
+    <section id="view-repairs" class="hidden space-y-5">
+      <div class="island-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">公設異常修繕追蹤看板（共 64 筆）</h2>
+            <p class="text-xs sm:text-sm text-slate-500">已整合社區報修登記表全部 64 筆案件（已完工結案 40 筆、已報修 20 筆、待觀察 3 筆、施工中/已排定 1 筆）。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <select id="filter-repair-status" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 focus:border-island-500 focus:outline-none">
+              <option value="ALL">全部狀態（64 筆）</option>
+              <option value="🔴 已報修">🔴 已報修</option>
+              <option value="🔵 施工中/已排定">🔵 施工中/已排定</option>
+              <option value="🟡 待觀察">🟡 待觀察</option>
+              <option value="🟢 已完工結案">🟢 已完工結案</option>
+            </select>
+            <input id="filter-repair-keyword" type="text" placeholder="搜尋編號、地點、描述或廠商..." class="px-3 py-2 rounded-xl text-xs border border-slate-200 bg-white text-slate-700 w-52 focus:border-island-500 focus:outline-none" />
+            <button id="btn-add-repair" type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-island-700 text-white hover:bg-island-800 transition cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              新增報修
+            </button>
+          </div>
+        </div>
+
+        <div id="repairs-summary-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="repairs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 5. 第二屆區權會 & 管理辦法 -->
+    <section id="view-assembly" class="hidden space-y-5">
+      <div class="island-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sand-100 text-sand-800 border border-sand-200">116/01/09 籌備重點</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1">第二屆區分所有權人會議籌備與提案清單</h2>
+          </div>
+          <p class="text-xs text-slate-500">會前 30 分鐘由太古機電辦理消防宣導</p>
+        </div>
+        <div id="assembly-proposals" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="island-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="pb-3 border-b border-slate-100">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">第一屆制定與修訂管理辦法總覽</h2>
+          <p class="text-xs sm:text-sm text-slate-500">彙整 115 年例會通過與研議中之管理規範與規約條文</p>
+        </div>
+        <div id="rules-list" class="space-y-2.5 text-xs sm:text-sm"></div>
       </div>
     </section>
   </main>
 
   <!-- 新增例會 Modal -->
-<!-- ... existing code ... -->
-    // Modal 開關與刪除防呆確認機制
-    let pendingConfirmAction = null;
+  <div id="modal-new-session" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">新增例行會議場次</h3>
+        <button id="btn-close-new-session" type="button" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">期別／月份標籤（如 116年01月）</label>
+          <input id="new-session-month" type="text" placeholder="116年01月" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">會議名稱</label>
+          <input id="new-session-title" type="text" placeholder="第二屆第一次例行會議" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">會議時間</label>
+          <input id="new-session-date" type="text" placeholder="116 年 01 月 19 日 星期二 19:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">會議地點</label>
+          <input id="new-session-location" type="text" value="1F 媽媽教室" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button id="btn-cancel-new-session" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">取消</button>
+        <button id="btn-confirm-new-session" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-island-700 text-white hover:bg-island-800 cursor-pointer">建立場次</button>
+      </div>
+    </div>
+  </div>
 
-    function openModal(id) {
-      const m = document.getElementById(id);
-      if (!m) return;
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+  <!-- 新增／編輯報修 Modal -->
+  <div id="modal-repair" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="repair-modal-title" class="text-base font-bold text-slate-900">新增公設報修案件</h3>
+        <button id="btn-close-repair-modal" type="button" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <input id="repair-edit-sysid" type="hidden" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">報修編號</label>
+          <input id="repair-code" type="text" placeholder="261222-001" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">處理狀態</label>
+          <select id="repair-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-island-500 focus:outline-none">
+            <option value="🔴 已報修">🔴 已報修</option>
+            <option value="🔵 施工中/已排定">🔵 施工中/已排定</option>
+            <option value="🟡 待觀察">🟡 待觀察</option>
+            <option value="🟢 已完工結案">🟢 已完工結案</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">通報日期</label>
+          <input id="repair-date" type="text" placeholder="2026-12-22" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">完工日期</label>
+          <input id="repair-done-date" type="text" placeholder="未完工留空" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">公設地點</label>
+          <input id="repair-location" type="text" placeholder="如：1F 大廳、B1 車道" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">負責廠商</label>
+          <input id="repair-vendor" type="text" placeholder="如：大毅建設、九如園藝" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-semibold text-slate-700 mb-1">故障／修繕描述</label>
+          <textarea id="repair-desc" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none"></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-semibold text-slate-700 mb-1">處理紀錄／備註</label>
+          <input id="repair-notes" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button id="btn-cancel-repair-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">取消</button>
+        <button id="btn-save-repair-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-island-700 text-white hover:bg-island-800 cursor-pointer">儲存案件</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增合約 Modal -->
+  <div id="modal-contract" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">新增廠商合約／保固項目</h3>
+        <button id="btn-close-contract-modal" type="button" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">廠商名稱</label>
+          <input id="contract-vendor" type="text" placeholder="如：太古機電" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">合約／保固項目</label>
+          <input id="contract-service" type="text" placeholder="如：消防設備檢修與宣導" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">期限或週期說明</label>
+          <input id="contract-period" type="text" placeholder="如：116/03/20 到期 或 116 年 1～12 月" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">備註說明</label>
+          <input id="contract-note" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-island-500 focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button id="btn-cancel-contract-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">取消</button>
+        <button id="btn-save-contract-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-island-700 text-white hover:bg-island-800 cursor-pointer">新增合約</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 本地儲存鍵值
+    const STORAGE_KEY = 'dayi_yiyu_meeting_system_v2';
+    const SIDEBAR_COLLAPSED_KEY = 'dayi_yiyu_sessions_sidebar_collapsed_v1';
+
+    // 完整 64 筆公設報修案件（40 筆已完工結案、20 筆已報修、3 筆待觀察、1 筆施工中/已排定）
+    const INITIAL_REPAIRS_64 = [
+      { id: '260309001', status: '🟢 已完工結案', date: '2026-03-09', source: '社區經理', location: '環保室後區', description: '排風區一塊壁磚破損', urgency: '', vendor: '大毅建設', cost: '大毅建設', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260309001' },
+      { id: '260415001', status: '🟢 已完工結案', date: '2026-04-15', source: '住戶報修', location: '住戶專有室內', description: '4/24主委告知有三戶室內有壁癌', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260415001' },
+      { id: '260417001', status: '🟡 待觀察', date: '2026-04-17', source: '', location: '外圍前庭', description: '三棵樹疑似枯萎', urgency: '', vendor: '九如園藝', cost: '大毅建設', doneDate: '', notes: '', sysId: 'OLD-260417001' },
+      { id: '260418001', status: '🔴 已報修', date: '2026-04-18', source: '', location: '外圍前庭', description: '白色裝置藝術前，插地燈不亮', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260418001' },
+      { id: '260421001', status: '🟢 已完工結案', date: '2026-04-21', source: '', location: 'R層lounge 吧', description: '櫃檯缺角', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260421001' },
+      { id: '260421002', status: '🟢 已完工結案', date: '2026-04-21', source: '', location: 'B3消防機械室', description: '管線漏水', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-04-21', notes: '', sysId: 'OLD-260421002' },
+      { id: '260421003', status: '🔴 已報修', date: '2026-04-21', source: '', location: '地下室B2', description: '發現地面凹洞', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260421003' },
+      { id: '260425001', status: '🔴 已報修', date: '2026-04-25', source: '', location: '外圍前庭', description: '造型球燈兩顆故障', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260425001' },
+      { id: '260426001', status: '🔵 施工中/已排定', date: '2026-04-26', source: '', location: '2、6、20、22樓', description: '崁燈、感應燈、住戶門口燈、電梯口崁燈不亮', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260426001' },
+      { id: '260429001', status: '🔴 已報修', date: '2026-04-29', source: '', location: '10樓梯廳', description: '消防栓箱上壁磚內陷', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260429001' },
+      { id: '260502001', status: '🔴 已報修', date: '2026-05-02', source: '', location: 'R樓曬被場階梯', description: '階梯燈故障', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260502001' },
+      { id: '260511001', status: '🔴 已報修', date: '2026-05-11', source: '', location: '18F', description: '右邊逃生梯照明燈不亮', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260511001' },
+      { id: '260517001', status: '🔴 已報修', date: '2026-05-17', source: '', location: '地下停車場車道', description: '協助安裝限速牌', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260517001' },
+      { id: '260527001', status: '🟢 已完工結案', date: '2026-05-27', source: '', location: 'B1-108車位', description: '天花板疑似漏水及壁癌', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-20', notes: '主任已完成修補', sysId: 'OLD-260527001' },
+      { id: '260527002', status: '🟢 已完工結案', date: '2026-05-27', source: '', location: 'B1-B3電動車電箱', description: '廠商充霸今日欲開啟電源，發現未接電以及未放集線盒', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260527002' },
+      { id: '260528001', status: '🟢 已完工結案', date: '2026-05-28', source: '', location: '健身房', description: '天花板燈有一截不亮', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-20', notes: '', sysId: 'OLD-260528001' },
+      { id: '260603001', status: '🔴 已報修', date: '2026-06-03', source: '', location: '大廳交誼廳', description: '電視櫃多處掉漆', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260603001' },
+      { id: '260604001', status: '🟢 已完工結案', date: '2026-06-04', source: '', location: '大廳', description: '壁畫天花板崁燈一盞不亮', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-20', notes: '更換完成', sysId: 'OLD-260604001' },
+      { id: '260606001', status: '🟢 已完工結案', date: '2026-06-06', source: '', location: '1F外圍', description: '社區右側植栽有兩棵明顯死亡', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-06-16', notes: '', sysId: 'OLD-260606001' },
+      { id: '260615001', status: '🟢 已完工結案', date: '2026-06-15', source: '', location: 'B1汽車停車格', description: 'B1-114車位上面電燈不亮', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260615001' },
+      { id: '260618001', status: '🟢 已完工結案', date: '2026-06-18', source: '', location: '1F往B1斜坡道', description: '地磚脫落', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260618001' },
+      { id: '260618002', status: '🟢 已完工結案', date: '2026-06-18', source: '', location: '1F交誼廳外', description: '玻璃有噴漆痕跡', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260618002' },
+      { id: '260701001', status: '🔴 已報修', date: '2026-07-01', source: '', location: '外圍造型牆(圓圈處)', description: '有疑似脫漆、髒污，高壓水槍無法清除', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260701001' },
+      { id: '260703001', status: '🟢 已完工結案', date: '2026-07-03', source: '', location: '媽媽教室', description: '窗框處有壁磚破損', urgency: '', vendor: '東方龍', cost: '', doneDate: '2026-08-03', notes: '', sysId: 'OLD-260703001' },
+      { id: '260711001', status: '🔴 已報修', date: '2026-07-11', source: '', location: 'R2F 消防中繼室', description: '漏水(10/24第二次報修)', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260711001' },
+      { id: '260711002', status: '🔴 已報修', date: '2026-07-11', source: '', location: '1F風室天花板', description: '嵌燈閃爍', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260711002' },
+      { id: '260711003', status: '🟢 已完工結案', date: '2026-07-11', source: '', location: 'B3水池A', description: '水池旁牆面似疑漏水', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260711003' },
+      { id: '260712001', status: '🟢 已完工結案', date: '2026-07-12', source: '', location: '左大門', description: '門扇刮地', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-08-25', notes: '', sysId: 'OLD-260712001' },
+      { id: '260713001', status: '🟢 已完工結案', date: '2026-07-13', source: '', location: '前庭植栽區', description: '造型球燈掉落', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-16', notes: '', sysId: 'OLD-260713001' },
+      { id: '260715001', status: '🟢 已完工結案', date: '2026-07-15', source: '', location: '1F魚池區', description: '小橋接縫處原有石頭填補缺口，石頭已不見需補', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-15', notes: '', sysId: 'OLD-260715001' },
+      { id: '260718001', status: '🟡 待觀察', date: '2026-07-18', source: '', location: '空中酒吧', description: '往小陽台落地窗上方牆角漏水', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260718001' },
+      { id: '260719001', status: '🟢 已完工結案', date: '2026-07-19', source: '', location: '1F大廳側門旁', description: '側門旁玻璃左右兩個角落都有疑似水痕，但實際去擦拭完全觸碰不到。', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-09-01', notes: '', sysId: 'OLD-260719001' },
+      { id: '260728001', status: '🟢 已完工結案', date: '2026-07-28', source: '', location: '客梯', description: '住戶搭乘客梯往下至2樓b2有異音', urgency: '', vendor: '三菱電梯', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260728001' },
+      { id: '260802001', status: '🟢 已完工結案', date: '2026-08-02', source: '', location: '後欉林區', description: '颱風後傾倒扶正後於7/28發現死亡', urgency: '', vendor: '九如園藝', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260802001' },
+      { id: '260804001', status: '🟢 已完工結案', date: '2026-08-04', source: '住戶報修', location: '1F梯廳', description: '排煙窗玻璃因廠商做窗框美容時被噴漆噴到', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260804001' },
+      { id: '260804002', status: '🟢 已完工結案', date: '2026-08-04', source: '清潔人員回報', location: '15樓梯廳', description: '排煙窗開異常', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-20', notes: '測試後目前開關正常', sysId: 'OLD-260804002' },
+      { id: '260808001', status: '🟢 已完工結案', date: '2026-08-05', source: '保全回報', location: '1F左側大門', description: '門扇歪斜', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-08-25', notes: '', sysId: 'OLD-260808001' },
+      { id: '260813001', status: '🔴 已報修', date: '2026-08-13', source: '住戶報修', location: '1F健身房', description: '左1跑步機前玻璃一條長刮痕', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260813001' },
+      { id: '260813002', status: '🟢 已完工結案', date: '2026-08-13', source: '經理報修', location: '環保室外', description: '兩棵喬木死亡', urgency: '', vendor: '九如園藝', cost: '', doneDate: '2026-10-15', notes: '', sysId: 'OLD-260813002' },
+      { id: '260819001', status: '🟢 已完工結案', date: '2026-08-19', source: '經理', location: 'R3F', description: '外牆遭雷擊，磁磚破損', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-13', notes: '10/6完成受損缺角處的水泥修補及打底作業', sysId: 'OLD-260819001' },
+      { id: '260825001', status: '🟢 已完工結案', date: '2026-08-25', source: '清潔人員回報', location: '13F、1F', description: '防火門會磨地卡住', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260825001' },
+      { id: '260828001', status: '🟢 已完工結案', date: '2026-08-28', source: '經理', location: '1F車道入口處', description: '立柱型紅綠燈綠燈亮度幾乎全無', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-21', notes: '更換紅、綠燈變壓器', sysId: 'OLD-260828001' },
+      { id: '260906001', status: '🟢 已完工結案', date: '2026-09-06', source: '', location: '1F公廁拉門故障', description: '門鎖平均每三個月就會出現異常(上鎖不易)', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-09-14', notes: '', sysId: 'OLD-260906001' },
+      { id: '260907001', status: '🟢 已完工結案', date: '2026-09-07', source: '', location: '19樓', description: '梯廳防火門邊條脫落', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-19', notes: '', sysId: 'OLD-260907001' },
+      { id: '260908001', status: '🟢 已完工結案', date: '2026-09-08', source: '主委', location: '1F外圍(豐樂三街)', description: '一棵流蘇疑似死亡', urgency: '', vendor: '九如園藝', cost: '', doneDate: '2026-10-15', notes: '', sysId: 'OLD-260908001' },
+      { id: '260915001', status: '🟢 已完工結案', date: '2026-09-15', source: '經理', location: '櫃檯門禁系統', description: '門禁系統 017反覆出現ETAG車道控制器斷線', urgency: '', vendor: '宗科', cost: '', doneDate: '2026-09-30', notes: '宗科至社區更換門禁系統完成', sysId: 'OLD-260915001' },
+      { id: '260916001', status: '🔴 已報修', date: '2026-09-16', source: '經理', location: '1F交誼廳', description: '長桌上方小鳥燈閃爍', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'OLD-260916001' },
+      { id: '260915002', status: '🟡 待觀察', date: '2026-09-15', source: '住戶', location: '20樓梯廳', description: '20樓排煙窗空制器異常嗶嗶音', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '10/20經理前往查看，排煙窗無法開啟且嗶嗶聲還有', sysId: 'OLD-260915002' },
+      { id: '260922001', status: '🟢 已完工結案', date: '2026-09-22', source: '經理', location: '前庭右魚池', description: '有三支排水孔無反應', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '', sysId: 'OLD-260922001' },
+      { id: '260924001', status: '🟢 已完工結案', date: '2026-09-24', source: '經理', location: 'R樓消防栓箱', description: '消防栓啟用後運轉燈未亮', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-14', notes: '運轉燈保險絲燒壞', sysId: 'OLD-260924001' },
+      { id: '260924002', status: '🟢 已完工結案', date: '2026-09-24', source: '經理', location: '1F交誼廳、健身房', description: '缺少防焰標籤，需改善 10/24前', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-10-20', notes: '建設公司已送至社區', sysId: 'OLD-260924002' },
+      { id: '260924003', status: '🔴 已報修', date: '2026-09-24', source: '經理', location: '環保室外排風扇', description: '需檢測啟動時分貝音量', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '主任已和主委至現場確認啟動音量', sysId: 'OLD-260924003' },
+      { id: '261005001', status: '🟢 已完工結案', date: '2026-10-05', source: '保全回報', location: 'B2F卸貨車位', description: '牆面弱電箱箱體被裝潢送貨廠商撞傷', urgency: '', vendor: 'C20裝潢廠商', cost: '7875', doneDate: '2026-10-20', notes: '10/14設計師已寄放費用給櫃檯', sysId: 'OLD-261005001' },
+      { id: '261019001', status: '🟢 已完工結案', date: '2026-10-19', source: '經理', location: '櫃檯', description: '左側大門斷線', urgency: '', vendor: '宗科', cost: '', doneDate: '2026-10-20', notes: '網路頭接觸不良，修改為PIN線直接後已恢復', sysId: '0d1aae84' },
+      { id: '261019-001', status: '🟢 已完工結案', date: '2026-10-19', source: '', location: '環保室', description: '後門上鎖秒數太短，門未完全關上就已上鎖', urgency: '', vendor: '宗科', cost: '', doneDate: '2026-10-27', notes: '檢查後為微動開關故障，需更換設備，待備料', sysId: '752f5197' },
+      { id: '261020-001', status: '🟢 已完工結案', date: '2026-10-20', source: '經理', location: '20F', description: '梯廳排煙窗無法開啟，因異常導致一直有嗶嗶聲', urgency: '', vendor: '大毅建設', cost: '', doneDate: '2026-11-05', notes: '', sysId: '4a572a66' },
+      { id: '260811-001', status: '🔴 已報修', date: '2026-08-11', source: '', location: '地下停車場', description: '地面epoxy有幾處原本白色腳印變黑色', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: '74603721' },
+      { id: '261024-001', status: '🟢 已完工結案', date: '2026-10-24', source: '保全', location: '櫃檯', description: '大門右側控制器斷線', urgency: '', vendor: '宗科', cost: '', doneDate: '2026-10-27', notes: '', sysId: '29779dbd' },
+      { id: '261024-002', status: '🔴 已報修', date: '2026-10-24', source: '保全', location: '空中酒吧', description: '窗戶從上面漏水', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: 'a39ab3d9' },
+      { id: '261024-003', status: '🔴 已報修', date: '2026-10-24', source: '保全', location: 'R3F', description: '消防中繼室窗戶漏水', urgency: '', vendor: '大毅建設', cost: '', doneDate: '', notes: '', sysId: '8054db13' },
+      { id: '261025-001', status: '🟢 已完工結案', date: '2026-10-25', source: '經理', location: '外圍植栽區', description: '樹倒、傾斜', urgency: '', vendor: '九如園藝', cost: '', doneDate: '2026-10-26', notes: '', sysId: 'edc224e1' },
+      { id: '261101-001', status: '🔴 已報修', date: '2026-11-01', source: '經理', location: '1F造型牆', description: '條燈閃爍', urgency: '', vendor: '', cost: '', doneDate: '', notes: '', sysId: '2871b0ef' },
+      { id: '261101-002', status: '🔴 已報修', date: '2026-11-01', source: '', location: '交誼廳小鳥燈', description: '閃爍', urgency: '', vendor: '', cost: '', doneDate: '', notes: '', sysId: '60203c1d' },
+      { id: '261101-003', status: '🔴 已報修', date: '2026-11-01', source: '', location: '媽媽教室外', description: '插地燈閃爍', urgency: '', vendor: '', cost: '', doneDate: '', notes: '', sysId: 'e67ae611' }
+    ];
+
+    // 初始系統資料（115/03～115/12 例會紀錄、財務指標、合約保固、64 筆修繕、二屆區權會籌備）
+    function getInitialData() {
+      return {
+        kpis: {
+          totalUnits: 87,
+          occupiedUnits: 41,
+          occupancyRate: '47.13%',
+          totalFunds: 9100654,
+          restrictedFund: 6557646,
+          availableFund: 2543008,
+          collectionRate: '93.15%',
+          collectedAmount: 1412451,
+          receivableAmount: 1516251,
+          unpaidAmount: 103800,
+          unpaidUnitsText: '剩 6 戶未繳',
+          powerUsage12: 10960,
+          contractCapacity: '75kW'
+        },
+        occupancySeries: [
+          { label: '115/03', units: 18, rate: 20.69 },
+          { label: '115/06', units: 36, rate: 41.38 },
+          { label: '115/09', units: 39, rate: 44.83 },
+          { label: '115/12', units: 41, rate: 47.13 }
+        ],
+        powerSeries: [
+          { label: '114/11', kwh: 14820 },
+          { label: '115/03', kwh: 13540 },
+          { label: '115/09 (降85→75kW)', kwh: 12180 },
+          { label: '115/12 (75kW)', kwh: 10960 }
+        ],
+        sessions: [
+          {
+            id: '115-12',
+            monthLabel: '115年12月',
+            title: '第一屆第十次例行會議＜115 年 12 月＞',
+            status: '會前草案',
+            date: '115 年 12 月 22 日 星期二 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 0,
+            proxyMembers: 0,
+            attendanceNote: '應出席委員 5 員，實際出席 __ 員，委託出席 __ 員（115/12/22 尚未召開，會中填寫）',
+            attendeesList: '監察委員-林欣逸、財務委員-翁宜岑、行政委員-李怡慶、行政委員-彭王...',
+            guestsList: '伯克錄物業代表（待確認）、太古機電（116/01/09 區權會前消防宣導說明）',
+            occupancyText: '入住 41 戶（47.13%）',
+            fundsSummary: '社區資金總額 $9,100,654（活儲 $3,090,654、定存 $6,000,000、零用金 $10,000）；不可動用公共基金 $6,557,646；可活用營運資金 $2,543,008。',
+            collectionSummary: '10～12 月管理費已收 $1,412,451 / 應收 $1,516,251（收繳率 93.15%，未繳 $103,800，剩 6 戶未繳）。',
+            nextMeetingText: '116 年 01 月 09 日 19:30・第二屆區分所有權人會議（會前 30 分鐘辦理消防宣導）',
+            agendas: [
+              {
+                id: 'ag-12-1',
+                code: '案由一',
+                topic: '審議社區規約第 32 條第 4～5 款增訂及第 38 條違約金 3 個月宣導期追認',
+                summary: '配合社區管理實務與住戶權益衡平，提請委員審議規約第 32 條第 4～5 款增訂文字，並追認規約第 38 條違約金 3 個月宣導期執行情形，彙整後提報 116/01/09 第二屆區權會。',
+                decision: '（待 12/22 例會討論決議）'
+              },
+              {
+                id: 'ag-12-2',
+                code: '案由二',
+                topic: '116 年廚餘清運續約案及住戶意見單彙整研議',
+                summary: '檢視 115 年廚餘清運服務品質與報價條件，並彙整住戶意見單反映事項，確認 116 年度清運續約方案與執行時程。',
+                decision: '（待 12/22 例會討論決議）'
+              },
+              {
+                id: 'ag-12-3',
+                code: '案由三',
+                topic: '籌備 116/01/09 第二屆區分所有權人會議議程、選舉與消防宣導安排',
+                summary: '確認開會通知、委託書與表決票作業、會前 30 分鐘由太古機電辦理消防宣導，以及建設保固屆滿（116/03/20）前公設缺失複驗追蹤。',
+                decision: '（待 12/22 例會討論決議）'
+              }
+            ]
+          },
+          {
+            id: '115-11',
+            monthLabel: '115年11月',
+            title: '第一屆第九次例行會議＜115 年 11 月＞',
+            status: '已歸檔',
+            date: '115 年 11 月 17 日 星期二 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 5,
+            proxyMembers: 0,
+            attendanceNote: '應出席委員 5 員，實際出席 5 員，委託出席 0 員，全員出席達法定開會門檻。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶、彭王...',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 41 戶（47.13%）',
+            fundsSummary: '社區資金水位穩健，持續控管營運支出與公設修繕進度。',
+            collectionSummary: '管理費收繳率維持高檔，針對少數逾期戶依規催繳。',
+            nextMeetingText: '115 年 12 月 22 日 19:30・第一屆第十次例行會議',
+            agendas: [
+              {
+                id: 'ag-11-1',
+                code: '案由一',
+                topic: '10～11 月公設修繕密集結案複驗與燈具閃爍追蹤',
+                summary: '針對 10 月中下旬多項公設修繕完成結案進行複驗，並追蹤 11/1 1F 造型牆條燈、交誼廳小鳥燈及媽媽教室外插地燈閃爍問題。',
+                decision: '照案通過，請管理中心持續列管未完工案件並於建設保固（116/03/20）前催請改善。'
+              }
+            ]
+          },
+          {
+            id: '115-10',
+            monthLabel: '115年10月',
+            title: '第一屆第八次例行會議＜115 年 10 月＞',
+            status: '已歸檔',
+            date: '115 年 10 月 20 日 星期二 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 4,
+            proxyMembers: 1,
+            attendanceNote: '應出席委員 5 員，實際出席 4 員，委託出席 1 員，合計 5 員出席。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶（委託出席：彭王...）',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 41 戶（47.13%）',
+            fundsSummary: 'B2F 卸貨車位弱電箱遭 C20 裝潢送貨廠商撞傷修繕費用 $7,875 元已由設計師寄放櫃檯。',
+            collectionSummary: '管理費收繳作業正常推進。',
+            nextMeetingText: '115 年 11 月 17 日 19:30・第一屆第九次例行會議',
+            agendas: [
+              {
+                id: 'ag-10-1',
+                code: '案由一',
+                topic: '裝潢施工損壞公設求償與門禁／排煙窗缺失改善',
+                summary: '確認 B2F 弱電箱撞損賠償 $7,875 元入帳與修復，並追蹤櫃檯門禁、環保室後門及 20F 排煙窗異常改善。',
+                decision: '照案通過，依社區裝潢管理規範落實押金與損壞求償流程。'
+              }
+            ]
+          },
+          {
+            id: '115-09',
+            monthLabel: '115年09月',
+            title: '第一屆第七次例行會議＜115 年 09 月＞',
+            status: '已歸檔',
+            date: '115 年 09 月 22 日 星期二 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 5,
+            proxyMembers: 0,
+            attendanceNote: '應出席委員 5 員，實際出席 5 員，委託出席 0 員。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶、彭王...',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 39 戶（44.83%）',
+            fundsSummary: '契約容量由 85kW 調降至 75kW，降低基本電費支出。',
+            collectionSummary: '管理費收繳率穩定。',
+            nextMeetingText: '115 年 10 月 20 日 19:30・第一屆第八次例行會議',
+            agendas: [
+              {
+                id: 'ag-09-1',
+                code: '案由一',
+                topic: '調降契約容量至 75kW 與門禁系統穩定度改善',
+                summary: '確認台電契約容量調降效益，並追蹤櫃檯門禁系統 017 斷線更換及前庭魚池排水孔、環保室排風扇音量檢測。',
+                decision: '照案通過。'
+              }
+            ]
+          },
+          {
+            id: '115-08',
+            monthLabel: '115年08月',
+            title: '第一屆第六次例行會議＜115 年 08 月＞',
+            status: '已歸檔',
+            date: '115 年 08 月 20 日 星期二 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 5,
+            proxyMembers: 0,
+            attendanceNote: '應出席委員 5 員，實際出席 5 員，委託出席 0 員。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶、彭王...',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 39 戶（44.83%）',
+            fundsSummary: '颱風後植栽扶正與外牆磁磚雷擊破損列管保固修繕。',
+            collectionSummary: '住戶管理費繳納正常。',
+            nextMeetingText: '115 年 09 月 22 日 19:30・第一屆第七次例行會議',
+            agendas: [
+              {
+                id: 'ag-08-1',
+                code: '案由一',
+                topic: '風災後植栽養護與 R3F 外牆雷擊磁磚修繕',
+                summary: '追蹤後欉林區與環保室外植栽死亡補植、R3F 外牆磁磚破損修補及 1F 車道紅綠燈亮度改善。',
+                decision: '照案通過，請建設與園藝廠商依期改善。'
+              }
+            ]
+          },
+          {
+            id: '115-07',
+            monthLabel: '115年07月',
+            title: '第一屆第五次例行會議＜115 年 07 月＞',
+            status: '已歸檔',
+            date: '115 年 07 月 23 日 星期四 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 4,
+            proxyMembers: 1,
+            attendanceNote: '應出席委員 5 員，實際出席 4 員，委託出席 1 員。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶、彭王...',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 37 戶（42.53%）',
+            fundsSummary: '持續檢視公設水電與維護支出。',
+            collectionSummary: '管理費收繳率良好。',
+            nextMeetingText: '115 年 08 月 20 日 19:30・第一屆第六次例行會議',
+            agendas: [
+              {
+                id: 'ag-07-1',
+                code: '案由一',
+                topic: '空中酒吧與消防中繼室滲漏水及客梯異音追蹤',
+                summary: '彙整 7 月報修案件，包含空中酒吧落地窗牆角漏水觀察、R2F 消防中繼室漏水與客梯異音檢修。',
+                decision: '照案通過。'
+              }
+            ]
+          },
+          {
+            id: '115-06',
+            monthLabel: '115年06月',
+            title: '第一屆第四次例行會議＜115 年 06 月＞',
+            status: '已歸檔',
+            date: '115 年 06 月 25 日 星期四 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 5,
+            proxyMembers: 0,
+            attendanceNote: '應出席委員 5 員，實際出席 5 員，委託出席 0 員。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶、彭王...',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 36 戶（41.38%）',
+            fundsSummary: '入住戶數突破 35 戶，社區營運逐步上軌道。',
+            collectionSummary: '管理費收繳率穩步提升。',
+            nextMeetingText: '115 年 07 月 23 日 19:30・第一屆第五次例行會議',
+            agendas: [
+              {
+                id: 'ag-06-1',
+                code: '案由一',
+                topic: '大廳與斜坡道缺失報修及電動車集線盒進度',
+                summary: '追蹤大廳交誼廳電視櫃掉漆、崁燈不亮、1F 往 B1 斜坡道地磚脫落及電動車電箱集線盒安裝。',
+                decision: '照案通過。'
+              }
+            ]
+          },
+          {
+            id: '115-05',
+            monthLabel: '115年05月',
+            title: '第一屆第三次例行會議＜115 年 05 月＞',
+            status: '已歸檔',
+            date: '115 年 05 月 23 日 星期六 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 5,
+            proxyMembers: 0,
+            attendanceNote: '應出席委員 5 員，實際出席 5 員，委託出席 0 員。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶、彭王...',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 30 戶（34.48%）',
+            fundsSummary: '建立公共基金與營運資金分帳檢視機制。',
+            collectionSummary: '管理費催繳與入帳對帳作業。',
+            nextMeetingText: '115 年 06 月 25 日 19:30・第一屆第四次例會',
+            agendas: [
+              {
+                id: 'ag-05-1',
+                code: '案由一',
+                topic: '消防安檢缺失送建商與地下室／梯廳照明改善',
+                summary: '彙整 5 月消防安檢缺失及 18F 逃生梯照明、B1-108 車位漏水壁癌、B1-B3 電動車電箱接電等案件。',
+                decision: '照案通過。'
+              }
+            ]
+          },
+          {
+            id: '115-04',
+            monthLabel: '115年04月',
+            title: '第一屆第二次例行會議＜115 年 04 月＞',
+            status: '已歸檔',
+            date: '115 年 04 月 24 日 星期五 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 5,
+            proxyMembers: 0,
+            attendanceNote: '應出席委員 5 員，實際出席 5 員，委託出席 0 員。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶、彭王...',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 24 戶（27.59%）',
+            fundsSummary: '完成交接初期財務盤點與定存／活儲配置。',
+            collectionSummary: '建立管理費收繳月報制度。',
+            nextMeetingText: '115 年 05 月 23 日 19:30・第一屆第三次例會',
+            agendas: [
+              {
+                id: 'ag-04-1',
+                code: '案由一',
+                topic: '公設保固報修登記表建立與首批缺失追蹤',
+                summary: '建立社區報修登記表統一列管機制，追蹤前庭植栽、插地燈、造型球燈、B2/B3 漏水與凹洞及住戶室內壁癌。',
+                decision: '照案通過。'
+              }
+            ]
+          },
+          {
+            id: '115-03',
+            monthLabel: '115年03月',
+            title: '第一屆第一次例行會議＜115 年 03 月＞',
+            status: '已歸檔',
+            date: '115 年 03 月 23 日 星期一 19:30',
+            location: '1F 媽媽教室',
+            chair: '主任委員 林培君',
+            recorder: '社區經理 陳征沛',
+            expectedMembers: 5,
+            presentMembers: 5,
+            proxyMembers: 0,
+            attendanceNote: '應出席委員 5 員，實際出席 5 員，委託出席 0 員。',
+            attendeesList: '林培君、林欣逸、翁宜岑、李怡慶、彭王...',
+            guestsList: '伯克錄物業代表',
+            occupancyText: '入住 18 戶（20.69%）',
+            fundsSummary: '完成建設交接與管委會運作分工。',
+            collectionSummary: '啟動住戶管理費收繳作業。',
+            nextMeetingText: '115 年 04 月 24 日 19:30・第一屆第二次例會',
+            agendas: [
+              {
+                id: 'ag-03-1',
+                code: '案由一',
+                topic: '管委會運作分工、財務交接與保固期（至 116/03/20）宣導',
+                summary: '確認第一屆管委會各組職掌、財務與資產清冊交接，並宣導建設保固期限至 116/03/20 止。',
+                decision: '照案通過。'
+              }
+            ]
+          }
+        ],
+        contracts: [
+          {
+            id: 'ct-1',
+            vendor: '大毅建設',
+            service: '全棟建築結構與公設保固修繕',
+            period: '保固至 116 年 03 月 20 日',
+            note: '保固截止前需完成未完工與待觀察案件複驗結案'
+          },
+          {
+            id: 'ct-2',
+            vendor: '伯克錄物業管理',
+            service: '社區物業管理、櫃檯與清潔保全服務',
+            period: '115～116 年度合約期間',
+            note: '負責日常巡檢、報修登記、住戶服務與會議紀錄彙整'
+          },
+          {
+            id: 'ct-3',
+            vendor: '太古機電',
+            service: '消防安全設備檢修維護與區權會消防宣導',
+            period: '116/01/09 區權會前辦理宣導',
+            note: '排定第二屆區權會會前 30 分鐘進行消防宣導'
+          },
+          {
+            id: 'ct-4',
+            vendor: '三菱電梯',
+            service: '社區電梯定期保養與異音檢修',
+            period: '定期保養合約執行中',
+            note: '客梯異音案件已於 10/14 完工結案，持續例行保養'
+          },
+          {
+            id: 'ct-5',
+            vendor: '九如園藝',
+            service: '社區中庭、外圍植栽與喬木養護',
+            period: '定期養護與枯萎／傾倒複查',
+            note: '前庭三棵樹疑似枯萎持續觀察中，其餘多項已完成'
+          },
+          {
+            id: 'ct-6',
+            vendor: '宗科資訊／門禁',
+            service: '門禁系統、ETAG 車道與環保室門鎖維護',
+            period: '維護保養執行中',
+            note: '門禁 017、櫃檯左右大門與環保室後門鎖多項已完成改善'
+          }
+        ],
+        repairs: INITIAL_REPAIRS_64,
+        assemblyProposals: [
+          {
+            code: '提案一',
+            title: '社區規約第 32 條第 4～5 款增訂案',
+            desc: '於 115/12/22 例會先行審議增訂條文內容，提請 116/01/09 第二屆區分所有權人會議決議通過。'
+          },
+          {
+            code: '提案二',
+            title: '規約第 38 條違約金 3 個月宣導期追認與執行',
+            desc: '追認 3 個月宣導期辦理情形，明確公告違規行為與違約金裁罰程序，強化社區秩序。'
+          },
+          {
+            code: '提案三',
+            title: '116 年廚餘清運續約與住戶意見單回應',
+            desc: '彙整 12 月例會研議結果與住戶意見單建議，向區權人報告 116 年度清運安排。'
+          },
+          {
+            code: '提案四',
+            title: '會前消防宣導（太古機電）與建設保固屆滿（116/03/20）總檢',
+            desc: '116/01/09 開會前 30 分鐘由太古機電辦理消防宣導，並同步報告保固期屆滿前公設缺失追蹤進度。'
+          }
+        ],
+        rules: [
+          { name: '住戶規約第 32 條第 4～5 款增訂草案', status: '12/22 例會審議 → 1/9 區權會決議' },
+          { name: '住戶規約第 38 條違約金宣導期規範', status: '3 個月宣導期追認中' },
+          { name: '公設報修與建設保固列管作業辦法', status: '保固至 116/03/20，64 筆案件持續追蹤' },
+          { name: '社區裝潢施工管理與損壞賠償規範', status: '已施行，裝潢損壞依實追償' }
+        ]
+      };
+    }
+
+    // 載入與儲存狀態
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const init = getInitialData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
+          return init;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.repairs) || parsed.repairs.length === 0) {
+          parsed.repairs = INITIAL_REPAIRS_64;
+        }
+        if (!Array.isArray(parsed.sessions) || parsed.sessions.length === 0) {
+          parsed.sessions = getInitialData().sessions;
+        }
+        if (!Array.isArray(parsed.contracts)) {
+          parsed.contracts = getInitialData().contracts;
+        }
+        return parsed;
+      } catch (err) {
+        console.error('讀取儲存資料失敗，使用初始資料：', err);
+        return getInitialData();
+      }
+    }
+
+    function saveState(nextState) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      } catch (err) {
+        console.error('儲存資料失敗：', err);
+        showToast('瀏覽器儲存空間已滿，請先匯出 JSON 備份');
+      }
+    }
+
+    function loadSidebarCollapsed() {
+      try {
+        return localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === 'true';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function saveSidebarCollapsed(collapsed) {
+      try {
+        localStorage.setItem(SIDEBAR_COLLAPSED_KEY, collapsed ? 'true' : 'false');
+      } catch (_) {
+        // 忽略儲存限制
+      }
+    }
+
+    // 應用程式狀態
+    let state = loadState();
+    let activeView = 'dashboard';
+    let activeSessionId = state.sessions[0] ? state.sessions[0].id : '';
+    let isSessionsSidebarCollapsed = loadSidebarCollapsed();
+    let pendingDeleteAction = null;
+
+    // HTML 跳脫工具
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatCurrency(num) {
+      const n = Number(num) || 0;
+      return '$' + n.toLocaleString('zh-Hant-TW');
+    }
+
+    // Toast 提示訊息
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg border border-slate-700 transition-opacity duration-200';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    // Modal 開關
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
       lucide.createIcons();
     }
 
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      if (!m) return;
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    // 跳出防呆確認視窗，顯示目標項目名稱／摘要與明確的「確認刪除／取消」按鈕
-    function requestDeleteConfirmation({
-      badge = '防呆確認',
+    // 統一刪除防呆確認函式：任何刪除或重設都必須先跳出此視窗並點擊「確認刪除」才會執行
+    function confirmBeforeDelete({
+      badge = '刪除防呆確認',
       title = '確認要刪除此項目嗎？',
-      description = '請確認目標內容無誤後再執行，避免誤按造成資料遺失。',
+      description = '請再次核對以下目標內容，確認無誤後再點擊「確認刪除」，避免誤按造成資料遺失。',
       targetLabel = '目標項目',
       targetSummary = '',
       confirmText = '確認刪除',
       onConfirm
     }) {
-      pendingConfirmAction = typeof onConfirm === 'function' ? onConfirm : null;
+      pendingDeleteAction = typeof onConfirm === 'function' ? onConfirm : null;
       document.getElementById('confirm-delete-badge').textContent = badge;
       document.getElementById('confirm-delete-title').textContent = title;
       document.getElementById('confirm-delete-desc').textContent = description;
       document.getElementById('confirm-delete-target-label').textContent = targetLabel;
-      document.getElementById('confirm-delete-target-summary').textContent = targetSummary || '（未命名項目）';
+      document.getElementById('confirm-delete-target-summary').textContent = targetSummary || '未命名項目';
       document.getElementById('btn-proceed-delete').textContent = confirmText;
       openModal('modal-confirm-delete');
     }
 
-    function closeDeleteConfirmModal() {
-      pendingConfirmAction = null;
+    function closeConfirmDeleteModal() {
+      pendingDeleteAction = null;
       closeModal('modal-confirm-delete');
     }
 
-    // 綁定所有互動事件
-    function bindAllEvents() {
+    // 分頁切換
+    function switchView(viewName) {
+      activeView = viewName;
+      ['dashboard', 'sessions', 'contracts', 'repairs', 'assembly'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
       document.querySelectorAll('.nav-btn').forEach((btn) => {
-        btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+        const isCurrent = btn.getAttribute('data-view') === viewName;
+        btn.className = isCurrent
+          ? 'nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-island-700 text-white shadow-xs'
+          : 'nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-island-50 hover:text-island-800';
       });
 
-      // 綁定防呆確認視窗的取消、關閉與確認刪除按鈕
-      document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteConfirmModal);
-      document.getElementById('btn-confirm-delete-close').addEventListener('click', closeDeleteConfirmModal);
-      document.getElementById('btn-proceed-delete').addEventListener('click', () => {
-        const action = pendingConfirmAction;
-        closeDeleteConfirmModal();
-        if (action) action();
-      });
-      document.getElementById('modal-confirm-delete').addEventListener('click', (e) => {
-        if (e.target.id === 'modal-confirm-delete') closeDeleteConfirmModal();
-      });
-
-      // 切換左側例會場次列表收合／展開（支援按鈕與 Alt+[ 快捷鍵）
-<!-- ... existing code ... -->
-      renderAgendas(session);
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'sessions') {
+        applySessionsSidebarLayout();
+        renderSessionsView();
+      }
+      if (viewName === 'contracts') renderContracts();
+      if (viewName === 'repairs') renderRepairs();
+      if (viewName === 'assembly') renderAssembly();
+      lucide.createIcons();
     }
 
-    // 渲染單一例會的討論案清單，刪除前先經過防呆確認
+    // 套用左側「例會場次列表」收合／展開版面
+    function applySessionsSidebarLayout() {
+      const sidebar = document.getElementById('sessions-sidebar');
+      const editorCol = document.getElementById('session-editor-col');
+      const collapsedBar = document.getElementById('collapsed-sidebar-bar');
+      const collapseTextBtn = document.getElementById('btn-collapse-sessions-text');
+
+      if (!sidebar || !editorCol || !collapsedBar) return;
+
+      if (isSessionsSidebarCollapsed) {
+        sidebar.classList.add('hidden');
+        editorCol.classList.remove('lg:col-span-8');
+        editorCol.classList.add('lg:col-span-12');
+        collapsedBar.classList.remove('hidden');
+        if (collapseTextBtn) collapseTextBtn.textContent = '展開';
+      } else {
+        sidebar.classList.remove('hidden');
+        editorCol.classList.remove('lg:col-span-12');
+        editorCol.classList.add('lg:col-span-8');
+        collapsedBar.classList.add('hidden');
+        if (collapseTextBtn) collapseTextBtn.textContent = '收合';
+      }
+      lucide.createIcons();
+    }
+
+    function toggleSessionsSidebar(forceCollapsed) {
+      isSessionsSidebarCollapsed = typeof forceCollapsed === 'boolean' ? forceCollapsed : !isSessionsSidebarCollapsed;
+      saveSidebarCollapsed(isSessionsSidebarCollapsed);
+      applySessionsSidebarLayout();
+      showToast(isSessionsSidebarCollapsed ? '已收合例會場次列表' : '已展開例會場次列表');
+    }
+
+    // 渲染總覽儀表板
+    function renderDashboard() {
+      const k = state.kpis;
+      const kpiGrid = document.getElementById('kpi-grid');
+      const cards = [
+        {
+          label: '社區總戶數／入住率',
+          value: k.occupancyRate,
+          sub: `${k.occupiedUnits} / ${k.totalUnits} 戶入住`,
+          accent: 'text-island-700'
+        },
+        {
+          label: '社區資金總計（12/20）',
+          value: formatCurrency(k.totalFunds),
+          sub: '活儲 $3,090,654 · 定存 $6,000,000',
+          accent: 'text-slate-900'
+        },
+        {
+          label: '不可動用公共基金',
+          value: formatCurrency(k.restrictedFund),
+          sub: '專款公共基金水位',
+          accent: 'text-sand-700'
+        },
+        {
+          label: '可活用營運資金',
+          value: formatCurrency(k.availableFund),
+          sub: '扣除公共基金後可動用',
+          accent: 'text-island-700'
+        },
+        {
+          label: '10～12 月管理費收繳率',
+          value: k.collectionRate,
+          sub: `${k.unpaidUnitsText}（未繳 ${formatCurrency(k.unpaidAmount)}）`,
+          accent: 'text-island-700'
+        },
+        {
+          label: '115/12 大公用電度數',
+          value: `${Number(k.powerUsage12).toLocaleString('zh-Hant-TW')} 度`,
+          sub: `契約容量 ${k.contractCapacity} · 持續節電`,
+          accent: 'text-sand-700'
+        }
+      ];
+
+      kpiGrid.innerHTML = cards
+        .map(
+          (c) => `
+          <div class="island-card rounded-2xl p-4 flex flex-col justify-between gap-2">
+            <div class="text-xs font-semibold text-slate-500">${escapeHtml(c.label)}</div>
+            <div class="text-xl font-bold ${c.accent} tracking-tight">${escapeHtml(c.value)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(c.sub)}</div>
+          </div>
+        `
+        )
+        .join('');
+
+      // 入住率進度條
+      document.getElementById('occupancy-bars').innerHTML = state.occupancySeries
+        .map(
+          (item) => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-medium text-slate-700">${escapeHtml(item.label)}</span>
+              <span class="font-bold text-island-800">${item.units} 戶（${item.rate}%）</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-island-100 overflow-hidden">
+              <div class="h-full rounded-full bg-island-600" style="width: ${Math.min(100, item.rate)}%"></div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      // 大公用電度數進度條
+      const maxKwh = Math.max(...state.powerSeries.map((x) => Number(x.kwh) || 0), 15000);
+      document.getElementById('power-bars').innerHTML = state.powerSeries
+        .map((item) => {
+          const pct = Math.min(100, Math.round(((Number(item.kwh) || 0) / maxKwh) * 100));
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-slate-700">${escapeHtml(item.label)}</span>
+                <span class="font-bold text-sand-700">${Number(item.kwh).toLocaleString('zh-Hant-TW')} 度</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-sand-100 overflow-hidden">
+                <div class="h-full rounded-full bg-sand-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // 修繕統計卡片
+      const total = state.repairs.length;
+      const done = state.repairs.filter((r) => r.status.includes('已完工結案')).length;
+      const reported = state.repairs.filter((r) => r.status.includes('已報修')).length;
+      const observing = state.repairs.filter((r) => r.status.includes('待觀察')).length;
+      const scheduled = state.repairs.filter((r) => r.status.includes('施工中')).length;
+
+      document.getElementById('dashboard-repair-stats').innerHTML = `
+        <div class="p-3 rounded-xl bg-island-50 border border-island-100">
+          <div class="text-[11px] text-slate-500">已完工結案</div>
+          <div class="text-lg font-bold text-island-800">${done} <span class="text-xs font-normal text-slate-500">/ ${total}</span></div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+          <div class="text-[11px] text-slate-500">已報修待處理</div>
+          <div class="text-lg font-bold text-rose-700">${reported} 筆</div>
+        </div>
+        <div class="p-3 rounded-xl bg-sand-50 border border-sand-200">
+          <div class="text-[11px] text-slate-500">待觀察</div>
+          <div class="text-lg font-bold text-sand-800">${observing} 筆</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] text-slate-500">施工中／已排定</div>
+          <div class="text-lg font-bold text-slate-800">${scheduled} 筆</div>
+        </div>
+      `;
+    }
+
+    // 取得目前選取的例會場次
+    function getActiveSession() {
+      if (!state.sessions.length) return null;
+      const found = state.sessions.find((s) => s.id === activeSessionId);
+      if (found) return found;
+      activeSessionId = state.sessions[0].id;
+      return state.sessions[0];
+    }
+
+    // 渲染歷次例會紀錄畫面
+    function renderSessionsView() {
+      const listEl = document.getElementById('session-list');
+      const editorEl = document.getElementById('session-editor');
+      const current = getActiveSession();
+
+      listEl.innerHTML = state.sessions
+        .map((ses) => {
+          const selected = current && ses.id === current.id;
+          return `
+            <button type="button" data-select-session="${escapeHtml(ses.id)}" class="w-full text-left p-3.5 rounded-xl border transition cursor-pointer ${
+              selected
+                ? 'bg-island-50 border-island-400 shadow-2xs'
+                : 'bg-white border-slate-200 hover:border-island-200 hover:bg-slate-50/70'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-island-800">${escapeHtml(ses.monthLabel)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  ses.status === '會前草案'
+                    ? 'bg-sand-100 text-sand-800 border border-sand-200'
+                    : 'bg-island-100 text-island-800'
+                }">${escapeHtml(ses.status || '已歸檔')}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 mt-1 line-clamp-1">${escapeHtml(ses.title)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(ses.occupancyText || '')}</div>
+            </button>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-select-session]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSessionId = btn.getAttribute('data-select-session');
+          renderSessionsView();
+          lucide.createIcons();
+        });
+      });
+
+      if (!current) {
+        editorEl.innerHTML = `
+          <div class="text-center py-10 space-y-3">
+            <p class="text-sm text-slate-500">目前沒有例會場次，請點擊左側「新增例會」建立第一筆會議紀錄。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const totalAttendance = (Number(current.presentMembers) || 0) + (Number(current.proxyMembers) || 0);
+
+      editorEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-island-100 text-island-800">${escapeHtml(current.monthLabel)}</span>
+              <span class="text-xs text-slate-400">修改即時自動儲存</span>
+            </div>
+            <input type="text" data-session-field="title" value="${escapeHtml(current.title)}" class="w-full text-lg sm:text-xl font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-island-500 focus:outline-none py-0.5" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="btn-copy-session-md" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-island-50 text-island-800 border border-island-200 hover:bg-island-100 transition cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              複製紀錄
+            </button>
+            <button id="btn-print-session" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition cursor-pointer">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              列印／存 PDF
+            </button>
+            <button id="btn-delete-session" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              刪除場次
+            </button>
+          </div>
+        </div>
+
+        <!-- 基本資訊 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">會議時間</label>
+            <input type="text" data-session-field="date" value="${escapeHtml(current.date)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-island-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">會議地點</label>
+            <input type="text" data-session-field="location" value="${escapeHtml(current.location)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-island-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">主席</label>
+            <input type="text" data-session-field="chair" value="${escapeHtml(current.chair)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-island-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">紀錄</label>
+            <input type="text" data-session-field="recorder" value="${escapeHtml(current.recorder)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:border-island-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- 出席人數統計 -->
+        <div class="p-4 rounded-2xl bg-island-50/70 border border-island-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-slate-900">出席人數統計</span>
+            <span class="text-xs font-bold text-island-800">出席合計：${totalAttendance} 員 / 應到 ${Number(current.expectedMembers) || 5} 員</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">應出席委員</label>
+              <input type="number" min="0" data-session-field="expectedMembers" value="${escapeHtml(current.expectedMembers)}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">實際出席</label>
+              <input type="number" min="0" data-session-field="presentMembers" value="${escapeHtml(current.presentMembers)}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">委託出席</label>
+              <input type="number" min="0" data-session-field="proxyMembers" value="${escapeHtml(current.proxyMembers)}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">出席說明</label>
+            <input type="text" data-session-field="attendanceNote" value="${escapeHtml(current.attendanceNote)}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
+          </div>
+        </div>
+
+        <!-- 財務與收繳摘要 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">社區資金與基金摘要</label>
+            <textarea rows="2" data-session-field="fundsSummary" class="w-full p-3 rounded-xl border border-slate-200 bg-white focus:border-island-500 focus:outline-none">${escapeHtml(current.fundsSummary)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">管理費收繳摘要</label>
+            <textarea rows="2" data-session-field="collectionSummary" class="w-full p-3 rounded-xl border border-slate-200 bg-white focus:border-island-500 focus:outline-none">${escapeHtml(current.collectionSummary)}</textarea>
+          </div>
+        </div>
+
+        <!-- 討論議案清單 -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">討論提案與委員會決議</h3>
+            <button id="btn-add-agenda" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-island-700 text-white hover:bg-island-800 transition cursor-pointer no-print">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              新增議案
+            </button>
+          </div>
+          <div id="agenda-list" class="space-y-3"></div>
+        </div>
+      `;
+
+      // 綁定場次欄位即時存檔
+      editorEl.querySelectorAll('[data-session-field]').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          const field = e.target.getAttribute('data-session-field');
+          const ses = getActiveSession();
+          if (!ses) return;
+          if (['expectedMembers', 'presentMembers', 'proxyMembers'].includes(field)) {
+            ses[field] = Number(e.target.value) || 0;
+          } else {
+            ses[field] = e.target.value;
+          }
+          saveState(state);
+          if (field === 'title') {
+            renderSessionsView();
+            lucide.createIcons();
+          }
+        });
+      });
+
+      // 新增議案
+      document.getElementById('btn-add-agenda').addEventListener('click', () => {
+        const ses = getActiveSession();
+        if (!ses) return;
+        const idx = ses.agendas.length + 1;
+        ses.agendas.push({
+          id: `ag-${Date.now()}`,
+          code: `案由${idx}`,
+          topic: '新討論提案',
+          summary: '',
+          decision: ''
+        });
+        saveState(state);
+        renderAgendas(ses);
+        lucide.createIcons();
+        showToast('已新增討論議案');
+      });
+
+      // 刪除場次（必須經過防呆確認視窗）
+      document.getElementById('btn-delete-session').addEventListener('click', () => {
+        const ses = getActiveSession();
+        if (!ses) return;
+        confirmBeforeDelete({
+          badge: '場次刪除防呆',
+          title: '確定要刪除此例會場次嗎？',
+          description: '刪除後將移除此例會場次與其底下所有討論議案，請再次確認是否執行。',
+          targetLabel: '例會場次',
+          targetSummary: `${ses.monthLabel} · ${ses.title}`,
+          confirmText: '確認刪除',
+          onConfirm: () => {
+            state.sessions = state.sessions.filter((item) => item.id !== ses.id);
+            activeSessionId = state.sessions[0] ? state.sessions[0].id : '';
+            saveState(state);
+            renderSessionsView();
+            lucide.createIcons();
+            showToast(`已刪除場次：${ses.monthLabel}`);
+          }
+        });
+      });
+
+      // 複製會議紀錄文字
+      document.getElementById('btn-copy-session-md').addEventListener('click', () => {
+        const ses = getActiveSession();
+        if (!ses) return;
+        const lines = [
+          `# ${ses.title}`,
+          `- 時間：${ses.date}`,
+          `- 地點：${ses.location}`,
+          `- 主席：${ses.chair}｜紀錄：${ses.recorder}`,
+          `- 出席：${ses.attendanceNote}`,
+          `- 資金摘要：${ses.fundsSummary}`,
+          `- 收繳摘要：${ses.collectionSummary}`,
+          '',
+          '## 討論議案與決議',
+          ...ses.agendas.map((a) => `### ${a.code}：${a.topic}\n- 說明：${a.summary}\n- 決議：${a.decision}`)
+        ];
+        const text = lines.join('\n');
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製會議紀錄至剪貼簿');
+        } catch (_) {
+          showToast('無法自動複製，請手動選取內容');
+        }
+        ta.remove();
+      });
+
+      document.getElementById('btn-print-session').addEventListener('click', () => {
+        window.print();
+      });
+
+      renderAgendas(current);
+    }
+
+    // 渲染單一場次討論議案（每筆刪除均須經過防呆確認視窗）
     function renderAgendas(session) {
       const container = document.getElementById('agenda-list');
+      if (!container) return;
+
+      if (!session.agendas.length) {
+        container.innerHTML = `<div class="p-4 rounded-xl border border-dashed border-slate-300 text-xs text-slate-500 text-center">尚無討論議案，請點擊右上角「新增議案」。</div>`;
+        return;
+      }
+
       container.innerHTML = session.agendas
         .map(
           (ag) => `
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-1 min-w-[220px]">
-                <input type="text" data-ag-id="${escapeHtml(ag.id)}" data-field="code" value="${escapeHtml(ag.code)}" class="w-16 px-2 py-1 rounded-lg text-xs font-bold bg-brand-700 text-white text-center" />
-                <input type="text" data-ag-id="${escapeHtml(ag.id)}" data-field="topic" value="${escapeHtml(ag.topic)}" class="flex-1 px-3 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-900 bg-white border border-slate-200 focus:border-brand-500 focus:outline-none" />
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-0">
+                <input type="text" data-ag-id="${escapeHtml(ag.id)}" data-field="code" value="${escapeHtml(ag.code)}" class="w-20 px-2 py-1 rounded-lg text-xs font-bold bg-island-700 text-white text-center shrink-0" />
+                <input type="text" data-ag-id="${escapeHtml(ag.id)}" data-field="topic" value="${escapeHtml(ag.topic)}" class="flex-1 min-w-0 px-3 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-900 bg-white border border-slate-200 focus:border-island-500 focus:outline-none" />
               </div>
-              <button type="button" data-del-ag="${escapeHtml(ag.id)}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer no-print" title="刪除此議案">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              <button type="button" data-del-ag="${escapeHtml(ag.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer shrink-0 no-print" title="刪除此議案">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                刪除
               </button>
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-500 mb-1">說明與方案內容</label>
-              <textarea rows="2" data-ag-id="${escapeHtml(ag.id)}" data-field="summary" class="w-full p-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 bg-white focus:border-brand-500 focus:outline-none">${escapeHtml(ag.summary)}</textarea>
+              <textarea rows="2" data-ag-id="${escapeHtml(ag.id)}" data-field="summary" class="w-full p-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 bg-white focus:border-island-500 focus:outline-none">${escapeHtml(ag.summary)}</textarea>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-brand-800 mb-1">委員會決議結果</label>
-              <textarea rows="2" data-ag-id="${escapeHtml(ag.id)}" data-field="decision" class="w-full p-2.5 rounded-xl text-xs sm:text-sm border border-brand-200 bg-brand-50/40 font-medium text-slate-900 focus:bg-white focus:border-brand-500 focus:outline-none">${escapeHtml(ag.decision)}</textarea>
+              <label class="block text-[11px] font-semibold text-island-800 mb-1">委員會決議結果</label>
+              <textarea rows="2" data-ag-id="${escapeHtml(ag.id)}" data-field="decision" class="w-full p-2.5 rounded-xl text-xs sm:text-sm border border-island-200 bg-island-50/50 font-medium text-slate-900 focus:bg-white focus:border-island-500 focus:outline-none">${escapeHtml(ag.decision)}</textarea>
             </div>
           </div>
         `
@@ -165,10 +1601,10 @@
           const id = btn.getAttribute('data-del-ag');
           const ses = getActiveSession();
           const targetAg = ses.agendas.find((x) => x.id === id);
-          requestDeleteConfirmation({
+          confirmBeforeDelete({
             badge: '議案刪除防呆',
-            title: '確定要刪除此討論案嗎？',
-            description: '刪除後將移除此議案的說明與決議內容，請確認是否繼續。',
+            title: '確定要刪除此討論議案嗎？',
+            description: '刪除後將移除此議案的說明與決議內容，請再次確認是否繼續。',
             targetLabel: `${ses.monthLabel} · 討論議案`,
             targetSummary: targetAg ? `${targetAg.code || '議案'}｜${targetAg.topic || '未填寫主旨'}` : '討論議案',
             confirmText: '確認刪除',
@@ -177,15 +1613,440 @@
               saveState(state);
               renderAgendas(ses);
               lucide.createIcons();
-              showToast('已刪除議案');
+              showToast('已刪除討論議案');
             }
           });
         });
       });
     }
-// ... existing code ...
+
+    // 渲染廠商合約與保固清單（每筆刪除均須經過防呆確認視窗）
+    function renderContracts() {
+      const grid = document.getElementById('contracts-grid');
+      if (!state.contracts.length) {
+        grid.innerHTML = `<div class="island-card rounded-2xl p-6 text-center text-sm text-slate-500 col-span-2">目前尚無合約項目，請點擊右上方「新增合約項目」。</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.contracts
+        .map(
+          (ct) => `
+          <div class="island-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sand-100 text-sand-800 border border-sand-200">${escapeHtml(ct.period || '合約／保固')}</span>
+                  <h3 class="text-base font-bold text-slate-900 mt-1.5">${escapeHtml(ct.vendor)}</h3>
+                </div>
+                <button type="button" data-del-contract="${escapeHtml(ct.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer no-print">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  刪除
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-700">${escapeHtml(ct.service)}</p>
+              <p class="text-xs text-slate-500">${escapeHtml(ct.note || '無額外備註')}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      grid.querySelectorAll('[data-del-contract]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-contract');
+          const target = state.contracts.find((c) => c.id === id);
+          confirmBeforeDelete({
+            badge: '合約刪除防呆',
+            title: '確定要刪除此廠商合約／保固項目嗎？',
+            description: '刪除後將從合約與保固清單中移除此筆紀錄，請再次確認。',
+            targetLabel: '廠商合約／保固',
+            targetSummary: target ? `${target.vendor}｜${target.service}` : '合約項目',
+            confirmText: '確認刪除',
+            onConfirm: () => {
+              state.contracts = state.contracts.filter((c) => c.id !== id);
+              saveState(state);
+              renderContracts();
+              lucide.createIcons();
+              showToast('已刪除合約項目');
+            }
+          });
+        });
+      });
+    }
+
+    // 渲染公設異常修繕看板（64 筆完整資料，每筆刪除均須經過防呆確認視窗）
+    function renderRepairs() {
+      const statusFilter = document.getElementById('filter-repair-status').value;
+      const keyword = (document.getElementById('filter-repair-keyword').value || '').trim().toLowerCase();
+
+      const counts = {
+        total: state.repairs.length,
+        reported: state.repairs.filter((r) => r.status.includes('已報修')).length,
+        scheduled: state.repairs.filter((r) => r.status.includes('施工中')).length,
+        observing: state.repairs.filter((r) => r.status.includes('待觀察')).length,
+        done: state.repairs.filter((r) => r.status.includes('已完工結案')).length
+      };
+
+      document.getElementById('repairs-summary-pills').innerHTML = `
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800">總計 ${counts.total} 筆</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">🔴 已報修 ${counts.reported} 筆</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-island-50 text-island-800 border border-island-200">🔵 施工中/已排定 ${counts.scheduled} 筆</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sand-100 text-sand-800 border border-sand-200">🟡 待觀察 ${counts.observing} 筆</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">🟢 已完工結案 ${counts.done} 筆</span>
+      `;
+
+      const filtered = state.repairs.filter((r) => {
+        const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
+        const hay = `${r.id} ${r.location} ${r.description} ${r.vendor} ${r.notes} ${r.date}`.toLowerCase();
+        const matchKw = !keyword || hay.includes(keyword);
+        return matchStatus && matchKw;
+      });
+
+      const listEl = document.getElementById('repairs-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="island-card rounded-2xl p-6 text-center text-sm text-slate-500 col-span-2">查無符合條件的報修案件。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (r) => `
+          <div class="island-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800">${escapeHtml(r.status)}</span>
+                  <span class="text-xs font-mono font-semibold text-island-800">#${escapeHtml(r.id)}</span>
+                </div>
+                <span class="text-[11px] text-slate-500">通報：${escapeHtml(r.date || '—')}${r.doneDate ? ` · 完工：${escapeHtml(r.doneDate)}` : ''}</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900">${escapeHtml(r.location)} — ${escapeHtml(r.description)}</div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <span class="px-2 py-0.5 rounded-lg bg-sand-50 border border-sand-200 text-sand-800">負責廠商：${escapeHtml(r.vendor || '待指派')}</span>
+                ${r.notes ? `<span class="text-slate-500">備註：${escapeHtml(r.notes)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2.5 border-t border-slate-100 no-print">
+              <button type="button" data-edit-repair="${escapeHtml(r.sysId)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-island-50 text-island-800 border border-island-200 hover:bg-island-100 transition cursor-pointer">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                編輯
+              </button>
+              <button type="button" data-del-repair="${escapeHtml(r.sysId)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                刪除
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      listEl.querySelectorAll('[data-edit-repair]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sysId = btn.getAttribute('data-edit-repair');
+          openRepairModal(sysId);
+        });
+      });
+
+      listEl.querySelectorAll('[data-del-repair]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sysId = btn.getAttribute('data-del-repair');
+          const target = state.repairs.find((x) => x.sysId === sysId);
+          confirmBeforeDelete({
+            badge: '修繕案件刪除防呆',
+            title: '確定要刪除此筆公設報修案件嗎？',
+            description: '刪除後將從 64 筆修繕追蹤清單中移除此案件，請再次確認是否執行。',
+            targetLabel: '公設報修案件',
+            targetSummary: target ? `#${target.id}｜${target.location}｜${target.description}` : '修繕案件',
+            confirmText: '確認刪除',
+            onConfirm: () => {
+              state.repairs = state.repairs.filter((x) => x.sysId !== sysId);
+              saveState(state);
+              renderRepairs();
+              lucide.createIcons();
+              showToast('已刪除公設報修案件');
+            }
+          });
+        });
+      });
+    }
+
+    // 開啟新增或編輯報修 Modal
+    function openRepairModal(sysId = '') {
+      const target = sysId ? state.repairs.find((r) => r.sysId === sysId) : null;
+      document.getElementById('repair-modal-title').textContent = target ? '編輯公設報修案件' : '新增公設報修案件';
+      document.getElementById('repair-edit-sysid').value = target ? target.sysId : '';
+      document.getElementById('repair-code').value = target ? target.id : '';
+      document.getElementById('repair-status').value = target ? target.status : '🔴 已報修';
+      document.getElementById('repair-date').value = target ? target.date : '2026-12-22';
+      document.getElementById('repair-done-date').value = target ? target.doneDate : '';
+      document.getElementById('repair-location').value = target ? target.location : '';
+      document.getElementById('repair-vendor').value = target ? target.vendor : '大毅建設';
+      document.getElementById('repair-desc').value = target ? target.description : '';
+      document.getElementById('repair-notes').value = target ? target.notes : '';
+      openModal('modal-repair');
+    }
+
+    // 渲染第二屆區權會與管理辦法
+    function renderAssembly() {
+      document.getElementById('assembly-proposals').innerHTML = state.assemblyProposals
+        .map(
+          (p) => `
+          <div class="p-4 rounded-xl bg-island-50/70 border border-island-200 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-island-700 text-white">${escapeHtml(p.code)}</span>
+            <h3 class="text-sm font-bold text-slate-900">${escapeHtml(p.title)}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(p.desc)}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('rules-list').innerHTML = state.rules
+        .map(
+          (item) => `
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <span class="font-bold text-slate-900">${escapeHtml(item.name)}</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-sand-800 border border-sand-200">${escapeHtml(item.status)}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // 綁定所有事件
+    function bindEvents() {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+      });
+
+      document.getElementById('btn-jump-dec').addEventListener('click', () => {
+        activeSessionId = '115-12';
+        switchView('sessions');
+      });
+      document.getElementById('btn-jump-assembly').addEventListener('click', () => switchView('assembly'));
+      document.getElementById('btn-jump-repairs').addEventListener('click', () => switchView('repairs'));
+
+      // 防呆確認視窗按鈕
+      document.getElementById('btn-cancel-delete').addEventListener('click', closeConfirmDeleteModal);
+      document.getElementById('btn-confirm-delete-close').addEventListener('click', closeConfirmDeleteModal);
+      document.getElementById('btn-proceed-delete').addEventListener('click', () => {
+        const fn = pendingDeleteAction;
+        closeConfirmDeleteModal();
+        if (fn) fn();
+      });
+      document.getElementById('modal-confirm-delete').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-confirm-delete') closeConfirmDeleteModal();
+      });
+
+      // 左側例會場次列表收合／展開按鈕與快捷鍵 Alt+[
+      document.getElementById('btn-collapse-sessions').addEventListener('click', () => toggleSessionsSidebar());
+      document.getElementById('btn-collapse-sessions-text').addEventListener('click', () => toggleSessionsSidebar());
+      document.getElementById('btn-expand-sessions').addEventListener('click', () => toggleSessionsSidebar(false));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeConfirmDeleteModal();
+          closeModal('modal-new-session');
+          closeModal('modal-repair');
+          closeModal('modal-contract');
+        }
+        if (e.altKey && e.key === '[') {
+          e.preventDefault();
+          if (activeView !== 'sessions') {
+            switchView('sessions');
+          }
+          toggleSessionsSidebar();
+        }
+      });
+
+      // 新增例會 Modal
+      document.getElementById('btn-open-new-session').addEventListener('click', () => openModal('modal-new-session'));
+      document.getElementById('btn-close-new-session').addEventListener('click', () => closeModal('modal-new-session'));
+      document.getElementById('btn-cancel-new-session').addEventListener('click', () => closeModal('modal-new-session'));
+      document.getElementById('btn-confirm-new-session').addEventListener('click', () => {
+        const monthLabel = document.getElementById('new-session-month').value.trim() || '116年01月';
+        const title = document.getElementById('new-session-title').value.trim() || `例行會議＜${monthLabel}＞`;
+        const date = document.getElementById('new-session-date').value.trim() || '116 年 01 月 19 日 19:30';
+        const location = document.getElementById('new-session-location').value.trim() || '1F 媽媽教室';
+        const newId = `session-${Date.now()}`;
+        state.sessions.unshift({
+          id: newId,
+          monthLabel,
+          title,
+          status: '會前草案',
+          date,
+          location,
+          chair: '主任委員 林培君',
+          recorder: '社區經理 陳征沛',
+          expectedMembers: 5,
+          presentMembers: 0,
+          proxyMembers: 0,
+          attendanceNote: '應出席委員 5 員，實際出席 __ 員，委託出席 __ 員',
+          attendeesList: '',
+          guestsList: '',
+          occupancyText: `入住 ${state.kpis.occupiedUnits} 戶（${state.kpis.occupancyRate}）`,
+          fundsSummary: state.sessions[0]?.fundsSummary || '',
+          collectionSummary: state.sessions[0]?.collectionSummary || '',
+          nextMeetingText: '',
+          agendas: [
+            {
+              id: `ag-${Date.now()}`,
+              code: '案由一',
+              topic: '例行工作報告與議案審議',
+              summary: '',
+              decision: ''
+            }
+          ]
+        });
+        activeSessionId = newId;
+        saveState(state);
+        closeModal('modal-new-session');
+        renderSessionsView();
+        lucide.createIcons();
+        showToast(`已新增場次：${monthLabel}`);
+      });
+
+      // 報修篩選與新增／儲存
+      document.getElementById('filter-repair-status').addEventListener('change', () => {
+        renderRepairs();
+        lucide.createIcons();
+      });
+      document.getElementById('filter-repair-keyword').addEventListener('input', () => {
+        renderRepairs();
+        lucide.createIcons();
+      });
+      document.getElementById('btn-add-repair').addEventListener('click', () => openRepairModal(''));
+      document.getElementById('btn-close-repair-modal').addEventListener('click', () => closeModal('modal-repair'));
+      document.getElementById('btn-cancel-repair-modal').addEventListener('click', () => closeModal('modal-repair'));
+      document.getElementById('btn-save-repair-modal').addEventListener('click', () => {
+        const sysId = document.getElementById('repair-edit-sysid').value.trim();
+        const code = document.getElementById('repair-code').value.trim() || `2612-${String(Date.now()).slice(-4)}`;
+        const status = document.getElementById('repair-status').value;
+        const date = document.getElementById('repair-date').value.trim();
+        const doneDate = document.getElementById('repair-done-date').value.trim();
+        const location = document.getElementById('repair-location').value.trim() || '未填寫地點';
+        const vendor = document.getElementById('repair-vendor').value.trim();
+        const description = document.getElementById('repair-desc').value.trim() || '未填寫故障描述';
+        const notes = document.getElementById('repair-notes').value.trim();
+
+        if (sysId) {
+          const item = state.repairs.find((r) => r.sysId === sysId);
+          if (item) {
+            item.id = code;
+            item.status = status;
+            item.date = date;
+            item.doneDate = doneDate;
+            item.location = location;
+            item.vendor = vendor;
+            item.description = description;
+            item.notes = notes;
+          }
+          showToast('已更新報修案件');
+        } else {
+          state.repairs.unshift({
+            id: code,
+            status,
+            date,
+            source: '管委會新增',
+            location,
+            description,
+            urgency: '',
+            vendor,
+            cost: '',
+            doneDate,
+            notes,
+            sysId: `REP-${Date.now()}`
+          });
+          showToast('已新增公設報修案件');
+        }
+
+        saveState(state);
+        closeModal('modal-repair');
+        renderRepairs();
+        renderDashboard();
+        lucide.createIcons();
+      });
+
+      // 合約新增 Modal
+      document.getElementById('btn-add-contract').addEventListener('click', () => openModal('modal-contract'));
+      document.getElementById('btn-close-contract-modal').addEventListener('click', () => closeModal('modal-contract'));
+      document.getElementById('btn-cancel-contract-modal').addEventListener('click', () => closeModal('modal-contract'));
+      document.getElementById('btn-save-contract-modal').addEventListener('click', () => {
+        const vendor = document.getElementById('contract-vendor').value.trim();
+        const service = document.getElementById('contract-service').value.trim();
+        const period = document.getElementById('contract-period').value.trim();
+        const note = document.getElementById('contract-note').value.trim();
+        if (!vendor || !service) {
+          showToast('請至少填寫廠商名稱與合約項目');
+          return;
+        }
+        state.contracts.push({
+          id: `ct-${Date.now()}`,
+          vendor,
+          service,
+          period,
+          note
+        });
+        saveState(state);
+        closeModal('modal-contract');
+        document.getElementById('contract-vendor').value = '';
+        document.getElementById('contract-service').value = '';
+        document.getElementById('contract-period').value = '';
+        document.getElementById('contract-note').value = '';
+        renderContracts();
+        lucide.createIcons();
+        showToast('已新增合約項目');
+      });
+
+      // 匯出 JSON 備份
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `大毅一嶼例會系統備份_${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('已匯出 JSON 備份檔');
+        } catch (err) {
+          console.error('匯出失敗：', err);
+          showToast('匯出失敗，請稍後再試');
+        }
+      });
+
+      // 匯入 JSON 備份
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(String(ev.target.result || '{}'));
+            if (!Array.isArray(imported.sessions) || !Array.isArray(imported.repairs)) {
+              showToast('JSON 檔案格式不符，未變更現有資料');
+              return;
+            }
+            state = { ...getInitialData(), ...imported };
+            activeSessionId = state.sessions[0] ? state.sessions[0].id : '';
+            saveState(state);
+            switchView(activeView);
+            showToast('已成功匯入備份資料');
+          } catch (err) {
+            console.error('匯入 JSON 失敗：', err);
+            showToast('無法解析 JSON 檔案，請確認檔案內容');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+        e.target.value = '';
+      });
+
+      // 重設原始資料（必須經過防呆確認視窗）
       document.getElementById('btn-reset-all').addEventListener('click', () => {
-        requestDeleteConfirmation({
+        confirmBeforeDelete({
           badge: '系統重設防呆',
           title: '確定要重設為原始資料嗎？',
           description: '此操作會將目前瀏覽器中的修改還原為 115 年 03～12 月原始完整資料（建議先按「備份 JSON」留存）。',
@@ -194,11 +2055,22 @@
           confirmText: '確認重設',
           onConfirm: () => {
             state = getInitialData();
+            activeSessionId = state.sessions[0] ? state.sessions[0].id : '';
             saveState(state);
-            switchView(currentView);
+            switchView(activeView);
             showToast('已還原為 115 年 03～12 月原始完整資料');
           }
         });
       });
     }
-// ... existing code ...
+
+    // 頁面載入初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderDashboard();
+      applySessionsSidebarLayout();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
