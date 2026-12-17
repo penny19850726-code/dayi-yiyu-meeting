@@ -6,30 +6,29 @@
   <title>大毅一嶼管理委員會｜例會專用系統</title>
   <style>
     :root {
-      --bg-page: #f3f7f9;
+      --bg-page: #f5f7f8;
       --bg-card: #ffffff;
-      --bg-soft: #f7fafb;
-      --ink: #16232a;
+      --bg-soft: #f8fafb;
+      --ink: #1e293b;
       --ink-sub: #475569;
       --ink-muted: #64748b;
       --line: #e2e8f0;
-      --accent: #0f766e;
-      --accent-dark: #115e59;
-      --accent-soft: #f0fdfa;
-      --ok: #059669;
+      --teal: #134e4a;
+      --teal-hover: #0f3f3c;
+      --teal-soft: #f0fdfa;
+      --ok: #047857;
       --ok-bg: #ecfdf5;
       --ok-line: #a7f3d0;
-      --warn: #d97706;
+      --warn: #b45309;
       --warn-bg: #fffbeb;
       --warn-line: #fde68a;
-      --err: #dc2626;
-      --err-bg: #fef2f2;
-      --err-line: #fecaca;
-      --radius-xl: 20px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
-      --shadow-card: 0 6px 24px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --err: #be123c;
+      --err-bg: #fff1f2;
+      --err-line: #fecdd3;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; }
@@ -40,12 +39,10 @@
       background: var(--bg-page);
       color: var(--ink);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
 
     .topbar {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: var(--bg-card);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
@@ -55,16 +52,16 @@
     .topbar-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 16px 28px;
+      padding: 14px 24px 12px;
     }
 
-    .top-brand-row {
+    .brand-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .brand-left {
@@ -73,14 +70,14 @@
       gap: 12px;
     }
 
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: #134e4a;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--teal);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -89,19 +86,18 @@
 
     .site-title {
       margin: 0;
-      font-size: 1.32rem;
+      font-size: 1.25rem;
       font-weight: 700;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      color: var(--ink);
+      gap: 8px;
     }
 
-    .site-pill {
-      font-size: 0.78rem;
+    .site-tag {
+      font-size: 0.76rem;
       font-weight: 700;
-      color: #134e4a;
+      color: var(--teal);
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       padding: 2px 10px;
@@ -109,42 +105,45 @@
     }
 
     .site-sub {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
       margin-top: 2px;
     }
 
-    .nav-bar {
+    .sub-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .tab-btn {
       border: 1px solid var(--line);
       background: #ffffff;
       color: var(--ink-sub);
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .tab-btn:hover {
-      background: var(--bg-soft);
-      color: var(--ink);
-    }
+    .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
 
     .tab-btn.active {
-      background: #134e4a;
-      border-color: #134e4a;
+      background: var(--teal);
+      border-color: var(--teal);
       color: #ffffff;
     }
 
-    .utility-bar {
+    .util-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -154,155 +153,118 @@
       border: 1px solid var(--line);
       background: #ffffff;
       color: var(--ink-sub);
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: var(--radius-sm);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .util-btn:hover { background: var(--bg-soft); color: var(--ink); }
 
-    .util-btn.reset {
-      background: #fff1f2;
-      border-color: #fecdd3;
-      color: #be123c;
+    .util-btn.danger {
+      background: var(--err-bg);
+      border-color: var(--err-line);
+      color: var(--err);
     }
 
     .wrap {
       max-width: 1440px;
-      margin: 22px auto;
-      padding: 0 28px 56px;
+      margin: 20px auto;
+      padding: 0 24px 52px;
     }
 
-    .kpi-row {
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .kpi-card {
+    .kpi-box {
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 16px 16px 14px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
     }
 
-    .kpi-top {
+    .kpi-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
       font-size: 0.8rem;
-      font-weight: 600;
       color: var(--ink-muted);
-      line-height: 1.35;
+      font-weight: 600;
     }
 
-    .kpi-main-line {
+    .kpi-val-row {
       display: flex;
       align-items: baseline;
       gap: 6px;
-      margin: 10px 0 8px;
+      margin: 8px 0 6px;
       flex-wrap: wrap;
     }
 
     .kpi-num {
-      font-size: 1.52rem;
+      font-size: 1.48rem;
       font-weight: 800;
       color: var(--ink);
-      letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
-    .kpi-num.teal { color: #0f766e; }
+    .kpi-num.teal { color: var(--teal); }
+    .kpi-side { font-size: 0.78rem; font-weight: 700; color: var(--ink-sub); line-height: 1.2; }
+    .kpi-side.warn { color: var(--warn); }
+    .kpi-side.teal { color: var(--teal); }
+    .kpi-sub { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.45; }
 
-    .kpi-side {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink-sub);
-      line-height: 1.2;
-    }
-
-    .kpi-side.warn { color: #d97706; }
-    .kpi-side.teal { color: #0f766e; }
-
-    .kpi-desc {
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      line-height: 1.45;
-    }
-
-    .charts-row {
+    .charts-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .chart-card {
+    .chart-box {
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-card);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
     }
 
-    .chart-head {
+    .chart-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 8px;
     }
 
-    .chart-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.35;
-    }
+    .chart-title { margin: 0; font-size: 1rem; font-weight: 700; }
 
-    .chart-tag {
-      font-size: 0.76rem;
+    .chart-pill {
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
+      padding: 2px 8px;
+      border-radius: 7px;
       background: #f1f5f9;
       color: #334155;
       white-space: nowrap;
       line-height: 1.25;
     }
 
-    .chart-tag.amber {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .chart-tag.mint {
-      background: #d1fae5;
-      color: #065f46;
-    }
-
-    .chart-sub {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
+    .chart-pill.amber { background: #fef3c7; color: #92400e; }
+    .chart-pill.mint { background: #d1fae5; color: #065f46; }
+    .chart-desc { font-size: 0.8rem; color: var(--ink-muted); margin: 4px 0 10px; }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      box-shadow: var(--shadow-card);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
 
@@ -315,32 +277,26 @@
       margin-bottom: 14px;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .card-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .card-sub { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
 
     .meeting-grid {
       display: grid;
-      grid-template-columns: 285px minmax(0, 1fr);
+      grid-template-columns: 280px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
 
-    .meeting-grid.is-collapsed {
-      grid-template-columns: 66px minmax(0, 1fr);
-    }
+    .meeting-grid.is-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
 
     .sidebar {
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 14px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow);
       position: sticky;
-      top: 126px;
+      top: 118px;
     }
 
     .meeting-grid.is-collapsed .sidebar { padding: 12px 8px; }
@@ -356,10 +312,7 @@
     .meeting-grid.is-collapsed .sidebar-label,
     .meeting-grid.is-collapsed .session-stack { display: none; }
 
-    .meeting-grid.is-collapsed .sidebar-bar {
-      justify-content: center;
-      margin-bottom: 0;
-    }
+    .meeting-grid.is-collapsed .sidebar-bar { justify-content: center; margin-bottom: 0; }
 
     .session-stack {
       display: flex;
@@ -380,10 +333,7 @@
       color: var(--ink);
     }
 
-    .session-btn.active {
-      background: var(--accent-soft);
-      border-color: #5eead4;
-    }
+    .session-btn.active { background: var(--teal-soft); border-color: var(--teal); }
 
     .session-top {
       display: flex;
@@ -391,27 +341,24 @@
       justify-content: space-between;
       gap: 6px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .session-sub {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
+    .session-sub { font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
     .badge-draft { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
     .badge-official { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+    .badge-normal { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 
     .btn {
       border: 1px solid var(--line);
@@ -425,40 +372,46 @@
     }
 
     .btn:hover { background: var(--bg-soft); }
-    .btn-teal { background: #134e4a; border-color: #134e4a; color: #ffffff; }
+    .btn-teal { background: var(--teal); border-color: var(--teal); color: #ffffff; }
+    .btn-teal:hover { background: var(--teal-hover); }
     .btn-green { background: var(--ok); border-color: var(--ok); color: #ffffff; }
     .btn-red { background: var(--err-bg); border-color: var(--err-line); color: var(--err); }
 
-    .meta-table, .data-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.88rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      overflow: hidden;
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 0.86rem;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      background: #ffffff;
+      color: var(--ink);
     }
 
-    .meta-table th, .meta-table td,
-    .data-table th, .data-table td {
+    input[type="text"], textarea { width: 100%; }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
       border-bottom: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-      padding: 11px 14px;
+      padding: 10px 12px;
       text-align: left;
       vertical-align: top;
     }
 
-    .meta-table tr:last-child th, .meta-table tr:last-child td,
-    .data-table tbody tr:last-child td { border-bottom: none; }
-
-    .meta-table th:last-child, .meta-table td:last-child,
-    .data-table th:last-child, .data-table td:last-child { border-right: none; }
-
-    .meta-table th, .data-table th {
+    th {
       background: var(--bg-soft);
       font-weight: 700;
-      color: #334155;
+      color: var(--ink-sub);
     }
+
+    .bordered-table th, .bordered-table td { border: 1px solid var(--line); }
 
     .mini-grid {
       display: grid;
@@ -474,24 +427,22 @@
     }
 
     .mini-label { font-size: 0.74rem; color: var(--ink-muted); }
-    .mini-val { font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+    .mini-val { font-size: 0.9rem; font-weight: 700; }
 
     .item-lines { display: flex; flex-direction: column; gap: 6px; }
     .item-line {
       background: var(--bg-soft);
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 0.87rem;
+      padding: 7px 11px;
+      font-size: 0.86rem;
     }
-
-    .table-scroll { overflow-x: auto; }
 
     .agenda-box {
       border: 1px solid var(--line);
       background: var(--bg-soft);
       border-radius: var(--radius-md);
-      padding: 15px 17px;
+      padding: 14px 16px;
       margin-bottom: 12px;
     }
 
@@ -500,7 +451,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-weight: 700;
     }
 
@@ -518,15 +469,12 @@
       padding: 10px 12px;
     }
 
-    .compare-col.is-after {
-      border-color: #99f6e4;
-      background: #f8fffd;
-    }
+    .compare-col.is-after { border-color: #99f6e4; background: #f8fffd; }
 
     .compare-head {
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--accent-dark);
+      color: var(--teal);
       margin-bottom: 6px;
       padding-bottom: 4px;
       border-bottom: 1px solid var(--line);
@@ -558,17 +506,6 @@
 
     .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
-    input[type="text"], textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.88rem;
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-    }
-
-    textarea { min-height: 76px; resize: vertical; }
-
     .pdf-paper {
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -596,7 +533,7 @@
       position: fixed;
       right: 20px;
       bottom: 20px;
-      background: #134e4a;
+      background: var(--teal);
       color: #ffffff;
       padding: 10px 16px;
       border-radius: var(--radius-sm);
@@ -611,12 +548,12 @@
     .toast-box.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 1220px) {
-      .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .charts-row { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .charts-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 900px) {
-      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .meeting-grid, .meeting-grid.is-collapsed { grid-template-columns: 1fr; }
       .compare-grid { grid-template-columns: 1fr; }
       .sidebar { position: static; }
@@ -633,32 +570,34 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="top-brand-row">
+      <div class="brand-row">
         <div class="brand-left">
-          <div class="brand-logo">一嶼</div>
+          <div class="brand-mark">一嶼</div>
           <div>
             <h1 class="site-title">
               大毅一嶼管理委員會｜例會專用系統
-              <span class="site-pill">ONE ISLAND・87戶純住宅</span>
+              <span class="site-tag">ONE ISLAND・87戶純住宅</span>
             </h1>
             <div class="site-sub">台中市北屯區豐樂北二路77號｜第一屆管委會（115/03～115/12 例會＆二屆區權會籌備）</div>
           </div>
         </div>
       </div>
 
-      <nav class="nav-bar" id="top-nav">
-        <button class="tab-btn active" data-tab="dashboard">總覽儀表板</button>
-        <button class="tab-btn" data-tab="meetings">歷次例會紀錄 (03~12月)</button>
-        <button class="tab-btn" data-tab="contracts">廠商合約＆保固預警</button>
-        <button class="tab-btn" data-tab="repairs">公設異常修繕看板</button>
-        <button class="tab-btn" data-tab="rules">二屆區權會＆管理辦法</button>
-      </nav>
+      <div class="sub-bar">
+        <nav class="nav-group" id="top-nav">
+          <button class="tab-btn active" data-tab="dashboard">總覽儀表板</button>
+          <button class="tab-btn" data-tab="meetings">歷次例會紀錄 (03~12月)</button>
+          <button class="tab-btn" data-tab="contracts">廠商合約＆保固預警</button>
+          <button class="tab-btn" data-tab="repairs">公設異常修繕看板</button>
+          <button class="tab-btn" data-tab="rules">二屆區權會＆管理辦法</button>
+        </nav>
 
-      <div class="utility-bar no-print">
-        <button class="util-btn" id="btn-export-json">備份 JSON</button>
-        <button class="util-btn" id="btn-import-json">匯入</button>
-        <button class="util-btn reset" id="btn-reset-data">重設原始資料</button>
-        <input type="file" id="json-file-input" accept=".json" style="display: none;" />
+        <div class="util-group no-print">
+          <button class="util-btn" id="btn-export-json">備份 JSON</button>
+          <button class="util-btn" id="btn-import-json">匯入</button>
+          <button class="util-btn danger" id="btn-reset-data">重設原始資料</button>
+          <input type="file" id="json-file-input" accept=".json" style="display: none;" />
+        </div>
       </div>
     </div>
   </header>
@@ -681,7 +620,7 @@
     <div class="modal-panel">
       <h3 class="card-title" style="margin-bottom: 8px;">會議完成・轉為正式會議紀錄</h3>
       <p style="margin: 0 0 12px; color: var(--ink-sub); font-size: 0.88rem;">填寫本次會議出席與決議內容後，將正式轉為「正式會議紀錄」。</p>
-      <table class="meta-table" style="margin-bottom: 12px;">
+      <table class="bordered-table" style="margin-bottom: 12px;">
         <tbody>
           <tr>
             <th>應出席委員</th>
@@ -717,6 +656,41 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="add-contract-modal" aria-hidden="true">
+    <div class="modal-panel" style="max-width: 540px;">
+      <h3 class="card-title" style="margin-bottom: 12px;">新增合約／保固項目</h3>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div>
+          <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 4px;">服務項目／廠商</div>
+          <input type="text" id="ac-name" placeholder="例如：消防設備檢修－太古機電" />
+        </div>
+        <div>
+          <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 4px;">合約／保固期間</div>
+          <input type="text" id="ac-period" placeholder="例如：115/04/01 ~ 116/04/30" />
+        </div>
+        <div>
+          <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 4px;">合約金額／費率</div>
+          <input type="text" id="ac-amount" placeholder="例如：$7,000/月（含稅）" />
+        </div>
+        <div>
+          <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 4px;">狀態預警</div>
+          <select id="ac-alert">
+            <option value="normal">正常履約中</option>
+            <option value="warning">近期到期/議約</option>
+          </select>
+        </div>
+        <div>
+          <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 4px;">保養頻率與備註</div>
+          <textarea id="ac-note"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="ac-cancel">取消</button>
+        <button class="btn btn-teal" id="ac-save">儲存新增</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="pdf-modal" aria-hidden="true">
     <div class="modal-panel" style="max-width: 880px;">
       <div class="card-head no-print">
@@ -733,7 +707,7 @@
   <div class="toast-box" id="toast-box"></div>
 
   <script>
-    const DATA_KEY = "dayi_yiyu_panel_v3";
+    const DATA_KEY = "dayi_yiyu_v1_restored";
     const COLLAPSE_KEY = "dayi_yiyu_sidebar_v1";
 
     function cloneDefault(obj) {
@@ -770,24 +744,9 @@
           ],
           nextMeeting: "115年04月24日 19:30",
           agendas: [
-            {
-              title: "案一、物業公司合約討論事宜",
-              desc: "邀請伯克錸物業及另外二家公司提供標單參與評選（第三家放棄投標）。",
-              decision: "由現行「伯克錸物業公司」續約，持續提供物業管理服務。",
-              isRule: false
-            },
-            {
-              title: "案二、各項合約討論事宜",
-              desc: "建設保固至116/03/20止；電梯三菱2號機115/10/31、1號機116/01/31（建設回饋）；園藝九如保固維養至116/01止；瀧鍠資源回收每週2次月$1,000（含稅）；健發垃圾清運每週3次月$10,500（含稅）；鈞頓廚餘清運每月1次每桶$1,250（含稅）；富源事務機月$1,500（含稅）；機電待國霖、太古、真禾報價；充電樁充壩說明會另行公告；公意險伯克錸贊助投保中。",
-              decision: "依說明確認各項合約承接、續約與報價追蹤事項。",
-              isRule: false
-            },
-            {
-              title: "案三、公設點交討論事宜",
-              desc: "討論管委會與大毅建設移交相關事宜。",
-              decision: "辦理第一屆管理委員會組織報備流程，申請統一編號後進行見證移交。",
-              isRule: false
-            }
+            { title: "案一、物業公司合約討論事宜", desc: "邀請伯克錸物業及另外二家公司提供標單參與評選（第三家放棄投標）。", decision: "由現行「伯克錸物業公司」續約，持續提供物業管理服務。", isRule: false },
+            { title: "案二、各項合約討論事宜", desc: "建設保固至116/03/20止；電梯三菱2號機115/10/31、1號機116/01/31（建設回饋）；園藝九如保固維養至116/01止；瀧鍠資源回收每週2次月$1,000（含稅）；健發垃圾清運每週3次月$10,500（含稅）；鈞頓廚餘清運每月1次每桶$1,250（含稅）；富源事務機月$1,500（含稅）；機電待國霖、太古、真禾報價；充電樁充壩說明會另行公告；公意險伯克錸贊助投保中。", decision: "依說明確認各項合約承接、續約與報價追蹤事項。", isRule: false },
+            { title: "案三、公設點交討論事宜", desc: "討論管委會與大毅建設移交相關事宜。", decision: "辦理第一屆管理委員會組織報備流程，申請統一編號後進行見證移交。", isRule: false }
           ],
           motion: "動議一、公共意外險由物業公司提供回饋方式投保；動議二、大廳交誼廳及健身房自4/1起開放；動議三、劃設5個物業人員機車停車位。"
         },
@@ -812,24 +771,9 @@
           extra: ["地下室排風時段調整為09:00~09:30、18:30~19:00；交誼廳白色沙發交換先以Google表單調查；外圍紅線及車格由交通局會勘丈量中。"],
           nextMeeting: "115年05月23日 19:30",
           agendas: [
-            {
-              title: "案一、各項合約討論案",
-              desc: "機電保養、清潔特清、充電樁、公共意外險及今網合約討論。",
-              decision: "機電由太古華電接任（每月2次/$7,000含稅）；清潔特清由瀧鍠環保接任；充壩已於04/18召開說明會；公意險由中國信託承保（115/04/02～116/04/02）；今網合約流程進行中。",
-              isRule: false
-            },
-            {
-              title: "案二、服勤人員設置討論案",
-              desc: "依消防法第13-1條配置合格證照服勤人員，先行公告調查住戶是否持有證照並願意提供使用。",
-              decision: "公告向全體住戶調查證照意願，審核通過後每月支付新台幣2,000元津貼。",
-              isRule: false
-            },
-            {
-              title: "案三、社區管理辦法及公設各項管理辦法討論案",
-              desc: "制定13項社區與公設管理辦法（公設、公布欄、外觀、仲介帶看、地下室停車場、空調、門禁、租售、郵件包裹、裝潢施工、電動車充電設備、管理費收支、環境清潔及垃圾分類）。",
-              decision: "決議制定上述13項管理辦法（115.04.24）。",
-              isRule: false
-            }
+            { title: "案一、各項合約討論案", desc: "機電保養、清潔特清、充電樁、公共意外險及今網合約討論。", decision: "機電由太古華電接任（每月2次/$7,000含稅）；清潔特清由瀧鍠環保接任；充壩已於04/18召開說明會；公意險由中國信託承保（115/04/02～116/04/02）；今網合約流程進行中。", isRule: false },
+            { title: "案二、服勤人員設置討論案", desc: "依消防法第13-1條配置合格證照服勤人員，先行公告調查住戶是否持有證照並願意提供使用。", decision: "公告向全體住戶調查證照意願，審核通過後每月支付新台幣2,000元津貼。", isRule: false },
+            { title: "案三、社區管理辦法及公設各項管理辦法討論案", desc: "制定13項社區與公設管理辦法（公設、公布欄、外觀、仲介帶看、地下室停車場、空調、門禁、租售、郵件包裹、裝潢施工、電動車充電設備、管理費收支、環境清潔及垃圾分類）。", decision: "決議制定上述13項管理辦法（115.04.24）。", isRule: false }
           ],
           motion: "動議一、第一屆管理費自第三季（7月）起收取，收費期間為7月至9月。"
         },
@@ -854,24 +798,9 @@
           extra: ["公設使用（4/1~5/19）：健身房139次、媽媽教室包場1次/$900；郵務領取：掛號110、包裹392、寄物69、現金8、退貨5；大公用電115/05期（115/03/24~115/04/23）14,720度；膠囊咖啡機每顆25元；環保室後門紗網及排風扇洽詢報價。"],
           nextMeeting: "115年06月25日(四) 19:30",
           agendas: [
-            {
-              title: "案一、修訂門禁、租售、管理費收支及電動車充電設備裝設辦法部分條文",
-              desc: "配合門禁分級權限、租售與管理費作業及電動車改採台電「簡易型（二段式）時間電價」。",
-              decision: "全體出席委員決議通過修訂上述四項辦法部分條文。",
-              isRule: false
-            },
-            {
-              title: "案二、社區服勤人員證照提供及津貼案",
-              desc: "4月公告詢問住戶尚無提供證照，擬由社區經理提供服勤人員證照供社區使用。",
-              decision: "同意由社區經理提供服勤人員證照，管委會每月提撥新台幣2,000元津貼。",
-              isRule: false
-            },
-            {
-              title: "案三、社區開放電動車充電設備安裝申請案",
-              desc: "電動車專用電表過戶及時間電價調整已完成。",
-              decision: "同意自民國115年6月1日起開放住戶申請安裝電動車充電設備。",
-              isRule: false
-            }
+            { title: "案一、修訂門禁、租售、管理費收支及電動車充電設備裝設辦法部分條文", desc: "配合門禁分級權限、租售與管理費作業及電動車改採台電「簡易型（二段式）時間電價」。", decision: "全體出席委員決議通過修訂上述四項辦法部分條文。", isRule: false },
+            { title: "案二、社區服勤人員證照提供及津貼案", desc: "4月公告詢問住戶尚無提供證照，擬由社區經理提供服勤人員證照供社區使用。", decision: "同意由社區經理提供服勤人員證照，管委會每月提撥新台幣2,000元津貼。", isRule: false },
+            { title: "案三、社區開放電動車充電設備安裝申請案", desc: "電動車專用電表過戶及時間電價調整已完成。", decision: "同意自民國115年6月1日起開放住戶申請安裝電動車充電設備。", isRule: false }
           ],
           motion: "動議一、管理費信用卡手續費外扣；動議二、管理中心代影印黑白2元/彩色5元；動議三、收取07月-09月管理費。"
         },
@@ -899,18 +828,8 @@
           extra: ["公設使用（5/20~6/20）：健身房85次、媽媽教室包場1次/600元；大公用電115/06期（115/04/24~115/05/24）15,600度；建設增設清單外送置物架請重提、健身房增購訓練椅1張及把手1組；宜居陽台洽詢單次保養報價；前庭魚池由綠禾園試行3個月（每月10,000元未稅）。"],
           nextMeeting: "115年07月23日(四) 19:30",
           agendas: [
-            {
-              title: "案四、社區公共基金定期存款銀行討論案",
-              desc: "比較合庫、永豐、台中、高雄、中華郵政定存利率，提升資金運用效益。",
-              decision: "決議將公共基金300萬存永豐銀行、300萬存中華郵政、200萬存合作金庫辦理定存。",
-              isRule: false
-            },
-            {
-              title: "案五、前庭魚池（水生植物）維養廠商討論案",
-              desc: "綠禾園報價每月2次、10,000元/月（未稅）。",
-              decision: "由綠禾園景觀園藝社辦理前庭魚池維養，先採三個月短期合約試行。",
-              isRule: false
-            },
+            { title: "案四、社區公共基金定期存款銀行討論案", desc: "比較合庫、永豐、台中、高雄、中華郵政定存利率，提升資金運用效益。", decision: "決議將公共基金300萬存永豐銀行、300萬存中華郵政、200萬存合作金庫辦理定存。", isRule: false },
+            { title: "案五、前庭魚池（水生植物）維養廠商討論案", desc: "綠禾園報價每月2次、10,000元/月（未稅）。", decision: "由綠禾園景觀園藝社辦理前庭魚池維養，先採三個月短期合約試行。", isRule: false },
             {
               title: "案六、電動車充電設備裝設辦法第六條條文修正案",
               desc: "電價名稱由「低壓電力電價——電動車充換電設施電價」修正為「簡易型時間電價（二段式）」。",
@@ -943,24 +862,9 @@
           extra: ["公設使用（6/21~7/20）：健身房115次、媽媽教室包場4次/3,300元；大公用電115/07期（115/05/25~115/06/24）15,520度；宜居陽台不指定統一維養廠商，由住戶自行選擇並維持植栽規定；前庭生態池7/13第一次投藥清理，7~9月觀察期。"],
           nextMeeting: "115年08月20日(四) 19:30",
           agendas: [
-            {
-              title: "案一、115年7月至9月管理費收取住戶意見討論案",
-              desc: "審閱A06及B13住戶書面意見、財務資料及法律顧問意見。",
-              decision: "維持原決議自115年7月起收取7月至9月管理費，依附件四正式回覆住戶；必要時得召開臨時區權會以營運備用金3個月為替代方案。",
-              isRule: false
-            },
-            {
-              title: "案二、訂定「搬家管理辦法」討論案",
-              desc: "規範搬家、家具配送及大型物品搬運管理，維護公設安全。",
-              decision: "同意訂定「搬家管理辦法」，自公告日起實施。",
-              isRule: false
-            },
-            {
-              title: "案三、社區大公用電契約容量調整討論案",
-              desc: "依太古華冠電力規控報告，大公用電契約容量由85kW調降至75kW。",
-              decision: "同意將社區公共用電契約容量調降至75kW，授權管理中心向台電辦理。",
-              isRule: false
-            }
+            { title: "案一、115年7月至9月管理費收取住戶意見討論案", desc: "審閱A06及B13住戶書面意見、財務資料及法律顧問意見。", decision: "維持原決議自115年7月起收取7月至9月管理費，依附件四正式回覆住戶；必要時得召開臨時區權會以營運備用金3個月為替代方案。", isRule: false },
+            { title: "案二、訂定「搬家管理辦法」討論案", desc: "規範搬家、家具配送及大型物品搬運管理，維護公設安全。", decision: "同意訂定「搬家管理辦法」，自公告日起實施。", isRule: false },
+            { title: "案三、社區大公用電契約容量調整討論案", desc: "依太古華冠電力規控報告，大公用電契約容量由85kW調降至75kW。", decision: "同意將社區公共用電契約容量調降至75kW，授權管理中心向台電辦理。", isRule: false }
           ],
           motion: "無另列臨時動議。"
         },
@@ -985,24 +889,9 @@
           extra: ["公設使用（7/21~8/19）：健身房165次、媽媽教室扣點5次；大公用電115/08期（115/06/25~115/07/26）15,840度；仲介違規（8/12永慶機捷敦富春賞謝芷榕未經同意投遞信件於住戶信箱）；10月擬辦手作活動課程。"],
           nextMeeting: "115年09月22日(二) 19:30",
           agendas: [
-            {
-              title: "案一、115年度消防安全設備檢修申報討論案",
-              desc: "由太古機電協助辦理115年度消防安全設備檢修及申報，報價28,000元（含稅）。",
-              decision: "消防安全設備檢修申報由太古機電辦理（含稅28,000元），以零瑕疵申報為目標。",
-              isRule: false
-            },
-            {
-              title: "案二、建設公司借用社區公共設施管理方式討論案",
-              desc: "規範大毅建設借用媽媽教室等公設之申請、使用與費用。",
-              decision: "建立借用管理原則，非住戶性質或較早預約應由管委會知悉並決議；同意9/8(二)上午嘉義市不動產開發公會參訪由大毅接待。",
-              isRule: false
-            },
-            {
-              title: "案三、垃圾清運設備及費用調整討論案",
-              desc: "660L垃圾子車更換為1,100L（子車免費提供），8/12起分段計費（8月合計11,666元未稅、含稅12,249元），9月起每月12,000元（未稅）、含稅12,600元。",
-              decision: "追認8/12起更換1,100L子車及分段計費，並同意自115年9月起垃圾清運費調整為每月12,000元（未稅）、含稅12,600元。",
-              isRule: false
-            }
+            { title: "案一、115年度消防安全設備檢修申報討論案", desc: "由太古機電協助辦理115年度消防安全設備檢修及申報，報價28,000元（含稅）。", decision: "消防安全設備檢修申報由太古機電辦理（含稅28,000元），以零瑕疵申報為目標。", isRule: false },
+            { title: "案二、建設公司借用社區公共設施管理方式討論案", desc: "規範大毅建設借用媽媽教室等公設之申請、使用與費用。", decision: "建立借用管理原則，非住戶性質或較早預約應由管委會知悉並決議；同意9/8(二)上午嘉義市不動產開發公會參訪由大毅接待。", isRule: false },
+            { title: "案三、垃圾清運設備及費用調整討論案", desc: "660L垃圾子車更換為1,100L（子車免費提供），8/12起分段計費（8月合計11,666元未稅、含稅12,249元），9月起每月12,000元（未稅）、含稅12,600元。", decision: "追認8/12起更換1,100L子車及分段計費，並同意自115年9月起垃圾清運費調整為每月12,000元（未稅）、含稅12,600元。", isRule: false }
           ],
           motion: "動議一、修訂裝潢施工管理辦法裝潢保證金及裝潢管理費改採匯款並指定中華郵政專戶；動議二、修訂仲介帶看收費為「每組每戶收取100元」；動議三、115年10月辦理社區手作活動課程。"
         },
@@ -1030,24 +919,9 @@
           extra: ["公設使用（8/20~9/21）：健身房189次、媽媽教室包場5次、扣點4次、空中酒吧1次；大公用電115/09期（115/07/27~115/08/25）12,800度（75kW/最高需量54kW）；9/5發電機噪音60.3分貝限期30日改善；9/24消防複檢1F交誼廳、健身房地毯缺防焰標籤；住戶意見：媽媽教室包場上限調為15人、空中酒吧10人、維持禁明火烤肉。"],
           nextMeeting: "115年10月20日(一) 19:30",
           agendas: [
-            {
-              title: "案一、媽媽教室濾水器濾芯更換討論",
-              desc: "比較偉能、亞洲淨水（更換濾芯2,520元含稅／六道RO首次安裝4,557元含稅）、仟水飲水工程行。",
-              decision: "決議採用亞洲淨水六道RO逆滲透設備方案，首次安裝費用4,557元（含稅）。",
-              isRule: false
-            },
-            {
-              title: "案二、社區電梯維護保養新約方案討論",
-              desc: "115/11/01起由管委會簽訂新約，比較新機方案、三年方案、配合交接方案。",
-              decision: "二次議價後採三年期（36個月，115/11/01～118/10/31）每月25,800元（含稅），三年總額928,800元（含稅）。",
-              isRule: false
-            },
-            {
-              title: "案三、115年7月至9月管理費起收事由提報第二屆區權會說明",
-              desc: "依規約第30條第2款授權訂定起收日期，說明預繳款支應情形與7月起收理由。",
-              decision: "於第二屆區分所有權人會議就115年7月至9月管理費起收事由進行說明。",
-              isRule: false
-            },
+            { title: "案一、媽媽教室濾水器濾芯更換討論", desc: "比較偉能、亞洲淨水（更換濾芯2,520元含稅／六道RO首次安裝4,557元含稅）、仟水飲水工程行。", decision: "決議採用亞洲淨水六道RO逆滲透設備方案，首次安裝費用4,557元（含稅）。", isRule: false },
+            { title: "案二、社區電梯維護保養新約方案討論", desc: "115/11/01起由管委會簽訂新約，比較新機方案、三年方案、配合交接方案。", decision: "二次議價後採三年期（36個月，115/11/01～118/10/31）每月25,800元（含稅），三年總額928,800元（含稅）。", isRule: false },
+            { title: "案三、115年7月至9月管理費起收事由提報第二屆區權會說明", desc: "依規約第30條第2款授權訂定起收日期，說明預繳款支應情形與7月起收理由。", decision: "於第二屆區分所有權人會議就115年7月至9月管理費起收事由進行說明。", isRule: false },
             {
               title: "案四、修訂裝潢施工、公設使用、搬家、管理費收支、電動車充電設備及地下室停車場管理辦法",
               desc: "增訂遺失收據退款切結書流程、信用卡手續費10元外扣、B1-066機車位600元/月（6個月一期）、B1-77及B1-84無障礙車位700元/月（6個月一期）、專有車位清潔自理。",
@@ -1056,18 +930,8 @@
               decision: "同意依討論內容修訂相關管理辦法並公告實施。",
               isRule: true
             },
-            {
-              title: "案五、垃圾清運合約廠商討論",
-              desc: "比價健發（12,000元未稅/12,600元含稅）與廣銓、台安。",
-              decision: "仍由健發廢棄物清理續行承作。",
-              isRule: false
-            },
-            {
-              title: "案六、生態池水生植物維養狀況及後續合作討論",
-              desc: "綠禾園3個月試做到期，提供每月2次10,500元/月、每月1次6,300元/月、單次保養8,400元/次。",
-              decision: "暫採方案三：單次保養（8,400元/次）辦理，持續觀察。",
-              isRule: false
-            }
+            { title: "案五、垃圾清運合約廠商討論", desc: "比價健發（12,000元未稅/12,600元含稅）與廣銓、台安。", decision: "仍由健發廢棄物清理續行承作。", isRule: false },
+            { title: "案六、生態池水生植物維養狀況及後續合作討論", desc: "綠禾園3個月試做到期，提供每月2次10,500元/月、每月1次6,300元/月、單次保養8,400元/次。", decision: "暫採方案三：單次保養（8,400元/次）辦理，持續觀察。", isRule: false }
           ],
           motion: "動議一、B1-77、B1-84無障礙車位每月700元（6個月一期）及B1-066機車位每月600元（6個月一期）納入地下室停車場管理辦法。"
         },
@@ -1095,36 +959,11 @@
           extra: ["公設使用（9/22~10/16）：健身房121次、媽媽教室包場3次/2,100元、扣點+空調1次/360元；大公用電115/10期11,760度（75kW/最高需量50kW）；10月份電動車電表（115/08/26~115/09/22）：B1F 0度/$75、B2F 480度/$1,188、B3F 960度/$2,177；水井使用權10/14完成；10/12消音箱4座送達、10/19更換完成；10/20交誼廳地毯防焰標籤送達；瀧鍠資源回收維持月$1,000（含稅）並增保麗龍包月$500/月，合計$1,500/月。"],
           nextMeeting: "115年11月17日(二) 19:30",
           agendas: [
-            {
-              title: "案一、第二屆區分所有權人會議召開日期及籌備討論",
-              desc: "第一屆管委會任期屆滿前需召開第二屆區權會並選任第二屆管理委員。",
-              decision: "第二屆區分所有權人會議訂於116年1月9日（星期六）召開，由管理中心辦理籌備作業。",
-              isRule: false
-            },
-            {
-              title: "案二、建築物公共安全檢查廠商討論",
-              desc: "比較大台北（18,900元含稅）、大台中（15,750元含稅）、戴台津建築師事務所（30,000元）。",
-              decision: "委由「大台中建築物公共安全檢查有限公司」辦理，委託費用新台幣15,750元（含稅）。",
-              isRule: false
-            },
-            {
-              title: "案三、新增「監視器影像調閱管理辦法」討論",
-              desc: "規範監視器影像申請、審核、調閱及保密作業，維護住戶隱私與影像安全。",
-              decision: "同意新增「大毅一嶼社區監視器影像調閱管理辦法」並公告實施。",
-              isRule: false
-            },
-            {
-              title: "案四、12月份彩虹愛家劇團演出暨聖誕市集活動討論案",
-              desc: "彩虹劇團12/19演出費6,000元，聖誕市集華市集檔期無法同日辦理。",
-              decision: "考量現階段參與人數有限，決議取消原訂115年12月19日彩虹愛家劇團演出及12月份聖誕市集活動。",
-              isRule: false
-            },
-            {
-              title: "案五、資源回收清運廠商合約及報價比較討論案",
-              desc: "比較瀧鍠（1,000元/月含稅、保麗龍包月500元/月）、豐揚、翔佑。",
-              decision: "繼續委由「瀧鍠環保」承作，資源回收月1,000元（含稅）加保麗龍包月500元/月，合計每月1,500元。",
-              isRule: false
-            }
+            { title: "案一、第二屆區分所有權人會議召開日期及籌備討論", desc: "第一屆管委會任期屆滿前需召開第二屆區權會並選任第二屆管理委員。", decision: "第二屆區分所有權人會議訂於116年1月9日（星期六）召開，由管理中心辦理籌備作業。", isRule: false },
+            { title: "案二、建築物公共安全檢查廠商討論", desc: "比較大台北（18,900元含稅）、大台中（15,750元含稅）、戴台津建築師事務所（30,000元）。", decision: "委由「大台中建築物公共安全檢查有限公司」辦理，委託費用新台幣15,750元（含稅）。", isRule: false },
+            { title: "案三、新增「監視器影像調閱管理辦法」討論", desc: "規範監視器影像申請、審核、調閱及保密作業，維護住戶隱私與影像安全。", decision: "同意新增「大毅一嶼社區監視器影像調閱管理辦法」並公告實施。", isRule: false },
+            { title: "案四、12月份彩虹愛家劇團演出暨聖誕市集活動討論案", desc: "彩虹劇團12/19演出費6,000元，聖誕市集華市集檔期無法同日辦理。", decision: "考量現階段參與人數有限，決議取消原訂115年12月19日彩虹愛家劇團演出及12月份聖誕市集活動。", isRule: false },
+            { title: "案五、資源回收清運廠商合約及報價比較討論案", desc: "比較瀧鍠（1,000元/月含稅、保麗龍包月500元/月）、豐揚、翔佑。", decision: "繼續委由「瀧鍠環保」承作，資源回收月1,000元（含稅）加保麗龍包月500元/月，合計每月1,500元。", isRule: false }
           ],
           motion: "動議一、B2F-104卸貨車位由建設公司提供社區使用期間免收車位清潔費，待不再提供時再依規定收取。"
         },
@@ -1152,24 +991,9 @@
           extra: ["公設使用（10/17~11/14）：健身房82次、媽媽教室包場0次/0元、扣點+空調2次/0元、空中酒吧2次/750元；大公用電115/11期（115/09/23~115/10/26）13,760度（75kW/最高需量57kW）；10月份電動車電表（115/09/23~115/10/26）：B1F 0度/$75、B2F前480本600度/前$1,188本$1,399、B3F前960本960度/前$2,177本$2,241；11/10消音海棉送達並包覆完成；8/12仲介違規禁止帶看已過3個月結案；C06住戶意見回覆維持媽媽教室20點＋空調30元/HR收費。"],
           nextMeeting: "115年12月22日(二) 19:30",
           agendas: [
-            {
-              title: "案一、第二屆區分所有權人會議提案及社區規約修訂討論",
-              desc: "擬提送116年1月9日第二屆區權會5大提案：1.管理費逾期繳納規約修訂；2.增訂違反社區規約違約金（停車場違規停車、社區禁菸、垃圾分類、公設及地下停車場堆放雜物）；3.管理費年繳95折優惠（3/31前完成、欠繳前期不適用、四捨五入）；4.宜居陽台政府回饋金運用；5.管委會席次增加及規約修訂。",
-              decision: "同意本次社區規約修訂及第二屆區權會各項提案方向，由管理中心彙整條文與提案後提送區權會審議表決。",
-              isRule: false
-            },
-            {
-              title: "案二、社區園藝維護廠商合約討論案",
-              desc: "建設園藝保固至116年1月31日止，116年2月1日起由管委會負擔；已比價綠禾園（12次、23,100元/次、含稅總價277,200元）與綠常春（8次、53,500元/次、含稅總價428,000元），第三家和景園藝尚未報價。",
-              decision: "因第三家園藝廠商尚未提供報價，決議暫緩審議，待三家報價資料齊全後再提下次例會討論。",
-              isRule: false
-            },
-            {
-              title: "案三、邀請太古瑋倫機電辦理社區消防安全講習討論案",
-              desc: "提升住戶及物業人員消防安全觀念與應變能力。",
-              decision: "邀請太古瑋倫機電於第二屆區分所有權人會議前30分鐘辦理住戶消防安全及滅火器宣導，並安排委員、住戶及管理中心進行受信總機及廣播設備實機操作訓練。",
-              isRule: false
-            }
+            { title: "案一、第二屆區分所有權人會議提案及社區規約修訂討論", desc: "擬提送116年1月9日第二屆區權會5大提案：1.管理費逾期繳納規約修訂；2.增訂違反社區規約違約金（停車場違規停車、社區禁菸、垃圾分類、公設及地下停車場堆放雜物）；3.管理費年繳95折優惠（3/31前完成、欠繳前期不適用、四捨五入）；4.宜居陽台政府回饋金運用；5.管委會席次增加及規約修訂。", decision: "同意本次社區規約修訂及第二屆區權會各項提案方向，由管理中心彙整條文與提案後提送區權會審議表決。", isRule: false },
+            { title: "案二、社區園藝維護廠商合約討論案", desc: "建設園藝保固至116年1月31日止，116年2月1日起由管委會負擔；已比價綠禾園（12次、23,100元/次、含稅總價277,200元）與綠常春（8次、53,500元/次、含稅總價428,000元），第三家和景園藝尚未報價。", decision: "因第三家園藝廠商尚未提供報價，決議暫緩審議，待三家報價資料齊全後再提下次例會討論。", isRule: false },
+            { title: "案三、邀請太古瑋倫機電辦理社區消防安全講習討論案", desc: "提升住戶及物業人員消防安全觀念與應變能力。", decision: "邀請太古瑋倫機電於第二屆區分所有權人會議前30分鐘辦理住戶消防安全及滅火器宣導，並安排委員、住戶及管理中心進行受信總機及廣播設備實機操作訓練。", isRule: false }
           ],
           motion: "動議一、依規約第32條第3款修訂「管理費收支辦法」逾期繳費提醒及未繳戶別公告機制，並增訂公設使用點數發放流程，公告實施。"
         },
@@ -1223,39 +1047,29 @@
               decision: "（尚未成會，待會中決議）",
               isRule: true
             },
-            {
-              title: "案三、116年度廚餘清運合約續約案",
-              desc: "廠商115/12/15通知：116年1月至6月暫不收焚化廠處理費，每月新台幣1,313元整（含稅）；116年7月至12月含焚化廠處理費，每月新台幣1,730元整（含稅）；若市府延長減免則續按每月1,313元整（含稅）。",
-              decision: "（尚未成會，待會中決議）",
-              isRule: false
-            },
-            {
-              title: "案四、住戶意見單討論",
-              desc: "截至12月16日止，收到意見單共計1份，詳如（附件一）。",
-              decision: "（尚未成會，待會中決議）",
-              isRule: false
-            }
+            { title: "案三、116年度廚餘清運合約續約案", desc: "廠商115/12/15通知：116年1月至6月暫不收焚化廠處理費，每月新台幣1,313元整（含稅）；116年7月至12月含焚化廠處理費，每月新台幣1,730元整（含稅）；若市府延長減免則續按每月1,313元整（含稅）。", decision: "（尚未成會，待會中決議）", isRule: false },
+            { title: "案四、住戶意見單討論", desc: "截至12月16日止，收到意見單共計1份，詳如（附件一）。", decision: "（尚未成會，待會中決議）", isRule: false }
           ],
           motion: "（尚未成會，待會中填寫）"
         }
       ],
       contracts: [
-        { name: "大毅建設保固", period: "保固至 116/03/20 止", amount: "保固期內", alert: "warning", note: "全棟建設保固倒數追蹤（含公設／梯廳排煙窗玻璃116/03前修復）" },
-        { name: "園藝維護 - 九如園藝", period: "保固至 116/01/31 止（含維養）", amount: "保固／報價比價中", alert: "warning", note: "116/02/01 起由管委會負擔，已完成四家報價比價表" },
-        { name: "廚餘清運 - 鈞頓（阿祥牧場）", period: "115/01/31 ~ 115/12/31", amount: "$1,313/桶（含稅）", alert: "warning", note: "116年度續約案：1~6月$1,313/月、7~12月$1,730/月（含稅）" },
-        { name: "保全與物管 - 伯克錸物業", period: "115/04/01 ~ 116/03/31", amount: "依合約", alert: "normal", note: "搭配公共意外責任險回饋" },
-        { name: "公共意外責任險 - 中國信託", period: "115/04/01 ~ 116/03/31", amount: "伯克錸回饋", alert: "normal", note: "社區公共意外責任險" },
-        { name: "電梯維護 - 台灣三菱電梯", period: "115/11/01 ~ 118/10/31", amount: "$25,800/月（含稅）", alert: "normal", note: "三年期（36個月）合約，總額 $928,800 元" },
-        { name: "機電保養 - 太古瑋倫", period: "115/04/01 ~ 116/04/30", amount: "$7,000/月（含稅）", alert: "normal", note: "每月2次，第一年簽訂13個月" },
-        { name: "清潔＆特清 - 瀧鍠環保", period: "115/05/01 ~ 116/04/30", amount: "$96,000/月（含稅）", alert: "normal", note: "清潔人員2名及11項特清項目" },
-        { name: "影印機租賃 - 富源科技", period: "115/05/01 ~ 116/04/30", amount: "$18,000/年", alert: "normal", note: "彩色可抵6000張或全印黑白可抵60000張" },
-        { name: "垃圾清運 - 健發廢棄物清理", period: "115/12/01 ~ 116/11/30", amount: "$12,600/月（含稅）", alert: "normal", note: "每週3次、1,100L子車免費提供" },
-        { name: "資源回收 - 瀧鍠環保", period: "115/12/15 ~ 116/12/14", amount: "$1,000/月（含稅）", alert: "normal", note: "每週1~2次清運，另保麗龍包月$500/月（合計$1,500/月）" },
-        { name: "今網 - 社區網路", period: "115/05/20 ~ 117/05/19", amount: "電費回饋 $3,600/年", alert: "normal", note: "3月回饋1-6月、9月回饋7-12月電費補助" },
-        { name: "今網 - 代收委託", period: "115/05/20 ~ 117/05/19", amount: "依合約", alert: "normal", note: "社區代收委託服務" },
-        { name: "水井使用權", period: "期限至 120/09/14", amount: "應報備項目", alert: "normal", note: "10/14完成展延/移轉；延長申請作業期120/07/15~120/09/14" },
-        { name: "宜居陽台回報", period: "第一年至 116/06/30", amount: "應報備項目", alert: "normal", note: "管理維護表＋陽台照" },
-        { name: "充電樁 - 充壩", period: "尚無正式合約", amount: "待確認", alert: "normal", note: "6/1起開放住戶申請安裝，採簡易型二段式時間電價" }
+        { statusLabel: "近期到期/議約", name: "廚餘清運－鈞頓（阿祥牧場）", period: "115/01/31 ~ 115/12/31", amount: "$1,313 /桶(含稅)", alert: "warning", note: "【12月例會案三續約】116年1-6月維持$1,313/月，7-12月含焚化廠處理費$1,730/月（含稅）" },
+        { statusLabel: "近期到期/議約", name: "園藝維護－九如園藝（建設保固）", period: "保固至 116/01/31 止", amount: "建商保固回饋", alert: "warning", note: "【即將到期】116/02/01 起由社區自費維養，四家廠商已完成報價比價表" },
+        { statusLabel: "近期到期/議約", name: "全棟建設保固期", period: "116/03/20 止", amount: "大毅建設保固", alert: "warning", note: "【重點提醒】116/03/20 前須完成所有公設與專有部分保固缺失複驗結案" },
+        { statusLabel: "近期到期/議約", name: "保全與物業管理－伯克錸物業", period: "115/04/01 ~ 116/03/31", amount: "依合約約定", alert: "warning", note: "116 年第一季須啟動次年度物管合約續約或評選作業" },
+        { statusLabel: "近期到期/議約", name: "公共意外責任險－中國信託產險", period: "115/04/01 ~ 116/03/31", amount: "伯克錸物業回饋 ($10,828)", alert: "warning", note: "最高賠償金額 4,800 萬（含電梯、停車場附加條款），到期前須銜接續保" },
+        { statusLabel: "正常履約中", name: "機電設備保養－太古瑋倫", period: "115/04/01 ~ 116/04/30", amount: "$7,000 /月(含稅)", alert: "normal", note: "每月保養 2 次（含發電機測試），第一年簽訂 13 個月" },
+        { statusLabel: "正常履約中", name: "駐點清潔＆特清－瀧鍠環保", period: "115/05/01 ~ 116/04/30", amount: "$96,000 /月(含稅)", alert: "normal", note: "駐點清潔人員 2 名 ＋ 年度 11 項特清回饋（洗水塔、洗車道、晶化、消毒等）" },
+        { statusLabel: "正常履約中", name: "影印機租賃－富源科技", period: "115/05/01 ~ 116/04/30", amount: "$18,000 /年", alert: "normal", note: "彩色可抵 6,000 張或全印黑白可抵 60,000 張" },
+        { statusLabel: "正常履約中", name: "垃圾清運－健發廢棄物清理", period: "115/12/01 ~ 116/11/30", amount: "$12,600 /月(含稅)", alert: "normal", note: "每週清運 3 次，1,100L 垃圾子車 1 台（由廠商無償提供）" },
+        { statusLabel: "正常履約中", name: "資源回收清運－瀧鍠環保", period: "115/12/15 ~ 116/12/14", amount: "$1,000 /月(含稅)", alert: "normal", note: "每週 1~2 次清運，另保麗龍包月 $500/月（合計 $1,500/月）" },
+        { statusLabel: "正常履約中", name: "電梯維護保養－台灣三菱電梯", period: "115/11/01 ~ 118/10/31", amount: "$25,800 /月(含稅)", alert: "normal", note: "三年期（36個月）合約，總額 $928,800 元" },
+        { statusLabel: "正常履約中", name: "社區網路－今網智生活", period: "115/05/20 ~ 117/05/19", amount: "電費回饋 $3,600/年", alert: "normal", note: "3月回饋1-6月電費補助、9月回饋7-12月電費補助" },
+        { statusLabel: "正常履約中", name: "代收委託－今網智生活", period: "115/05/20 ~ 117/05/19", amount: "依合約約定", alert: "normal", note: "社區代收委託服務" },
+        { statusLabel: "正常履約中", name: "水井使用權申報", period: "期限至 120/09/14", amount: "法定應報備", alert: "normal", note: "10/14 完成展延/移轉；延長申請作業期 120/07/15~120/09/14" },
+        { statusLabel: "正常履約中", name: "宜居陽台回報", period: "第一年至 116/06/30", amount: "法定應報備", alert: "normal", note: "管理維護表＋陽台照" },
+        { statusLabel: "正常履約中", name: "電動車充電樁－充壩", period: "尚無正式合約", amount: "待確認", alert: "normal", note: "6/1 起開放住戶申請安裝，採簡易型二段式時間電價" }
       ],
       repairs: [
         { date: "4/15", location: "外圍前庭", desc: "三棵樹疑似枯萎", progress: "目前三棵樹都已經長新葉，繼續觀察", status: "open" },
@@ -1281,41 +1095,11 @@
         { date: "12/1", location: "環保室後門", desc: "環保室後門紗網增設", progress: "12/1保全完成DIY紗窗備件安裝，已完成結案", status: "closed" }
       ],
       proposals: [
-        {
-          no: "提案一",
-          title: "管理費逾期繳納相關規約修訂案（含規約第32條第4、5款增訂）",
-          before: "現行規約第32條無第4、5款訴訟／律師費上限與所有權移轉欠費承接明文。",
-          after: "增訂第32條第4款（各審級律師費上限：10萬以下6萬、逾10～150萬10萬、逾150萬20萬，另給付等額款項納入公共基金）及第5款（移轉前結清欠費或書面承接並經管委會同意）。",
-          note: "12月例會審議後提送116/01/09第二屆區權會表決"
-        },
-        {
-          no: "提案二",
-          title: "增訂違反社區規約之違約金規定案（含規約第38條宣導及適應期）",
-          before: "現行規約無違約金宣導及適應期專條。",
-          after: "涵蓋停車場違規停車、社區禁菸、垃圾分類、公設及地下停車場堆放雜物；第38條明定公告日起3個月為宣導及適應期，第4個月起正式執行。",
-          note: "宣導及適應期不因年度更替或改選重新起算"
-        },
-        {
-          no: "提案三",
-          title: "管理費年繳95折優惠規定案",
-          before: "無年繳95折優惠條款。",
-          after: "年繳管理費須於3/31前完成，欠繳前期管理費無法享有本優惠，折扣優惠以四捨五入計費。",
-          note: "列入116/01/09第二屆區權會議程"
-        },
-        {
-          no: "提案四",
-          title: "宜居陽台政府回饋金運用方式討論案",
-          before: "尚待研議運用方式。",
-          after: "依政府宜居陽台相關規定與回饋金用途研議社區運用方式。",
-          note: "列入116/01/09第二屆區權會議程"
-        },
-        {
-          no: "提案五",
-          title: "管理委員會席次增加及規約修訂案",
-          before: "現行第一屆管理委員會委員配置。",
-          after: "研議管理委員會席次增加及對應社區規約條文修訂。",
-          note: "列入116/01/09第二屆區權會議程"
-        }
+        { no: "提案一", title: "管理費逾期繳納相關規約修訂案（含規約第32條第4、5款增訂）", before: "現行規約第32條無第4、5款訴訟／律師費上限與所有權移轉欠費承接明文。", after: "增訂第32條第4款（各審級律師費上限：10萬以下6萬、逾10～150萬10萬、逾150萬20萬，另給付等額款項納入公共基金）及第5款（移轉前結清欠費或書面承接並經管委會同意）。", note: "12月例會審議後提送116/01/09第二屆區權會表決" },
+        { no: "提案二", title: "增訂違反社區規約之違約金規定案（含規約第38條宣導及適應期）", before: "現行規約無違約金宣導及適應期專條。", after: "涵蓋停車場違規停車、社區禁菸、垃圾分類、公設及地下停車場堆放雜物；第38條明定公告日起3個月為宣導及適應期，第4個月起正式執行。", note: "宣導及適應期不因年度更替或改選重新起算" },
+        { no: "提案三", title: "管理費年繳95折優惠規定案", before: "無年繳95折優惠條款。", after: "年繳管理費須於3/31前完成，欠繳前期管理費無法享有本優惠，折扣優惠以四捨五入計費。", note: "列入116/01/09第二屆區權會議程" },
+        { no: "提案四", title: "宜居陽台政府回饋金運用方式討論案", before: "尚待研議運用方式。", after: "依政府宜居陽台相關規定與回饋金用途研議社區運用方式。", note: "列入116/01/09第二屆區權會議程" },
+        { no: "提案五", title: "管理委員會席次增加及規約修訂案", before: "現行第一屆管理委員會委員配置。", after: "研議管理委員會席次增加及對應社區規約條文修訂。", note: "列入116/01/09第二屆區權會議程" }
       ]
     };
 
@@ -1331,6 +1115,8 @@
       const meetings = Array.isArray(parsed.meetings) && parsed.meetings.length > 0
         ? parsed.meetings.map((m) => ({
             ...m,
+            chair: m && m.chair ? m.chair : "主任委員 林培君",
+            recorder: m && m.recorder ? m.recorder : "社區經理 陳鉦沛",
             units: {
               total: m && m.units && m.units.total != null ? m.units.total : 87,
               rate: m && m.units && m.units.rate != null ? m.units.rate : "47.13%",
@@ -1373,9 +1159,7 @@
     }
 
     function saveDb() {
-      try {
-        localStorage.setItem(DATA_KEY, JSON.stringify(db));
-      } catch (_) {}
+      try { localStorage.setItem(DATA_KEY, JSON.stringify(db)); } catch (_) {}
     }
 
     function toast(text) {
@@ -1393,9 +1177,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    function brText(v) {
-      return esc(v).replace(/\n/g, "<br />");
-    }
+    function brText(v) { return esc(v).replace(/\n/g, "<br />"); }
 
     function askDelete(title, msg, itemText, cb) {
       onConfirmDel = cb;
@@ -1431,20 +1213,13 @@
       if (type === "occ") {
         const labels = ["3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
         const vals = [20.7, 29.89, 29.89, 41.38, 42.53, 43.68, 47.13, 47.13, 47.13, 47.13];
-        const pts = vals.map((v, i) => {
-          const x = 36 + i * 33;
-          const y = 148 - ((v - 15) / 40) * 110;
-          return [x, y, v];
-        });
-        const poly = pts.map((p) => `${p[0]},${p[1]}`).join(" ");
+        const pts = vals.map((v, i) => [36 + i * 33, 148 - ((v - 15) / 40) * 110, v]);
         return `
           <svg viewBox="0 0 380 175" width="100%" height="175" role="img" aria-label="社區入住率演變圖">
             <line x1="32" y1="148" x2="366" y2="148" stroke="#e2e8f0" stroke-width="1" />
-            <line x1="32" y1="93" x2="366" y2="93" stroke="#f1f5f9" stroke-width="1" />
-            <line x1="32" y1="38" x2="366" y2="38" stroke="#f1f5f9" stroke-width="1" />
-            <polyline fill="none" stroke="#0d9488" stroke-width="2.5" points="${poly}" />
+            <polyline fill="none" stroke="#134e4a" stroke-width="2.5" points="${pts.map((p) => `${p[0]},${p[1]}`).join(" ")}" />
             ${pts.map((p, idx) => `
-              <circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#0d9488" />
+              <circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#134e4a" />
               <text x="${p[0]}" y="165" text-anchor="middle" font-size="10" fill="#64748b">${labels[idx]}</text>
             `).join("")}
           </svg>
@@ -1454,19 +1229,15 @@
       if (type === "elec") {
         const months = ["114/11", "12", "115/01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
         const kwh = [17640, 15760, 13120, 13520, 15200, 13440, 14720, 15600, 15520, 15840, 12800, 11760, 13760, 10960];
-        const maxVal = 20000;
         return `
           <svg viewBox="0 0 380 175" width="100%" height="175" role="img" aria-label="大公用電度數走勢圖">
             <line x1="32" y1="148" x2="368" y2="148" stroke="#e2e8f0" stroke-width="1" />
             ${kwh.map((v, i) => {
-              const barW = 14;
               const x = 36 + i * 23.5;
-              const h = Math.max(8, (v / maxVal) * 112);
-              const y = 148 - h;
-              const color = i >= 10 ? "#0d9488" : "#3b82f6";
+              const h = Math.max(8, (v / 20000) * 112);
               return `
-                <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${color}" opacity="0.88" />
-                <text x="${x + barW / 2}" y="165" text-anchor="middle" font-size="9" fill="#64748b">${months[i]}</text>
+                <rect x="${x}" y="${148 - h}" width="14" height="${h}" rx="3" fill="${i >= 10 ? "#134e4a" : "#64748b"}" />
+                <text x="${x + 7}" y="165" text-anchor="middle" font-size="9" fill="#64748b">${months[i]}</text>
               `;
             }).join("")}
           </svg>
@@ -1475,21 +1246,13 @@
 
       const labels = ["6月", "7月", "8月", "9月", "10月", "11月", "12月"];
       const usableWan = [239.0, 219.3, 198.1, 226.3, 238.2, 274.2, 254.3];
-      const maxWan = 320;
-      const pts = usableWan.map((v, i) => {
-        const x = 44 + i * 48;
-        const y = 146 - (v / maxWan) * 108;
-        return [x, y, v];
-      });
-      const poly = pts.map((p) => `${p[0]},${p[1]}`).join(" ");
+      const pts = usableWan.map((v, i) => [44 + i * 48, 146 - (v / 320) * 108, v]);
       return `
         <svg viewBox="0 0 380 175" width="100%" height="175" role="img" aria-label="社區總資金與可活用金額圖">
           <line x1="36" y1="146" x2="362" y2="146" stroke="#e2e8f0" stroke-width="1" />
-          <line x1="36" y1="92" x2="362" y2="92" stroke="#f1f5f9" stroke-width="1" />
-          <line x1="36" y1="38" x2="362" y2="38" stroke="#f1f5f9" stroke-width="1" />
-          <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="${poly}" />
+          <polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="${pts.map((p) => `${p[0]},${p[1]}`).join(" ")}" />
           ${pts.map((p, idx) => `
-            <circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#2563eb" />
+            <circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#0f766e" />
             <text x="${p[0]}" y="${p[1] - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${p[2]}</text>
             <text x="${p[0]}" y="165" text-anchor="middle" font-size="10" fill="#64748b">${labels[idx]}</text>
           `).join("")}
@@ -1499,102 +1262,53 @@
 
     function viewDashboard() {
       return `
-        <div class="kpi-row">
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>社區總戶數／入住率</span>
-              <span>🏠</span>
-            </div>
-            <div class="kpi-main-line">
-              <span class="kpi-num">47.13%</span>
-              <span class="kpi-side">41<br />/<br />87戶</span>
-            </div>
-            <div class="kpi-desc">承租 2 戶・裝潢中 8 戶・未售 9 戶</div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-head"><span>社區總戶數／入住率</span><span>🏠</span></div>
+            <div class="kpi-val-row"><span class="kpi-num">47.13%</span><span class="kpi-side">41<br />/<br />87戶</span></div>
+            <div class="kpi-sub">承租 2 戶・裝潢中 8 戶・未售 9 戶</div>
           </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>社區資金總計 (12/20)</span>
-              <span>🗓️</span>
-            </div>
-            <div class="kpi-main-line">
-              <span class="kpi-num">$9,100,654</span>
-            </div>
-            <div class="kpi-desc">活儲 $3,090,654・定存 $6,000,000・零用金 $10,000</div>
+          <div class="kpi-box">
+            <div class="kpi-head"><span>社區資金總計 (12/20)</span><span>🗓️</span></div>
+            <div class="kpi-val-row"><span class="kpi-num">$9,100,654</span></div>
+            <div class="kpi-sub">活儲 $3,090,654・定存 $6,000,000・零用金 $10,000</div>
           </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>不可動用公共基金</span>
-              <span>🔒</span>
-            </div>
-            <div class="kpi-main-line">
-              <span class="kpi-num">$6,557,646</span>
-            </div>
-            <div class="kpi-desc">永豐定存 300萬・郵局定存 300萬・合庫活儲 55.76萬</div>
+          <div class="kpi-box">
+            <div class="kpi-head"><span>不可動用公共基金</span><span>🔒</span></div>
+            <div class="kpi-val-row"><span class="kpi-num">$6,557,646</span></div>
+            <div class="kpi-sub">永豐定存 300萬・郵局定存 300萬・合庫活儲 55.76萬</div>
           </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>可活用營運資金</span>
-              <span>💵</span>
-            </div>
-            <div class="kpi-main-line">
-              <span class="kpi-num teal">$2,543,008</span>
-            </div>
-            <div class="kpi-desc">含 7～11 月已入帳管理費（較 9 月增加 27.9萬）</div>
+          <div class="kpi-box">
+            <div class="kpi-head"><span>可活用營運資金</span><span>💵</span></div>
+            <div class="kpi-val-row"><span class="kpi-num teal">$2,543,008</span></div>
+            <div class="kpi-sub">含 7～11 月已入帳管理費（較 9 月增加 27.9萬）</div>
           </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>10～12月管理費收繳率</span>
-              <span>🧾</span>
-            </div>
-            <div class="kpi-main-line">
-              <span class="kpi-num">93.15%</span>
-              <span class="kpi-side warn">剩 6<br />戶未<br />繳</span>
-            </div>
-            <div class="kpi-desc">已收 $1,412,451 / 應收 $1,516,251（未繳 $103,800）</div>
+          <div class="kpi-box">
+            <div class="kpi-head"><span>10～12月管理費收繳率</span><span>🧾</span></div>
+            <div class="kpi-val-row"><span class="kpi-num">93.15%</span><span class="kpi-side warn">剩 6<br />戶未<br />繳</span></div>
+            <div class="kpi-sub">已收 $1,412,451 / 應收 $1,516,251（未繳 $103,800）</div>
           </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>115/12 大公用電度數</span>
-              <span>⚡</span>
-            </div>
-            <div class="kpi-main-line">
-              <span class="kpi-num">10,960</span>
-              <span class="kpi-side teal">度<br />(75kW)</span>
-            </div>
-            <div class="kpi-desc">最高需量 48kW，創 114/11 統計以來新低</div>
+          <div class="kpi-box">
+            <div class="kpi-head"><span>115/12 大公用電度數</span><span>⚡</span></div>
+            <div class="kpi-val-row"><span class="kpi-num">10,960</span><span class="kpi-side teal">度<br />(75kW)</span></div>
+            <div class="kpi-sub">最高需量 48kW，創 114/11 統計以來新低</div>
           </div>
         </div>
 
-        <div class="charts-row">
-          <div class="chart-card">
-            <div class="chart-head">
-              <h2 class="chart-title">社區入住率演變（115/03 ～ 115/12）</h2>
-              <span class="chart-tag">總戶數<br />87戶</span>
-            </div>
-            <div class="chart-sub">從 3 月 18 戶（20.7%）穩步成長至 41 戶（47.13%）</div>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <div class="chart-top"><h2 class="chart-title">社區入住率演變（115/03 ～ 115/12）</h2><span class="chart-pill">總戶數<br />87戶</span></div>
+            <div class="chart-desc">從 3 月 18 戶（20.7%）穩步成長至 41 戶（47.13%）</div>
             ${renderSvgChart("occ")}
           </div>
-
-          <div class="chart-card">
-            <div class="chart-head">
-              <h2 class="chart-title">大公用電度數走勢（114/11 ～ 115/12）</h2>
-              <span class="chart-tag amber">75<br />kW</span>
-            </div>
-            <div class="chart-sub">115/09 起契約容量由 85kW 調降至 75kW 節省基本電費</div>
+          <div class="chart-box">
+            <div class="chart-top"><h2 class="chart-title">大公用電度數走勢（114/11 ～ 115/12）</h2><span class="chart-pill amber">75<br />kW</span></div>
+            <div class="chart-desc">115/09 起契約容量由 85kW 調降至 75kW 節省基本電費</div>
             ${renderSvgChart("elec")}
           </div>
-
-          <div class="chart-card">
-            <div class="chart-head">
-              <h2 class="chart-title">社區總資金與可活用金額（115/06 ～ 12）</h2>
-              <span class="chart-tag mint">單位：<br />萬元</span>
-            </div>
-            <div class="chart-sub">扣除不可動用公共基金 $6,557,646 後之可活用水位</div>
+          <div class="chart-box">
+            <div class="chart-top"><h2 class="chart-title">社區總資金與可活用金額（115/06 ～ 12）</h2><span class="chart-pill mint">單位：<br />萬元</span></div>
+            <div class="chart-desc">扣除不可動用公共基金 $6,557,646 後之可活用水位</div>
             ${renderSvgChart("fund")}
           </div>
         </div>
@@ -1605,7 +1319,7 @@
             <button class="btn btn-teal" id="go-meetings-btn">前往例會紀錄與定稿</button>
           </div>
           <div class="table-scroll">
-            <table class="data-table">
+            <table class="bordered-table">
               <thead>
                 <tr>
                   <th>月份</th>
@@ -1626,11 +1340,7 @@
                     <td>${esc(m.units.rate)}（入住 ${m.units.occupied} 戶）</td>
                     <td>應到 ${esc(m.shouldAttend)}／實到 ${esc(m.presentCount)}／委託 ${esc(m.proxyCount)}</td>
                     <td>${esc(Array.isArray(m.collection) ? m.collection.join("；") : m.collection)}</td>
-                    <td>
-                      <span class="badge ${m.status === "official" ? "badge-official" : "badge-draft"}">
-                        ${m.status === "official" ? "正式會議紀錄" : "會前草案・尚未成會"}
-                      </span>
-                    </td>
+                    <td><span class="badge ${m.status === "official" ? "badge-official" : "badge-draft"}">${m.status === "official" ? "正式會議紀錄" : "會前草案・尚未成會"}</span></td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1649,19 +1359,15 @@
         <div class="meeting-grid ${collapsed ? "is-collapsed" : ""}" id="meeting-grid">
           <aside class="sidebar">
             <div class="sidebar-bar">
-              <span class="sidebar-label" style="font-weight: 700; font-size: 0.92rem;">例會場次列表</span>
-              <button class="btn" id="toggle-list-btn" title="收合／展開例會場次列表 (Alt+[)">
-                ${collapsed ? "展開 »" : "« 收合"}
-              </button>
+              <span class="sidebar-label" style="font-weight: 700; font-size: 0.9rem;">例會場次列表</span>
+              <button class="btn" id="toggle-list-btn" title="收合／展開例會場次列表 (Alt+[)">${collapsed ? "展開 »" : "« 收合"}</button>
             </div>
             <div class="session-stack">
               ${db.meetings.map((m) => `
                 <button class="session-btn ${m.id === cur.id ? "active" : ""}" data-pick-meeting="${m.id}">
                   <div class="session-top">
                     <span>${esc(m.month)}</span>
-                    <span class="badge ${m.status === "official" ? "badge-official" : "badge-draft"}">
-                      ${m.status === "official" ? "正式紀錄" : "會前草案"}
-                    </span>
+                    <span class="badge ${m.status === "official" ? "badge-official" : "badge-draft"}">${m.status === "official" ? "正式紀錄" : "會前草案"}</span>
                   </div>
                   <div class="session-sub">${esc(m.title)}</div>
                   <div class="session-sub">${esc(m.dateTime)}</div>
@@ -1674,10 +1380,8 @@
             <div class="card">
               <div class="card-head">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                  <h2 class="card-title" style="font-size: 1.18rem;">${esc(cur.title)}</h2>
-                  <span class="badge ${cur.status === "official" ? "badge-official" : "badge-draft"}">
-                    ${cur.status === "official" ? "正式會議紀錄（已定稿）" : "會前草案（尚未成會）"}
-                  </span>
+                  <h2 class="card-title" style="font-size: 1.15rem;">${esc(cur.title)}</h2>
+                  <span class="badge ${cur.status === "official" ? "badge-official" : "badge-draft"}">${cur.status === "official" ? "正式會議紀錄（已定稿）" : "會前草案（尚未成會）"}</span>
                 </div>
                 <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
                   ${cur.status !== "official"
@@ -1688,12 +1392,12 @@
                 </div>
               </div>
 
-              <table class="meta-table">
+              <table class="bordered-table">
                 <tbody>
                   <tr>
-                    <th style="width: 140px;">會議時間</th>
+                    <th style="width: 130px;">會議時間</th>
                     <td>${esc(cur.dateTime)}</td>
-                    <th style="width: 140px;">會議地點</th>
+                    <th style="width: 130px;">會議地點</th>
                     <td>${esc(cur.location)}</td>
                   </tr>
                   <tr>
@@ -1725,13 +1429,13 @@
             <div class="card">
               <div class="card-head">
                 <h3 class="card-title">貳、社區概況、財務報告與管理費收繳</h3>
-                <span style="font-size: 0.82rem; color: var(--ink-muted);">統計基準：${esc(cur.statDate)}</span>
+                <span style="font-size: 0.8rem; color: var(--ink-muted);">統計基準：${esc(cur.statDate)}</span>
               </div>
               <div class="table-scroll">
-                <table class="data-table">
+                <table class="bordered-table">
                   <thead>
                     <tr>
-                      <th style="width: 190px;">項目類別</th>
+                      <th style="width: 185px;">項目類別</th>
                       <th>內容明細</th>
                     </tr>
                   </thead>
@@ -1776,9 +1480,7 @@
                     <span>${esc(ag.title)}</span>
                     <button class="btn btn-red no-print" data-del-ag="${i}">刪除議案</button>
                   </div>
-                  <div style="font-size: 0.9rem; color: var(--ink-sub); margin-bottom: 8px;">
-                    <strong>說明：</strong>${esc(ag.desc)}
-                  </div>
+                  <div style="font-size: 0.9rem; color: var(--ink-sub); margin-bottom: 8px;"><strong>說明：</strong>${esc(ag.desc)}</div>
                   ${ag.isRule ? `
                     <div class="compare-grid">
                       <div class="compare-col">
@@ -1791,9 +1493,7 @@
                       </div>
                     </div>
                   ` : ""}
-                  <div style="font-size: 0.9rem;">
-                    <strong>決議：</strong>${esc(ag.decision)}
-                  </div>
+                  <div style="font-size: 0.9rem;"><strong>決議：</strong>${esc(ag.decision)}</div>
                 </div>
               `).join("")}
 
@@ -1808,38 +1508,43 @@
     }
 
     function viewContracts() {
-      const warns = db.contracts.filter((c) => c.alert === "warning");
-      const rows = db.cFilter === "ALL" ? db.contracts : warns;
+      const rows = db.cFilter === "ALL" ? db.contracts : db.contracts.filter((c) => c.alert === db.cFilter);
 
       return `
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">廠商合約＆保固預警（共 ${db.contracts.length} 項）</h2>
-            <div style="display: flex; gap: 8px;">
-              <button class="btn ${db.cFilter === "ALL" ? "btn-teal" : ""}" data-cf="ALL">全部 (${db.contracts.length})</button>
-              <button class="btn ${db.cFilter === "warning" ? "btn-teal" : ""}" data-cf="warning">保固／續約預警 (${warns.length})</button>
+            <div>
+              <h2 class="card-title">社區履約廠商合約、保固期限與法定申報管理</h2>
+              <div class="card-sub">依據 115 年 12 月例會資料彙整，含建設保固、電梯／機電／清潔／環保合約及水井／宜居陽台法定申報時程</div>
+            </div>
+            <div class="no-print" style="display: flex; align-items: center; gap: 8px;">
+              <select id="contract-filter-select">
+                <option value="ALL" ${db.cFilter === "ALL" ? "selected" : ""}>全部項目 (${db.contracts.length} 項)</option>
+                <option value="warning" ${db.cFilter === "warning" ? "selected" : ""}>近期到期/議約</option>
+                <option value="normal" ${db.cFilter === "normal" ? "selected" : ""}>正常履約中</option>
+              </select>
+              <button class="btn btn-teal" id="open-add-contract">+ 新增合約</button>
             </div>
           </div>
 
-          <div style="background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius-md); padding: 13px 16px; margin-bottom: 16px; font-size: 0.88rem;">
-            <strong>近期重點預警：</strong>
-            大毅建設保固至 <strong>116/03/20</strong> 止；園藝保固至 <strong>116/01/31</strong> 止（116/02/01 起由管委會負擔，已完成四家報價比價表）；鈞頓廚餘清運 <strong>115/12/31</strong> 到期（116年1～6月 $1,313/月含稅、7～12月 $1,730/月含稅）。
-          </div>
-
           <div class="table-scroll">
-            <table class="data-table">
+            <table>
               <thead>
                 <tr>
-                  <th>廠商／項目</th>
+                  <th style="width: 120px;">狀態預警</th>
+                  <th>服務項目／廠商</th>
                   <th>合約／保固期間</th>
-                  <th>合約金額／費用</th>
-                  <th>備註說明</th>
-                  <th class="no-print">操作</th>
+                  <th>合約金額／費率</th>
+                  <th>保養頻率與備註</th>
+                  <th class="no-print" style="width: 72px;">操作</th>
                 </tr>
               </thead>
               <tbody>
                 ${rows.map((c) => `
                   <tr>
+                    <td>
+                      <span class="badge ${c.alert === "warning" ? "badge-draft" : "badge-official"}">${esc(c.statusLabel || (c.alert === "warning" ? "近期到期/議約" : "正常履約中"))}</span>
+                    </td>
                     <td><strong>${esc(c.name)}</strong></td>
                     <td>${esc(c.period)}</td>
                     <td>${esc(c.amount)}</td>
@@ -1873,7 +1578,7 @@
           </div>
 
           <div class="table-scroll">
-            <table class="data-table">
+            <table class="bordered-table">
               <thead>
                 <tr>
                   <th>報修日期</th>
@@ -1891,14 +1596,8 @@
                     <td><strong>${esc(r.location)}</strong></td>
                     <td>${esc(r.desc)}</td>
                     <td>${esc(r.progress)}</td>
-                    <td>
-                      <span class="badge ${r.status === "closed" ? "badge-official" : "badge-draft"}">
-                        ${r.status === "closed" ? "已完成／結案" : "追蹤中"}
-                      </span>
-                    </td>
-                    <td class="no-print">
-                      <button class="btn btn-red" data-del-r="${i}">刪除</button>
-                    </td>
+                    <td><span class="badge ${r.status === "closed" ? "badge-official" : "badge-draft"}">${r.status === "closed" ? "已完成／結案" : "追蹤中"}</span></td>
+                    <td class="no-print"><button class="btn btn-red" data-del-r="${i}">刪除</button></td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1944,12 +1643,12 @@
             <div style="font-weight: 700;">${esc(m.title)}（${m.status === "official" ? "正式會議紀錄" : "會前草案"}）</div>
           </div>
 
-          <table class="meta-table" style="margin-bottom: 14px;">
+          <table class="bordered-table" style="margin-bottom: 14px;">
             <tbody>
               <tr>
-                <th style="width: 140px;">會議時間</th>
+                <th style="width: 130px;">會議時間</th>
                 <td>${esc(m.dateTime)}</td>
-                <th style="width: 140px;">會議地點</th>
+                <th style="width: 130px;">會議地點</th>
                 <td>${esc(m.location)}</td>
               </tr>
               <tr>
@@ -1974,7 +1673,7 @@
           </table>
 
           <h3 style="margin: 14px 0 8px; font-size: 0.96rem;">貳、社區概況、財務報告與管理費收繳（統計至 ${esc(m.statDate)}）</h3>
-          <table class="data-table" style="margin-bottom: 14px;">
+          <table class="bordered-table" style="margin-bottom: 14px;">
             <tbody>
               <tr>
                 <th style="width: 180px;">社區戶數概況</th>
@@ -2083,15 +1782,41 @@
       toast("已轉為正式會議紀錄");
     });
 
+    const acModal = document.getElementById("add-contract-modal");
+    document.getElementById("ac-cancel").addEventListener("click", () => {
+      acModal.classList.remove("open");
+      acModal.setAttribute("aria-hidden", "true");
+    });
+
+    document.getElementById("ac-save").addEventListener("click", () => {
+      const name = document.getElementById("ac-name").value.trim();
+      if (!name) {
+        toast("請輸入服務項目／廠商");
+        return;
+      }
+      const alertVal = document.getElementById("ac-alert").value;
+      db.contracts.push({
+        statusLabel: alertVal === "warning" ? "近期到期/議約" : "正常履約中",
+        name,
+        period: document.getElementById("ac-period").value.trim() || "待確認",
+        amount: document.getElementById("ac-amount").value.trim() || "依合約",
+        alert: alertVal,
+        note: document.getElementById("ac-note").value.trim() || ""
+      });
+      saveDb();
+      acModal.classList.remove("open");
+      acModal.setAttribute("aria-hidden", "true");
+      renderApp();
+      toast("已新增合約項目");
+    });
+
     document.getElementById("pdf-close").addEventListener("click", () => {
       const modal = document.getElementById("pdf-modal");
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
     });
 
-    document.getElementById("pdf-print").addEventListener("click", () => {
-      window.print();
-    });
+    document.getElementById("pdf-print").addEventListener("click", () => window.print());
 
     document.getElementById("btn-export-json").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json;charset=utf-8" });
@@ -2224,12 +1949,26 @@
         });
       });
 
-      document.querySelectorAll("[data-cf]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          db.cFilter = btn.dataset.cf;
+      const cSelect = document.getElementById("contract-filter-select");
+      if (cSelect) {
+        cSelect.addEventListener("change", () => {
+          db.cFilter = cSelect.value;
           renderApp();
         });
-      });
+      }
+
+      const openAddC = document.getElementById("open-add-contract");
+      if (openAddC) {
+        openAddC.addEventListener("click", () => {
+          document.getElementById("ac-name").value = "";
+          document.getElementById("ac-period").value = "";
+          document.getElementById("ac-amount").value = "";
+          document.getElementById("ac-alert").value = "normal";
+          document.getElementById("ac-note").value = "";
+          acModal.classList.add("open");
+          acModal.setAttribute("aria-hidden", "false");
+        });
+      }
 
       document.querySelectorAll("[data-del-c]").forEach((btn) => {
         btn.addEventListener("click", () => {
