@@ -64,11 +64,7 @@
       margin-bottom: 12px;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
 
     .brand-mark {
       width: 38px;
@@ -104,11 +100,7 @@
       border-radius: 999px;
     }
 
-    .site-sub {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
+    .site-sub { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
 
     .sub-bar {
       display: flex;
@@ -118,11 +110,7 @@
       gap: 10px;
     }
 
-    .nav-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .tab-btn {
       border: 1px solid var(--line);
@@ -136,18 +124,9 @@
     }
 
     .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+    .tab-btn.active { background: var(--teal); border-color: var(--teal); color: #ffffff; }
 
-    .tab-btn.active {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #ffffff;
-    }
-
-    .util-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .util-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .util-btn {
       border: 1px solid var(--line);
@@ -161,18 +140,9 @@
     }
 
     .util-btn:hover { background: var(--bg-soft); color: var(--ink); }
+    .util-btn.danger { background: var(--err-bg); border-color: var(--err-line); color: var(--err); }
 
-    .util-btn.danger {
-      background: var(--err-bg);
-      border-color: var(--err-line);
-      color: var(--err);
-    }
-
-    .wrap {
-      max-width: 1440px;
-      margin: 20px auto;
-      padding: 0 24px 52px;
-    }
+    .wrap { max-width: 1440px; margin: 20px auto; padding: 0 24px 52px; }
 
     .kpi-grid {
       display: grid;
@@ -207,13 +177,7 @@
       flex-wrap: wrap;
     }
 
-    .kpi-num {
-      font-size: 1.48rem;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-
+    .kpi-num { font-size: 1.48rem; font-weight: 800; color: var(--ink); line-height: 1.15; }
     .kpi-num.teal { color: var(--teal); }
     .kpi-side { font-size: 0.78rem; font-weight: 700; color: var(--ink-sub); line-height: 1.2; }
     .kpi-side.warn { color: var(--warn); }
@@ -235,13 +199,7 @@
       box-shadow: var(--shadow);
     }
 
-    .chart-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .chart-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .chart-title { margin: 0; font-size: 1rem; font-weight: 700; }
 
     .chart-pill {
@@ -263,9 +221,9 @@
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      padding: 18px 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card-head {
@@ -274,15 +232,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .card-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
-    .card-sub { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+    .card-title { margin: 0; font-size: 1.04rem; font-weight: 700; }
+    .card-sub { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
 
     .meeting-grid {
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
+      grid-template-columns: 270px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
@@ -358,7 +316,6 @@
 
     .badge-draft { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
     .badge-official { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
-    .badge-normal { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 
     .btn {
       border: 1px solid var(--line);
@@ -390,27 +347,33 @@
     input[type="text"], textarea { width: 100%; }
     textarea { min-height: 76px; resize: vertical; }
 
+    .edit-field-input, .edit-field-area {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+
+    .edit-field-input:focus, .edit-field-area:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(19, 78, 74, 0.12);
+    }
+
     .table-scroll { overflow-x: auto; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 
     th, td {
       border-bottom: 1px solid var(--line);
-      padding: 10px 12px;
+      padding: 9px 11px;
       text-align: left;
       vertical-align: top;
     }
 
-    th {
-      background: var(--bg-soft);
-      font-weight: 700;
-      color: var(--ink-sub);
-    }
-
+    th { background: var(--bg-soft); font-weight: 700; color: var(--ink-sub); }
     .bordered-table th, .bordered-table td { border: 1px solid var(--line); }
 
     .mini-grid {
@@ -426,17 +389,7 @@
       padding: 8px 10px;
     }
 
-    .mini-label { font-size: 0.74rem; color: var(--ink-muted); }
-    .mini-val { font-size: 0.9rem; font-weight: 700; }
-
-    .item-lines { display: flex; flex-direction: column; gap: 6px; }
-    .item-line {
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 7px 11px;
-      font-size: 0.86rem;
-    }
+    .mini-label { font-size: 0.74rem; color: var(--ink-muted); margin-bottom: 4px; }
 
     .agenda-box {
       border: 1px solid var(--line);
@@ -451,7 +404,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-weight: 700;
     }
 
@@ -497,7 +450,7 @@
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      max-width: 780px;
+      max-width: 820px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -618,8 +571,8 @@
 
   <div class="modal-bg" id="fin-modal" aria-hidden="true">
     <div class="modal-panel">
-      <h3 class="card-title" style="margin-bottom: 8px;">會議完成・轉為正式會議紀錄</h3>
-      <p style="margin: 0 0 12px; color: var(--ink-sub); font-size: 0.88rem;">填寫本次會議出席與決議內容後，將正式轉為「正式會議紀錄」。</p>
+      <h3 class="card-title" style="margin-bottom: 8px;">草稿轉正式會議紀錄</h3>
+      <p style="margin: 0 0 12px; color: var(--ink-sub); font-size: 0.88rem;">確認或補充本次會議出席與決議內容後，將正式轉為「正式會議紀錄」。</p>
       <table class="bordered-table" style="margin-bottom: 12px;">
         <tbody>
           <tr>
@@ -694,9 +647,9 @@
   <div class="modal-bg" id="pdf-modal" aria-hidden="true">
     <div class="modal-panel" style="max-width: 880px;">
       <div class="card-head no-print">
-        <h3 class="card-title">正式會議紀錄預覽與下載 PDF</h3>
+        <h3 class="card-title">預覽會議紀錄 PDF 檔</h3>
         <div style="display: flex; gap: 8px;">
-          <button class="btn btn-teal" id="pdf-print">下載 PDF 版</button>
+          <button class="btn btn-teal" id="pdf-print">下載／列印 PDF 檔</button>
           <button class="btn" id="pdf-close">關閉</button>
         </div>
       </div>
@@ -707,7 +660,7 @@
   <div class="toast-box" id="toast-box"></div>
 
   <script>
-    const DATA_KEY = "dayi_yiyu_v1_restored";
+    const DATA_KEY = "dayi_yiyu_live_edit_v4";
     const COLLAPSE_KEY = "dayi_yiyu_sidebar_v1";
 
     function cloneDefault(obj) {
@@ -736,12 +689,11 @@
           members: "監委-林欣逸、財委-翁宜岑、行政委員-彭玉安、行政委員-李怡慶",
           attendees: "A16、D11、伯克錸處長-石心怡",
           units: { total: 87, rate: "20.7%", occupied: 18, rented: 1, decorating: 15, unsold: 14 },
-          finance: ["建商預收6個月管理費支應至115/03/31；自115/04/01起社區自行負擔各項公共支出。"],
-          collection: ["建商預收6個月支應至3/31；7～9月起收管理費於後續例會確認。"],
-          extra: [
-            "住戶提案：1. 接待中心展示白色沙發是否與社區交誼廳交換（保留至4月例會）；2. 社區外圍劃設紅線或停車格（已函請里長協助會勘）。",
-            "臨時動議：公共意外險由伯克錸贊助回饋；大廳交誼廳及健身房4/1起開放；劃設5個物業人員機車停車位。"
-          ],
+          finance: "建商預收6個月管理費支應至115/03/31；自115/04/01起社區自行負擔各項公共支出。",
+          collection: "建商預收6個月支應至3/31；7～9月起收管理費於後續例會確認。",
+          commonElec: "115/03期（115/01/22~115/02/22）度數 15,200 度（契約容量 85kW）。",
+          evMeter: "尚未啟用／建商預收支應階段。",
+          workReport: "辦理第一屆管理委員會組織報備流程，申請統一編號後進行見證移交；住戶提案交誼廳白色沙發交換延至4月例會、外圍紅線及車格函請里長協助會勘。",
           nextMeeting: "115年04月24日 19:30",
           agendas: [
             { title: "案一、物業公司合約討論事宜", desc: "邀請伯克錸物業及另外二家公司提供標單參與評選（第三家放棄投標）。", decision: "由現行「伯克錸物業公司」續約，持續提供物業管理服務。", isRule: false },
@@ -766,9 +718,11 @@
           members: "出席：監察委員-林欣逸、財務委員-翁宜岑；未出席：事務委員-彭玉安、事務委員-李怡慶（委託出席2員）",
           attendees: "B09、C20",
           units: { total: 87, rate: "29.89%", occupied: 26, rented: 2, decorating: 16, unsold: 11 },
-          finance: ["建設保固至116/03/20止；太古機電115/04/01～116/04/30每月$7,000（第一年簽13個月）；瀧鍠清潔&特清115/05/01～116/04/30 $96,000/2人；富源影印機115/05/01～116/04/30 $18,000/年；公意險115/04/01～116/03/31中國信託（伯克錸回饋）。"],
-          collection: ["臨時動議決議第一屆管理費自第三季（7月）起收取，收費期間為7月至9月。"],
-          extra: ["地下室排風時段調整為09:00~09:30、18:30~19:00；交誼廳白色沙發交換先以Google表單調查；外圍紅線及車格由交通局會勘丈量中。"],
+          finance: "建設保固至116/03/20止；太古機電115/04/01～116/04/30每月$7,000（第一年簽13個月）；瀧鍠清潔&特清115/05/01～116/04/30 $96,000/2人；富源影印機115/05/01～116/04/30 $18,000/年；公意險115/04/01～116/03/31中國信託（伯克錸回饋）。",
+          collection: "臨時動議決議第一屆管理費自第三季（7月）起收取，收費期間為7月至9月。",
+          commonElec: "115/04期（115/02/23~115/03/23）度數 13,440 度（契約容量 85kW）。",
+          evMeter: "充壩已於04/18召開說明會，充電樁裝設辦法同步制定中。",
+          workReport: "制定13項社區及公設管理辦法（115.04.24）；地下室排風時段調整為09:00~09:30、18:30~19:00；交通局4/14會勘、4/20丈量外圍紅線及車格。",
           nextMeeting: "115年05月23日 19:30",
           agendas: [
             { title: "案一、各項合約討論案", desc: "機電保養、清潔特清、充電樁、公共意外險及今網合約討論。", decision: "機電由太古華電接任（每月2次/$7,000含稅）；清潔特清由瀧鍠環保接任；充壩已於04/18召開說明會；公意險由中國信託承保（115/04/02～116/04/02）；今網合約流程進行中。", isRule: false },
@@ -793,9 +747,11 @@
           members: "監察委員 林欣逸、財務委員 翁宜岑、事務委員 彭玉安、事務委員 李怡慶",
           attendees: "伯克錸處長石心怡",
           units: { total: 87, rate: "29.89%", occupied: 26, rented: 2, decorating: 23, unsold: 11 },
-          finance: ["5/18見證移交完成、5/20申請公共基金核退、5/29財務移交、6/22公共基金入帳永豐銀行；今網社區網路及代收委託期間115/05/20～117/05/19。"],
-          collection: ["收取115年07月至09月管理費作為社區營運備用金；信用卡繳費手續費採外扣由住戶負擔；代影印收費A4黑白2元/頁、彩色5元/頁。"],
-          extra: ["公設使用（4/1~5/19）：健身房139次、媽媽教室包場1次/$900；郵務領取：掛號110、包裹392、寄物69、現金8、退貨5；大公用電115/05期（115/03/24~115/04/23）14,720度；膠囊咖啡機每顆25元；環保室後門紗網及排風扇洽詢報價。"],
+          finance: "5/18見證移交完成、5/20申請公共基金核退、5/29財務移交、6/22公共基金入帳永豐銀行；今網社區網路及代收委託期間115/05/20～117/05/19。",
+          collection: "收取115年07月至09月管理費作為社區營運備用金；信用卡繳費手續費採外扣由住戶負擔；代影印收費A4黑白2元/頁、彩色5元/頁。",
+          commonElec: "115/05期（115/03/24~115/04/23）度數 14,720 度（契約容量 85kW）。",
+          evMeter: "電動車專用電表過戶及簡易型（二段式）時間電價調整完成，決議自115年6月1日起開放住戶申請安裝。",
+          workReport: "5/18見證移交、5/20申請公共基金核退、5/29財務移交；公設使用（4/1~5/19）：健身房139次、媽媽教室包場1次/$900；5/11消防安檢、5/13消防燈具檢查缺失送建商；外圍紅線及車格5/8標線完成。",
           nextMeeting: "115年06月25日(四) 19:30",
           agendas: [
             { title: "案一、修訂門禁、租售、管理費收支及電動車充電設備裝設辦法部分條文", desc: "配合門禁分級權限、租售與管理費作業及電動車改採台電「簡易型（二段式）時間電價」。", decision: "全體出席委員決議通過修訂上述四項辦法部分條文。", isRule: false },
@@ -820,12 +776,11 @@
           members: "監察委員 林欣逸、財務委員 翁宜岑、事務委員 彭玉安、事務委員 李怡慶",
           attendees: "B06",
           units: { total: 87, rate: "41.38%", occupied: 36, rented: 2, decorating: 19, unsold: 9 },
-          finance: [
-            "資金合計 $8,947,961 元（合作金庫昌平分行活儲 $374,580 + 永豐銀行南台中分行活儲 $8,563,381 = $8,937,961 元；管理中心零用金 $10,000 元）。",
-            "定存配置：永豐300萬、中華郵政300萬、合庫200萬。"
-          ],
-          collection: ["6/15伯克錸代管裝潢保證金及管理費匯入社區帳戶；6/22公共基金核退匯入永豐銀行。"],
-          extra: ["公設使用（5/20~6/20）：健身房85次、媽媽教室包場1次/600元；大公用電115/06期（115/04/24~115/05/24）15,600度；建設增設清單外送置物架請重提、健身房增購訓練椅1張及把手1組；宜居陽台洽詢單次保養報價；前庭魚池由綠禾園試行3個月（每月10,000元未稅）。"],
+          finance: "資金合計 $8,947,961 元（合庫昌平活儲 $374,580 + 永豐南台中活儲 $8,563,381 = $8,937,961 元；零用金 $10,000 元）。定存配置：永豐300萬、中華郵政300萬、合庫200萬。",
+          collection: "6/15伯克錸代管裝潢保證金及管理費匯入社區帳戶；6/22公共基金核退匯入永豐銀行。",
+          commonElec: "115/06期（115/04/24~115/05/24）度數 15,600 度（契約容量 85kW）。",
+          evMeter: "5/27 B1-B3電動車電箱檢測有電流未故障，6/15集線盒安裝完成。",
+          workReport: "4/15組織報備、4/20統一編配書、5/18見證移交、5/29財務移交、6/22公共基金入帳；公設使用（5/20~6/20）：健身房85次、媽媽教室包場1次/600元；6/12白色沙發運送定位；前庭魚池由綠禾園試行3個月。",
           nextMeeting: "115年07月23日(四) 19:30",
           agendas: [
             { title: "案四、社區公共基金定期存款銀行討論案", desc: "比較合庫、永豐、台中、高雄、中華郵政定存利率，提升資金運用效益。", decision: "決議將公共基金300萬存永豐銀行、300萬存中華郵政、200萬存合作金庫辦理定存。", isRule: false },
@@ -857,9 +812,11 @@
           members: "財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安（委託1員）",
           attendees: "B06",
           units: { total: 87, rate: "42.53%", occupied: 37, rented: 2, decorating: 19, unsold: 9 },
-          finance: ["資金合計 $8,750,037 元（合庫昌平 $5,286,073、永豐管理費活儲 $424,864、永豐電動車儲 $9,000、中華郵政 $100 = 合計a $5,720,037；永豐定存 $3,000,000；零用金 $30,000；前期 $8,947,961）。"],
-          collection: ["維持自115年7月起收取115年7月至9月管理費；回覆A06及B13住戶書面意見；如仍有住戶反對，授權召開臨時區權會改以「營運備用金」再收3個月為替代方案。"],
-          extra: ["公設使用（6/21~7/20）：健身房115次、媽媽教室包場4次/3,300元；大公用電115/07期（115/05/25~115/06/24）15,520度；宜居陽台不指定統一維養廠商，由住戶自行選擇並維持植栽規定；前庭生態池7/13第一次投藥清理，7~9月觀察期。"],
+          finance: "資金合計 $8,750,037 元（合庫昌平 $5,286,073、永豐管理費活儲 $424,864、永豐電動車儲 $9,000、中華郵政 $100 = 合計a $5,720,037；永豐定存 $3,000,000；零用金 $30,000；前期 $8,947,961）。",
+          collection: "維持自115年7月起收取115年7月至9月管理費；回覆A06及B13住戶書面意見；如仍有住戶反對，授權召開臨時區權會改以「營運備用金」再收3個月為替代方案。",
+          commonElec: "115/07期（115/05/25~115/06/24）度數 15,520 度；決議將契約容量由 85kW 調降至 75kW。",
+          evMeter: "永豐銀行電動車儲蓄帳戶餘額 $9,000 元；7/16收到宗科光電感應扣、E-TAG報價。",
+          workReport: "7/6外觀報備完成；宜居陽台不指定統一維養廠商，由住戶自行選擇；前庭生態池7/13第一次投藥清理，7~9月觀察期；公設使用（6/21~7/20）：健身房115次、媽媽教室包場4次/3,300元。",
           nextMeeting: "115年08月20日(四) 19:30",
           agendas: [
             { title: "案一、115年7月至9月管理費收取住戶意見討論案", desc: "審閱A06及B13住戶書面意見、財務資料及法律顧問意見。", decision: "維持原決議自115年7月起收取7月至9月管理費，依附件四正式回覆住戶；必要時得召開臨時區權會以營運備用金3個月為替代方案。", isRule: false },
@@ -884,9 +841,11 @@
           members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
           attendees: "無",
           units: { total: 87, rate: "43.68%", occupied: 38, rented: 2, decorating: 9, unsold: 9 },
-          finance: ["資金合計 $8,538,641 元（合庫昌平 $2,166,832、永豐管理費活儲 $351,709、永豐電動車儲 $10,000、中華郵政 $100 = 合計a $2,528,641；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,750,037）。"],
-          collection: ["07-09月管理費：總應收 $1,513,200 元、已收 $798,120 元、未繳 $715,080 元、未繳41戶。"],
-          extra: ["公設使用（7/21~8/19）：健身房165次、媽媽教室扣點5次；大公用電115/08期（115/06/25~115/07/26）15,840度；仲介違規（8/12永慶機捷敦富春賞謝芷榕未經同意投遞信件於住戶信箱）；10月擬辦手作活動課程。"],
+          finance: "資金合計 $8,538,641 元（合庫昌平 $2,166,832、永豐管理費活儲 $351,709、永豐電動車儲 $10,000、中華郵政 $100 = 合計a $2,528,641；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,750,037）。",
+          collection: "07-09月管理費：總應收 $1,513,200 元、已收 $798,120 元、未繳 $715,080 元、未繳41戶。",
+          commonElec: "115/08期（115/06/25~115/07/26）度數 15,840 度。",
+          evMeter: "永豐銀行電動車儲蓄帳戶餘額 $10,000 元；8/13測試購物平台採購ETag及感應扣正常。",
+          workReport: "8/13水井使用權展延/移轉送件完成；8/12起垃圾子車更換1,100L，8月分段計費、9月起每月12,000元（未稅）/12,600元（含稅）；8/12永慶機捷敦富春賞謝芷榕未經同意投遞信件處理。",
           nextMeeting: "115年09月22日(二) 19:30",
           agendas: [
             { title: "案一、115年度消防安全設備檢修申報討論案", desc: "由太古機電協助辦理115年度消防安全設備檢修及申報，報價28,000元（含稅）。", decision: "消防安全設備檢修申報由太古機電辦理（含稅28,000元），以零瑕疵申報為目標。", isRule: false },
@@ -911,12 +870,11 @@
           members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-彭玉安、事務委員-李怡慶",
           attendees: "伯克錸處長-石心怡",
           units: { total: 87, rate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
-          finance: [
-            "資金合計 $8,820,987 元（合庫昌平 $2,142,021、永豐管理費活儲 $586,699、永豐電動車儲 $10,455、中華郵政 $71,812 = 合計a $2,810,987；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,538,641）。",
-            "公共基金 $6,557,646 元（不可動用，其中 $557,646 暫存合庫）；可活用金額 $2,263,341 元。"
-          ],
-          collection: ["07-09月管理費：總應收 $1,513,200 元、已收 $1,477,680 元、未繳 $35,520 元、未繳2戶（B10、C20）。"],
-          extra: ["公設使用（8/20~9/21）：健身房189次、媽媽教室包場5次、扣點4次、空中酒吧1次；大公用電115/09期（115/07/27~115/08/25）12,800度（75kW/最高需量54kW）；9/5發電機噪音60.3分貝限期30日改善；9/24消防複檢1F交誼廳、健身房地毯缺防焰標籤；住戶意見：媽媽教室包場上限調為15人、空中酒吧10人、維持禁明火烤肉。"],
+          finance: "資金合計 $8,820,987 元（合庫昌平 $2,142,021、永豐管理費活儲 $586,699、永豐電動車儲 $10,455、中華郵政 $71,812 = 合計a $2,810,987；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,538,641）。公共基金 $6,557,646 元（不可動用，其中 $557,646 暫存合庫）；可活用金額 $2,263,341 元。",
+          collection: "07-09月管理費：總應收 $1,513,200 元、已收 $1,477,680 元、未繳 $35,520 元、未繳2戶（B10、C20）。",
+          commonElec: "115/09期（115/07/27~115/08/25）契約容量 75kW、經常最高需量 54kW、度數 12,800 度。",
+          evMeter: "永豐銀行電動車儲蓄帳戶餘額 $10,455 元；ETag已採購20張結案，滴膠卡採購20顆。",
+          workReport: "9/3宗科更換地下室揚水泵供電器完成；9/8太古回報消防申報完成；9/5發電機噪音60.3分貝限期30日改善；9/18水井水利局會勘；9/24消防複檢1F交誼廳、健身房地毯缺防焰標籤；住戶意見媽媽教室包場上限調15人、空中酒吧10人、維持禁明火烤肉。",
           nextMeeting: "115年10月20日(一) 19:30",
           agendas: [
             { title: "案一、媽媽教室濾水器濾芯更換討論", desc: "比較偉能、亞洲淨水（更換濾芯2,520元含稅／六道RO首次安裝4,557元含稅）、仟水飲水工程行。", decision: "決議採用亞洲淨水六道RO逆滲透設備方案，首次安裝費用4,557元（含稅）。", isRule: false },
@@ -951,12 +909,11 @@
           members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
           attendees: "B10、伯克錸處長-石心怡",
           units: { total: 87, rate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
-          finance: [
-            "資金合計 $8,939,378 元（合庫昌平活儲 $2,132,273 內含公共基金 $557,646、永豐管理費儲 $680,660、永豐電動車 $8,421、中華郵政 $108,024 = 合計a $2,929,378；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,820,987）。",
-            "公共基金 $6,557,646 元（不可動用）；可活用金額 $2,381,732 元。"
-          ],
-          collection: ["07-09月：總應收 $1,513,200、已收 $1,495,440、未繳 $17,760、未繳1戶（B10）；10-12月：總應收 $1,530,657、已收 $469,631、未繳 $1,061,026、未繳61戶。C20免除存證信函郵寄費；B10依規約第32條辦理支付命令。"],
-          extra: ["公設使用（9/22~10/16）：健身房121次、媽媽教室包場3次/2,100元、扣點+空調1次/360元；大公用電115/10期11,760度（75kW/最高需量50kW）；10月份電動車電表（115/08/26~115/09/22）：B1F 0度/$75、B2F 480度/$1,188、B3F 960度/$2,177；水井使用權10/14完成；10/12消音箱4座送達、10/19更換完成；10/20交誼廳地毯防焰標籤送達；瀧鍠資源回收維持月$1,000（含稅）並增保麗龍包月$500/月，合計$1,500/月。"],
+          finance: "資金合計 $8,939,378 元（合庫昌平活儲 $2,132,273 內含公共基金 $557,646、永豐管理費儲 $680,660、永豐電動車 $8,421、中華郵政 $108,024 = 合計a $2,929,378；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,820,987）。公共基金 $6,557,646 元（不可動用）；可活用金額 $2,381,732 元。",
+          collection: "07-09月：總應收 $1,513,200、已收 $1,495,440、未繳 $17,760、未繳1戶（B10）；10-12月：總應收 $1,530,657、已收 $469,631、未繳 $1,061,026、未繳61戶。C20免除存證信函郵寄費；B10依規約第32條辦理支付命令。",
+          commonElec: "115/10期（115/08/26~115/09/22）契約容量 75kW、經常最高需量 50kW、度數 11,760 度。",
+          evMeter: "10月份電動車電表（115/08/26~115/09/22）：B1F_07805818014（4樁）0度/$75；B2F_07805818025（2樁）480度/$1,188；B3F_07805818036（4樁）960度/$2,177；永豐電動車帳戶 $8,421 元。",
+          workReport: "10/12感應扣到貨100顆；10/14水井使用權展延/移轉完成；10/12消音箱4座送達、10/19更換完成；10/20交誼廳地毯防焰標籤送達；建築物公共安全檢查進行中。",
           nextMeeting: "115年11月17日(二) 19:30",
           agendas: [
             { title: "案一、第二屆區分所有權人會議召開日期及籌備討論", desc: "第一屆管委會任期屆滿前需召開第二屆區權會並選任第二屆管理委員。", decision: "第二屆區分所有權人會議訂於116年1月9日（星期六）召開，由管理中心辦理籌備作業。", isRule: false },
@@ -983,12 +940,11 @@
           members: "財務委員-翁宜岑、行政委員-李怡慶、行政委員-彭玉安（委託1員）",
           attendees: "伯克錸協理-石心怡",
           units: { total: 87, rate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
-          finance: [
-            "資金合計 $9,292,928 元（合庫昌平活儲 $1,988,032 內含公共基金 $557,646、永豐管理費儲 $1,028,452、永豐電動車 $10,939、中華郵政 $255,505 = 合計a $3,282,928；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,939,378）。",
-            "公共基金 $6,557,646 元；可活用金額 $2,741,652 元。水井使用權期限至120/09/14；宜居陽台回報第一年期限至116/06/30。"
-          ],
-          collection: ["統計至115/10/16：07-09月總應收 $1,513,200、已收 $1,495,440、未繳 $17,760、未繳1戶（B10）；10-12月總應收 $1,516,251、已收 $1,219,811、未繳 $296,440、未繳17戶。"],
-          extra: ["公設使用（10/17~11/14）：健身房82次、媽媽教室包場0次/0元、扣點+空調2次/0元、空中酒吧2次/750元；大公用電115/11期（115/09/23~115/10/26）13,760度（75kW/最高需量57kW）；10月份電動車電表（115/09/23~115/10/26）：B1F 0度/$75、B2F前480本600度/前$1,188本$1,399、B3F前960本960度/前$2,177本$2,241；11/10消音海棉送達並包覆完成；8/12仲介違規禁止帶看已過3個月結案；C06住戶意見回覆維持媽媽教室20點＋空調30元/HR收費。"],
+          finance: "資金合計 $9,292,928 元（合庫昌平活儲 $1,988,032 內含公共基金 $557,646、永豐管理費儲 $1,028,452、永豐電動車 $10,939、中華郵政 $255,505 = 合計a $3,282,928；永豐定存 $3,000,000 + 中華郵政定存 $3,000,000 = 合計b $6,000,000；零用金 $10,000；前期 $8,939,378）。公共基金 $6,557,646 元；可活用金額 $2,741,652 元。水井使用權期限至120/09/14；宜居陽台回報第一年期限至116/06/30。",
+          collection: "統計至115/10/16：07-09月總應收 $1,513,200、已收 $1,495,440、未繳 $17,760、未繳1戶（B10）；10-12月總應收 $1,516,251、已收 $1,219,811、未繳 $296,440、未繳17戶。",
+          commonElec: "115/11期（115/09/23~115/10/26）契約容量 75kW、經常最高需量 57kW、度數 13,760 度。",
+          evMeter: "10月份電動車電表（115/09/23~115/10/26）：B1F(4樁:112,113,115,118) 0度/$75；B2F(5樁:54,57,65,81,86) 前480/本600度/前$1,188本$1,399；B3F(4樁:28,36,48,51) 前960/本960度/前$2,177本$2,241；永豐電動車 $10,939 元。",
+          workReport: "11/10消音海棉送達並包覆完成；8/12仲介違規禁止帶看已過3個月結案；C06住戶意見回覆維持媽媽教室20點＋空調30元/HR收費；水井使用權期限至120/09/14、宜居陽台回報第一年至116/06/30。",
           nextMeeting: "115年12月22日(二) 19:30",
           agendas: [
             { title: "案一、第二屆區分所有權人會議提案及社區規約修訂討論", desc: "擬提送116年1月9日第二屆區權會5大提案：1.管理費逾期繳納規約修訂；2.增訂違反社區規約違約金（停車場違規停車、社區禁菸、垃圾分類、公設及地下停車場堆放雜物）；3.管理費年繳95折優惠（3/31前完成、欠繳前期不適用、四捨五入）；4.宜居陽台政府回饋金運用；5.管委會席次增加及規約修訂。", decision: "同意本次社區規約修訂及第二屆區權會各項提案方向，由管理中心彙整條文與提案後提送區權會審議表決。", isRule: false },
@@ -1006,29 +962,18 @@
           location: "1F媽媽教室",
           chair: "主任委員 林培君",
           recorder: "社區經理 陳鉦沛",
-          statDate: "115年12月20日（公設／郵務表載區間沿用前期）",
+          statDate: "115年12月20日",
           shouldAttend: "（尚未成會，待會中填寫）",
           presentCount: "（尚未成會，待會中填寫）",
           proxyCount: "（尚未成會，待會中填寫）",
           members: "（尚未成會，待會中填寫）",
           attendees: "（尚未成會，待會中填寫）",
           units: { total: 87, rate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
-          finance: [
-            "合庫活儲 $1,983,422 元（內含公共基金 $557,646 元）、永豐管理費 $861,176 元、永豐電動車專戶 $13,339 元、中華郵政裝潢專戶 $232,717 元 → 活儲合計(a) $3,090,654 元",
-            "永豐定存 $3,000,000 元 + 中華郵政定存 $3,000,000 元 → 定存合計(b) $6,000,000 元（公共基金 $6,557,646 元不可動用，其中 $557,646 元暫存合庫）",
-            "零用金(c) $10,000 元｜合計金額(a+b+c) $9,100,654 元（前期 $9,292,928 元）",
-            "可活用金額 $2,543,008 元（含7-11月已入帳管理費）"
-          ],
-          collection: ["10-12月管理費（統計至115年12月20日止）：總應收 $1,516,251 元、已收 $1,412,451 元、未繳 $103,800 元、未繳6戶（A03、A22、B02、B22、C07、D14）。"],
-          extra: [
-            "大公用電115/12期（115/10/27~115/11/24）：契約容量75kW、經常最高需量48kW、10,960度",
-            "11月份電動車電表（115/10/27~115/11/24）：B1F(4樁:112,113,115,118) 0度/$75、B2F(5樁:54,57,65,81,86) 前600/本720度/前$1,399本$1,625、B3F(5樁:18,28,36,48,51) 前960/本800度/前$2,241本$1,667",
-            "12/1環保室後門DIY紗窗安裝完成（結案）",
-            "園藝維護四家完成報價並統整比價表（12/2綠常春重新報價、12/3園藝場勘待報價）",
-            "115年度應報備：水井使用權10/14完成、建築物公共安全檢查12/3檢查",
-            "11/20大毅協理與毛先生噪音測試，11/25毛先生簽署發電機噪音改善同意切結書並傳送稽查人員（改案完成結案）",
-            "下次會議時間：116年01月  日(  ）19:30"
-          ],
+          finance: "合庫活儲 $1,983,422 元（內含公共基金 $557,646 元）、永豐管理費 $861,176 元、永豐電動車專戶 $13,339 元、中華郵政裝潢專戶 $232,717 元 → 活儲合計(a) $3,090,654 元；永豐定存 $3,000,000 元 + 中華郵政定存 $3,000,000 元 → 定存合計(b) $6,000,000 元（公共基金 $6,557,646 元不可動用，其中 $557,646 元暫存合庫）；零用金(c) $10,000 元；合計金額(a+b+c) $9,100,654 元（前期 $9,292,928 元）；可活用金額 $2,543,008 元（含7-11月已入帳管理費）。",
+          collection: "10-12月管理費（統計至115年12月20日止）：總應收 $1,516,251 元、已收 $1,412,451 元、未繳 $103,800 元、未繳6戶（A03、A22、B02、B22、C07、D14）。",
+          commonElec: "115/12期（115/10/27~115/11/24）契約容量 75kW、經常最高需量 48kW、度數 10,960 度。",
+          evMeter: "11月份電動車電表（115/10/27~115/11/24）：B1F_07805818014（4樁:112,113,115,118）0度/$75；B2F_07805818025（5樁:54,57,65,81,86）前600/本720度/前$1,399本$1,625；B3F_07805818036（5樁:18,28,36,48,51）前960/本800度/前$2,241本$1,667。",
+          workReport: "12/1環保室後門DIY紗窗安裝完成（結案）；園藝維護四家完成報價並統整比價表（12/2綠常春重新報價、12/3園藝場勘待報價）；115年度應報備水井使用權10/14完成、建築物公共安全檢查12/3檢查；11/20大毅協理與毛先生噪音測試，11/25毛先生簽署發電機噪音改善同意切結書並傳送稽查人員（改案完成結案）。",
           nextMeeting: "116年01月  日(  ）19:30",
           agendas: [
             {
@@ -1113,23 +1058,42 @@
       const validTabs = ["dashboard", "meetings", "contracts", "repairs", "rules"];
       const tab = validTabs.includes(parsed.tab) ? parsed.tab : "dashboard";
       const meetings = Array.isArray(parsed.meetings) && parsed.meetings.length > 0
-        ? parsed.meetings.map((m) => ({
-            ...m,
-            chair: m && m.chair ? m.chair : "主任委員 林培君",
-            recorder: m && m.recorder ? m.recorder : "社區經理 陳鉦沛",
-            units: {
-              total: m && m.units && m.units.total != null ? m.units.total : 87,
-              rate: m && m.units && m.units.rate != null ? m.units.rate : "47.13%",
-              occupied: m && m.units && m.units.occupied != null ? m.units.occupied : 41,
-              rented: m && m.units && m.units.rented != null ? m.units.rented : 2,
-              decorating: m && m.units && m.units.decorating != null ? m.units.decorating : 8,
-              unsold: m && m.units && m.units.unsold != null ? m.units.unsold : 9
-            },
-            finance: Array.isArray(m && m.finance) ? m.finance : [m && m.finance ? String(m.finance) : ""],
-            collection: Array.isArray(m && m.collection) ? m.collection : [m && m.collection ? String(m.collection) : ""],
-            extra: Array.isArray(m && m.extra) ? m.extra : [m && m.extra ? String(m.extra) : ""],
-            agendas: Array.isArray(m && m.agendas) ? m.agendas : []
-          }))
+        ? parsed.meetings.map((m, idx) => {
+            const fb = base.meetings[idx] || base.meetings[base.meetings.length - 1];
+            const toText = (v, alt) => Array.isArray(v) ? v.join("；") : (v != null ? String(v) : alt);
+            return {
+              id: m && m.id ? String(m.id) : fb.id,
+              month: m && m.month ? String(m.month) : fb.month,
+              title: m && m.title ? String(m.title) : fb.title,
+              status: m && m.status === "official" ? "official" : "draft",
+              dateTime: m && m.dateTime != null ? String(m.dateTime) : fb.dateTime,
+              location: m && m.location != null ? String(m.location) : fb.location,
+              chair: m && m.chair != null ? String(m.chair) : fb.chair,
+              recorder: m && m.recorder != null ? String(m.recorder) : fb.recorder,
+              statDate: m && m.statDate != null ? String(m.statDate) : fb.statDate,
+              shouldAttend: m && m.shouldAttend != null ? String(m.shouldAttend) : fb.shouldAttend,
+              presentCount: m && m.presentCount != null ? String(m.presentCount) : fb.presentCount,
+              proxyCount: m && m.proxyCount != null ? String(m.proxyCount) : fb.proxyCount,
+              members: m && m.members != null ? String(m.members) : fb.members,
+              attendees: m && m.attendees != null ? String(m.attendees) : fb.attendees,
+              units: {
+                total: m && m.units && m.units.total != null ? String(m.units.total) : fb.units.total,
+                rate: m && m.units && m.units.rate != null ? String(m.units.rate) : fb.units.rate,
+                occupied: m && m.units && m.units.occupied != null ? String(m.units.occupied) : fb.units.occupied,
+                rented: m && m.units && m.units.rented != null ? String(m.units.rented) : fb.units.rented,
+                decorating: m && m.units && m.units.decorating != null ? String(m.units.decorating) : fb.units.decorating,
+                unsold: m && m.units && m.units.unsold != null ? String(m.units.unsold) : fb.units.unsold
+              },
+              finance: toText(m && m.finance, fb.finance),
+              collection: toText(m && m.collection, fb.collection),
+              commonElec: m && m.commonElec != null ? String(m.commonElec) : fb.commonElec,
+              evMeter: m && m.evMeter != null ? String(m.evMeter) : fb.evMeter,
+              workReport: m && m.workReport != null ? String(m.workReport) : toText(m && m.extra, fb.workReport),
+              nextMeeting: m && m.nextMeeting != null ? String(m.nextMeeting) : fb.nextMeeting,
+              agendas: Array.isArray(m && m.agendas) ? m.agendas : fb.agendas,
+              motion: m && m.motion != null ? String(m.motion) : fb.motion
+            };
+          })
         : base.meetings;
 
       const selectedId = meetings.some((m) => m.id === parsed.selectedId)
@@ -1139,7 +1103,7 @@
       return {
         tab,
         selectedId,
-        cFilter: parsed.cFilter === "warning" ? "warning" : "ALL",
+        cFilter: ["warning", "normal"].includes(parsed.cFilter) ? parsed.cFilter : "ALL",
         rFilter: ["open", "closed"].includes(parsed.rFilter) ? parsed.rFilter : "ALL",
         meetings,
         contracts: Array.isArray(parsed.contracts) ? parsed.contracts : base.contracts,
@@ -1202,12 +1166,6 @@
       closeDelete();
       if (typeof fn === "function") fn();
     });
-
-    function renderLines(lines) {
-      const arr = (Array.isArray(lines) ? lines : [lines]).filter((t) => String(t || "").trim() !== "");
-      if (arr.length === 0) return `<div class="item-line">—</div>`;
-      return `<div class="item-lines">${arr.map((t) => `<div class="item-line">${esc(t)}</div>`).join("")}</div>`;
-    }
 
     function renderSvgChart(type) {
       if (type === "occ") {
@@ -1316,7 +1274,7 @@
         <div class="card">
           <div class="card-head">
             <h2 class="card-title">115 年 03 月～12 月歷次例會重點一覽</h2>
-            <button class="btn btn-teal" id="go-meetings-btn">前往例會紀錄與定稿</button>
+            <button class="btn btn-teal" id="go-meetings-btn">前往例會紀錄與開會編輯</button>
           </div>
           <div class="table-scroll">
             <table class="bordered-table">
@@ -1327,7 +1285,7 @@
                   <th>統計基準日</th>
                   <th>入住率／戶數</th>
                   <th>出席人數</th>
-                  <th>財務／收繳重點</th>
+                  <th>管理費收繳概況</th>
                   <th>狀態</th>
                 </tr>
               </thead>
@@ -1337,9 +1295,9 @@
                     <td><strong>${esc(m.month)}</strong></td>
                     <td>${esc(m.dateTime)}</td>
                     <td>${esc(m.statDate)}</td>
-                    <td>${esc(m.units.rate)}（入住 ${m.units.occupied} 戶）</td>
+                    <td>${esc(m.units.rate)}（入住 ${esc(m.units.occupied)} 戶）</td>
                     <td>應到 ${esc(m.shouldAttend)}／實到 ${esc(m.presentCount)}／委託 ${esc(m.proxyCount)}</td>
-                    <td>${esc(Array.isArray(m.collection) ? m.collection.join("；") : m.collection)}</td>
+                    <td>${esc(m.collection)}</td>
                     <td><span class="badge ${m.status === "official" ? "badge-official" : "badge-draft"}">${m.status === "official" ? "正式會議紀錄" : "會前草案・尚未成會"}</span></td>
                   </tr>
                 `).join("")}
@@ -1380,14 +1338,14 @@
             <div class="card">
               <div class="card-head">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                  <h2 class="card-title" style="font-size: 1.15rem;">${esc(cur.title)}</h2>
-                  <span class="badge ${cur.status === "official" ? "badge-official" : "badge-draft"}">${cur.status === "official" ? "正式會議紀錄（已定稿）" : "會前草案（尚未成會）"}</span>
+                  <span class="badge ${cur.status === "official" ? "badge-official" : "badge-draft"}">${cur.status === "official" ? "正式會議紀錄" : "會前草案・尚未成會"}</span>
+                  <input type="text" class="edit-field-input" data-mfield="title" value="${esc(cur.title)}" style="width: 340px; font-weight: 700;" />
                 </div>
                 <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
                   ${cur.status !== "official"
-                    ? `<button class="btn btn-green" id="to-official-btn">會議完成・轉為正式會議紀錄</button>`
+                    ? `<button class="btn btn-green" id="to-official-btn">草稿轉正式會議紀錄</button>`
                     : `<button class="btn" id="to-draft-btn">轉回會前草案</button>`}
-                  <button class="btn btn-teal" id="export-pdf-btn">下載 PDF 版</button>
+                  <button class="btn btn-teal" id="export-pdf-btn">預覽會議紀錄 PDF 檔</button>
                   <button class="btn btn-red" id="del-meeting-btn">刪除場次</button>
                 </div>
               </div>
@@ -1396,31 +1354,39 @@
                 <tbody>
                   <tr>
                     <th style="width: 130px;">會議時間</th>
-                    <td>${esc(cur.dateTime)}</td>
+                    <td><input type="text" class="edit-field-input" data-mfield="dateTime" value="${esc(cur.dateTime)}" /></td>
                     <th style="width: 130px;">會議地點</th>
-                    <td>${esc(cur.location)}</td>
+                    <td><input type="text" class="edit-field-input" data-mfield="location" value="${esc(cur.location)}" /></td>
                   </tr>
                   <tr>
                     <th>主席</th>
-                    <td>${esc(cur.chair)}</td>
+                    <td><input type="text" class="edit-field-input" data-mfield="chair" value="${esc(cur.chair)}" /></td>
                     <th>紀錄</th>
-                    <td>${esc(cur.recorder)}</td>
+                    <td><input type="text" class="edit-field-input" data-mfield="recorder" value="${esc(cur.recorder)}" /></td>
                   </tr>
                   <tr>
                     <th>出席人數</th>
-                    <td colspan="3">應出席 ${esc(cur.shouldAttend)}｜實際出席 ${esc(cur.presentCount)}｜委託出席 ${esc(cur.proxyCount)}</td>
+                    <td colspan="3">
+                      <div class="mini-grid">
+                        <div class="mini-box"><div class="mini-label">應出席</div><input type="text" class="edit-field-input" data-mfield="shouldAttend" value="${esc(cur.shouldAttend)}" /></div>
+                        <div class="mini-box"><div class="mini-label">實際出席</div><input type="text" class="edit-field-input" data-mfield="presentCount" value="${esc(cur.presentCount)}" /></div>
+                        <div class="mini-box"><div class="mini-label">委託出席</div><input type="text" class="edit-field-input" data-mfield="proxyCount" value="${esc(cur.proxyCount)}" /></div>
+                      </div>
+                    </td>
                   </tr>
                   <tr>
                     <th>出席委員</th>
-                    <td colspan="3">${esc(cur.members)}</td>
+                    <td colspan="3"><input type="text" class="edit-field-input" data-mfield="members" value="${esc(cur.members)}" /></td>
                   </tr>
                   <tr>
                     <th>列席人員</th>
-                    <td colspan="3">${esc(cur.attendees)}</td>
+                    <td colspan="3"><input type="text" class="edit-field-input" data-mfield="attendees" value="${esc(cur.attendees)}" /></td>
                   </tr>
                   <tr>
+                    <th>統計基準日</th>
+                    <td><input type="text" class="edit-field-input" data-mfield="statDate" value="${esc(cur.statDate)}" /></td>
                     <th>下次會議時間</th>
-                    <td colspan="3">${esc(cur.nextMeeting)}</td>
+                    <td><input type="text" class="edit-field-input" data-mfield="nextMeeting" value="${esc(cur.nextMeeting)}" /></td>
                   </tr>
                 </tbody>
               </table>
@@ -1428,78 +1394,78 @@
 
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">貳、社區概況、財務報告與管理費收繳</h3>
+                <h3 class="card-title">社區戶數概況</h3>
                 <span style="font-size: 0.8rem; color: var(--ink-muted);">統計基準：${esc(cur.statDate)}</span>
               </div>
-              <div class="table-scroll">
-                <table class="bordered-table">
-                  <thead>
-                    <tr>
-                      <th style="width: 185px;">項目類別</th>
-                      <th>內容明細</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>社區戶數概況</strong></td>
-                      <td>
-                        <div class="mini-grid">
-                          <div class="mini-box"><div class="mini-label">總戶數</div><div class="mini-val">${cur.units.total} 戶</div></div>
-                          <div class="mini-box"><div class="mini-label">入住率</div><div class="mini-val">${esc(cur.units.rate)}</div></div>
-                          <div class="mini-box"><div class="mini-label">入住戶數</div><div class="mini-val">${cur.units.occupied} 戶</div></div>
-                          <div class="mini-box"><div class="mini-label">承租戶數</div><div class="mini-val">${cur.units.rented} 戶</div></div>
-                          <div class="mini-box"><div class="mini-label">裝潢中</div><div class="mini-val">${cur.units.decorating} 戶</div></div>
-                          <div class="mini-box"><div class="mini-label">未售戶數</div><div class="mini-val">${cur.units.unsold} 戶</div></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><strong>財務資金明細</strong></td>
-                      <td>${renderLines(cur.finance)}</td>
-                    </tr>
-                    <tr>
-                      <td><strong>管理費收繳概況</strong></td>
-                      <td>${renderLines(cur.collection)}</td>
-                    </tr>
-                    <tr>
-                      <td><strong>公用電、電表與工作報告</strong></td>
-                      <td>${renderLines(cur.extra)}</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="mini-grid">
+                <div class="mini-box"><div class="mini-label">總戶數</div><input type="text" class="edit-field-input" data-ufield="total" value="${esc(cur.units.total)}" /></div>
+                <div class="mini-box"><div class="mini-label">入住率</div><input type="text" class="edit-field-input" data-ufield="rate" value="${esc(cur.units.rate)}" /></div>
+                <div class="mini-box"><div class="mini-label">入住戶數</div><input type="text" class="edit-field-input" data-ufield="occupied" value="${esc(cur.units.occupied)}" /></div>
+                <div class="mini-box"><div class="mini-label">承租戶數</div><input type="text" class="edit-field-input" data-ufield="rented" value="${esc(cur.units.rented)}" /></div>
+                <div class="mini-box"><div class="mini-label">裝潢中</div><input type="text" class="edit-field-input" data-ufield="decorating" value="${esc(cur.units.decorating)}" /></div>
+                <div class="mini-box"><div class="mini-label">未售戶數</div><input type="text" class="edit-field-input" data-ufield="unsold" value="${esc(cur.units.unsold)}" /></div>
               </div>
             </div>
 
             <div class="card">
-              <div class="card-head">
-                <h3 class="card-title">參、議題討論與規約修訂／增訂並排對照</h3>
-              </div>
+              <div class="card-head"><h3 class="card-title">財務明細</h3></div>
+              <textarea class="edit-field-area" data-mfield="finance">${esc(cur.finance)}</textarea>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3 class="card-title">管理費收繳概況</h3></div>
+              <textarea class="edit-field-area" data-mfield="collection">${esc(cur.collection)}</textarea>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3 class="card-title">大公電表</h3></div>
+              <textarea class="edit-field-area" data-mfield="commonElec">${esc(cur.commonElec)}</textarea>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3 class="card-title">電動車電表</h3></div>
+              <textarea class="edit-field-area" data-mfield="evMeter">${esc(cur.evMeter)}</textarea>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3 class="card-title">工作報告</h3></div>
+              <textarea class="edit-field-area" data-mfield="workReport">${esc(cur.workReport)}</textarea>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3 class="card-title">議題討論與規約修訂／增訂並排對照</h3></div>
               ${cur.agendas.map((ag, i) => `
                 <div class="agenda-box">
                   <div class="agenda-top">
-                    <span>${esc(ag.title)}</span>
+                    <input type="text" class="edit-field-input" data-agfield="title" data-agidx="${i}" value="${esc(ag.title)}" style="font-weight: 700;" />
                     <button class="btn btn-red no-print" data-del-ag="${i}">刪除議案</button>
                   </div>
-                  <div style="font-size: 0.9rem; color: var(--ink-sub); margin-bottom: 8px;"><strong>說明：</strong>${esc(ag.desc)}</div>
+                  <div style="margin-bottom: 8px;">
+                    <div style="font-size: 0.82rem; font-weight: 700; color: var(--ink-sub); margin-bottom: 4px;">說明</div>
+                    <textarea class="edit-field-area" data-agfield="desc" data-agidx="${i}">${esc(ag.desc)}</textarea>
+                  </div>
                   ${ag.isRule ? `
                     <div class="compare-grid">
                       <div class="compare-col">
                         <div class="compare-head">修訂／增訂前</div>
-                        <div style="font-size: 0.88rem;">${brText(ag.beforeRule)}</div>
+                        <textarea class="edit-field-area" data-agfield="beforeRule" data-agidx="${i}">${esc(ag.beforeRule)}</textarea>
                       </div>
                       <div class="compare-col is-after">
                         <div class="compare-head">修訂／增訂後</div>
-                        <div style="font-size: 0.88rem;">${brText(ag.afterRule)}</div>
+                        <textarea class="edit-field-area" data-agfield="afterRule" data-agidx="${i}">${esc(ag.afterRule)}</textarea>
                       </div>
                     </div>
                   ` : ""}
-                  <div style="font-size: 0.9rem;"><strong>決議：</strong>${esc(ag.decision)}</div>
+                  <div>
+                    <div style="font-size: 0.82rem; font-weight: 700; color: var(--ink-sub); margin-bottom: 4px;">決議</div>
+                    <textarea class="edit-field-area" data-agfield="decision" data-agidx="${i}">${esc(ag.decision)}</textarea>
+                  </div>
                 </div>
               `).join("")}
 
               <div class="agenda-box" style="margin-bottom: 0;">
-                <div style="font-weight: 700; margin-bottom: 4px;">肆、臨時動議</div>
-                <div style="font-size: 0.9rem;">${esc(cur.motion)}</div>
+                <div style="font-weight: 700; margin-bottom: 6px;">肆、臨時動議</div>
+                <textarea class="edit-field-area" data-mfield="motion">${esc(cur.motion)}</textarea>
               </div>
             </div>
           </div>
@@ -1542,16 +1508,12 @@
               <tbody>
                 ${rows.map((c) => `
                   <tr>
-                    <td>
-                      <span class="badge ${c.alert === "warning" ? "badge-draft" : "badge-official"}">${esc(c.statusLabel || (c.alert === "warning" ? "近期到期/議約" : "正常履約中"))}</span>
-                    </td>
+                    <td><span class="badge ${c.alert === "warning" ? "badge-draft" : "badge-official"}">${esc(c.statusLabel || (c.alert === "warning" ? "近期到期/議約" : "正常履約中"))}</span></td>
                     <td><strong>${esc(c.name)}</strong></td>
                     <td>${esc(c.period)}</td>
                     <td>${esc(c.amount)}</td>
                     <td>${esc(c.note)}</td>
-                    <td class="no-print">
-                      <button class="btn btn-red" data-del-c="${esc(c.name)}">刪除</button>
-                    </td>
+                    <td class="no-print"><button class="btn btn-red" data-del-c="${esc(c.name)}">刪除</button></td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1676,21 +1638,14 @@
           <table class="bordered-table" style="margin-bottom: 14px;">
             <tbody>
               <tr>
-                <th style="width: 180px;">社區戶數概況</th>
-                <td>總戶數 ${m.units.total} 戶｜入住率 ${esc(m.units.rate)}｜入住 ${m.units.occupied} 戶｜承租 ${m.units.rented} 戶｜裝潢中 ${m.units.decorating} 戶｜未售 ${m.units.unsold} 戶</td>
+                <th style="width: 170px;">社區戶數概況</th>
+                <td>總戶數 ${esc(m.units.total)} 戶｜入住率 ${esc(m.units.rate)}｜入住 ${esc(m.units.occupied)} 戶｜承租 ${esc(m.units.rented)} 戶｜裝潢中 ${esc(m.units.decorating)} 戶｜未售 ${esc(m.units.unsold)} 戶</td>
               </tr>
-              <tr>
-                <th>財務資金明細</th>
-                <td>${renderLines(m.finance)}</td>
-              </tr>
-              <tr>
-                <th>管理費收繳概況</th>
-                <td>${renderLines(m.collection)}</td>
-              </tr>
-              <tr>
-                <th>公用電、電表與工作報告</th>
-                <td>${renderLines(m.extra)}</td>
-              </tr>
+              <tr><th>財務明細</th><td>${brText(m.finance)}</td></tr>
+              <tr><th>管理費收繳概況</th><td>${brText(m.collection)}</td></tr>
+              <tr><th>大公電表</th><td>${brText(m.commonElec)}</td></tr>
+              <tr><th>電動車電表</th><td>${brText(m.evMeter)}</td></tr>
+              <tr><th>工作報告</th><td>${brText(m.workReport)}</td></tr>
             </tbody>
           </table>
 
@@ -1698,26 +1653,20 @@
           ${m.agendas.map((ag) => `
             <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
               <div style="font-weight: 700; margin-bottom: 4px;">${esc(ag.title)}</div>
-              <div style="font-size: 0.88rem; margin-bottom: 6px;">說明：${esc(ag.desc)}</div>
+              <div style="font-size: 0.88rem; margin-bottom: 6px;">說明：${brText(ag.desc)}</div>
               ${ag.isRule ? `
                 <div class="compare-grid" style="margin: 8px 0;">
-                  <div class="compare-col">
-                    <div class="compare-head">修訂／增訂前</div>
-                    <div style="font-size: 0.85rem;">${brText(ag.beforeRule)}</div>
-                  </div>
-                  <div class="compare-col is-after">
-                    <div class="compare-head">修訂／增訂後</div>
-                    <div style="font-size: 0.85rem;">${brText(ag.afterRule)}</div>
-                  </div>
+                  <div class="compare-col"><div class="compare-head">修訂／增訂前</div><div style="font-size: 0.85rem;">${brText(ag.beforeRule)}</div></div>
+                  <div class="compare-col is-after"><div class="compare-head">修訂／增訂後</div><div style="font-size: 0.85rem;">${brText(ag.afterRule)}</div></div>
                 </div>
               ` : ""}
-              <div style="font-size: 0.88rem; font-weight: 600;">決議：${esc(ag.decision)}</div>
+              <div style="font-size: 0.88rem; font-weight: 600;">決議：${brText(ag.decision)}</div>
             </div>
           `).join("")}
 
           <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
             <div style="font-weight: 700; margin-bottom: 4px;">肆、臨時動議</div>
-            <div style="font-size: 0.88rem;">${esc(m.motion)}</div>
+            <div style="font-size: 0.88rem;">${brText(m.motion)}</div>
           </div>
 
           <div style="font-size: 0.9rem; font-weight: 600;">伍、下次會議時間：${esc(m.nextMeeting)}</div>
@@ -1790,10 +1739,7 @@
 
     document.getElementById("ac-save").addEventListener("click", () => {
       const name = document.getElementById("ac-name").value.trim();
-      if (!name) {
-        toast("請輸入服務項目／廠商");
-        return;
-      }
+      if (!name) { toast("請輸入服務項目／廠商"); return; }
       const alertVal = document.getElementById("ac-alert").value;
       db.contracts.push({
         statusLabel: alertVal === "warning" ? "近期到期/議約" : "正常履約中",
@@ -1841,9 +1787,7 @@
           saveDb();
           renderApp();
           toast("已匯入 JSON 資料");
-        } catch (_) {
-          toast("JSON 格式無效");
-        }
+        } catch (_) { toast("JSON 格式無效"); }
       };
       reader.readAsText(file);
       fileInput.value = "";
@@ -1888,15 +1832,39 @@
         });
       });
 
+      const cur = db.meetings.find((m) => m.id === db.selectedId) || db.meetings[0];
+
+      document.querySelectorAll("[data-mfield]").forEach((el) => {
+        el.addEventListener("input", () => {
+          cur[el.dataset.mfield] = el.value;
+          saveDb();
+        });
+      });
+
+      document.querySelectorAll("[data-ufield]").forEach((el) => {
+        el.addEventListener("input", () => {
+          cur.units[el.dataset.ufield] = el.value;
+          saveDb();
+        });
+      });
+
+      document.querySelectorAll("[data-agfield]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const idx = Number(el.dataset.agidx);
+          if (cur.agendas[idx]) {
+            cur.agendas[idx][el.dataset.agfield] = el.value;
+            saveDb();
+          }
+        });
+      });
+
       const finBtn = document.getElementById("to-official-btn");
       if (finBtn) finBtn.addEventListener("click", openFinalize);
 
       const draftBtn = document.getElementById("to-draft-btn");
       if (draftBtn) {
         draftBtn.addEventListener("click", () => {
-          const m = db.meetings.find((item) => item.id === db.selectedId);
-          if (!m) return;
-          m.status = "draft";
+          cur.status = "draft";
           saveDb();
           renderApp();
           toast("已轉回會前草案");
@@ -1906,9 +1874,7 @@
       const pdfBtn = document.getElementById("export-pdf-btn");
       if (pdfBtn) {
         pdfBtn.addEventListener("click", () => {
-          const m = db.meetings.find((item) => item.id === db.selectedId);
-          if (!m) return;
-          document.getElementById("pdf-body").innerHTML = renderPdfDoc(m);
+          document.getElementById("pdf-body").innerHTML = renderPdfDoc(cur);
           const modal = document.getElementById("pdf-modal");
           modal.classList.add("open");
           modal.setAttribute("aria-hidden", "false");
@@ -1918,14 +1884,9 @@
       const delMBtn = document.getElementById("del-meeting-btn");
       if (delMBtn) {
         delMBtn.addEventListener("click", () => {
-          const m = db.meetings.find((item) => item.id === db.selectedId);
-          if (!m) return;
-          if (db.meetings.length <= 1) {
-            toast("至少需保留一場例會紀錄");
-            return;
-          }
-          askDelete("確認刪除例會場次", "刪除後將無法復原此例會紀錄，是否確定刪除？", `${m.month} — ${m.title}`, () => {
-            db.meetings = db.meetings.filter((item) => item.id !== m.id);
+          if (db.meetings.length <= 1) { toast("至少需保留一場例會紀錄"); return; }
+          askDelete("確認刪除例會場次", "刪除後將無法復原此例會紀錄，是否確定刪除？", `${cur.month} — ${cur.title}`, () => {
+            db.meetings = db.meetings.filter((item) => item.id !== cur.id);
             db.selectedId = db.meetings[0].id;
             saveDb();
             renderApp();
@@ -1937,11 +1898,10 @@
       document.querySelectorAll("[data-del-ag]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.delAg);
-          const m = db.meetings.find((item) => item.id === db.selectedId);
-          if (!m || !m.agendas[idx]) return;
-          const ag = m.agendas[idx];
+          const ag = cur.agendas[idx];
+          if (!ag) return;
           askDelete("確認刪除討論議案", "是否確定刪除此筆討論議案？", ag.title, () => {
-            m.agendas.splice(idx, 1);
+            cur.agendas.splice(idx, 1);
             saveDb();
             renderApp();
             toast("已刪除討論議案");
