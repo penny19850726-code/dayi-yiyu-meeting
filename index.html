@@ -236,6 +236,21 @@
       margin-bottom: 12px;
     }
 
+    .title-with-period {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .period-tag-input {
+      width: 210px !important;
+      display: inline-block !important;
+      padding: 4px 9px !important;
+      font-size: 0.82rem !important;
+      background: #f8fafc !important;
+    }
+
     .card-title { margin: 0; font-size: 1.04rem; font-weight: 700; }
     .card-sub { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
     .sec-heading { font-size: 0.98rem; font-weight: 700; margin: 14px 0 6px; color: var(--ink); }
@@ -663,66 +678,32 @@
   <div class="toast-box" id="toast-box"></div>
 
   <script>
-    const DATA_KEY = "dayi_yiyu_sheet_table_v6";
+    const DATA_KEY = "dayi_yiyu_custom_sections_v7";
     const COLLAPSE_KEY = "dayi_yiyu_sidebar_v1";
 
     function cloneDefault(obj) {
       return JSON.parse(JSON.stringify(obj));
     }
 
-    const DEFAULT_FACILITY_USE = [
-      { period: "4/1~5/19", gym: "139 次", classBook: "1 次 / $900", classPoint: "0 次 / $0", bar: "0 次 / $0", note: "5月例會統計" },
-      { period: "5/20~6/20", gym: "85 次", classBook: "1 次 / $600", classPoint: "0 次 / $0", bar: "0 次 / $0", note: "6月例會統計" },
-      { period: "6/21~7/20", gym: "115 次", classBook: "4 次 / $3,300", classPoint: "0 次 / $0", bar: "0 次 / $0", note: "7月例會統計" },
-      { period: "7/21~8/19", gym: "165 次", classBook: "0 次 / $0", classPoint: "5 次", bar: "0 次 / $0", note: "8月例會統計" },
-      { period: "8/20~9/21", gym: "189 次", classBook: "5 次", classPoint: "4 次", bar: "1 次", note: "9月例會統計" },
-      { period: "9/22~10/16", gym: "121 次", classBook: "3 次 / $2,100", classPoint: "1 次+空調 / $360", bar: "0 次 / $0", note: "10月例會統計" },
-      { period: "10/17~11/14", gym: "82 次", classBook: "0 次 / $0", classPoint: "2 次+空調 / $0", bar: "2 次 / $750", note: "11月＆12月資料表載" }
-    ];
+    function blankFacilityRow() {
+      return { period: "", gym: "", classBook: "", classPoint: "", bar: "" };
+    }
 
-    const DEFAULT_MAIL_LOG = [
-      { state: "〔已領取〕10/23~10/14", reg: "44", pkg: "287", keep: "61", cash: "17", ret: "5" },
-      { state: "〔未領取〕9/22~10/16", reg: "1", pkg: "30", keep: "13", cash: "4", ret: "1" }
-    ];
+    function blankMailRow() {
+      return { period: "", reg: "", pkg: "", keep: "", cash: "", ret: "" };
+    }
 
-    const DEFAULT_COMMON_ELEC = [
-      { cap: "85", max: "95", month: "114/11", period: "114/09/10-114/10/26", kwh: "17,640" },
-      { cap: "85", max: "75", month: "114/12", period: "114/10/27-114/11/24", kwh: "15,760" },
-      { cap: "85", max: "55", month: "115/01", period: "114/11/25-114/12/22", kwh: "13,120" },
-      { cap: "85", max: "56", month: "115/02", period: "114/12/23-115/01/21", kwh: "13,520" },
-      { cap: "85", max: "45", month: "115/03", period: "115/01/22-115/02/22", kwh: "15,200" },
-      { cap: "85", max: "66", month: "115/04", period: "115/02/23-115/03/23", kwh: "13,440" },
-      { cap: "85", max: "58", month: "115/05", period: "115/03/24-115/04/23", kwh: "14,720" },
-      { cap: "85", max: "60", month: "115/06", period: "115/04/24-115/05/24", kwh: "15,600" },
-      { cap: "85", max: "64", month: "115/07", period: "115/05/25-115/06/24", kwh: "15,520" },
-      { cap: "85", max: "63", month: "115/08", period: "115/06/25-115/07/26", kwh: "15,840" },
-      { cap: "75", max: "54", month: "115/09", period: "115/07/27-115/08/25", kwh: "12,800" },
-      { cap: "75", max: "50", month: "115/10", period: "115/08/26-115/09/22", kwh: "11,760" },
-      { cap: "75", max: "57", month: "115/11", period: "115/09/23-115/10/26", kwh: "13,760" },
-      { cap: "75", max: "48", month: "115/12", period: "115/10/27-115/11/24", kwh: "10,960" }
-    ];
+    function blankCommonElecRow() {
+      return { cap: "", max: "", month: "", period: "", kwh: "" };
+    }
 
-    const DEFAULT_EV_METER = [
-      { floorMeter: "B1F_07805818014", poles: "B1F：4", period: "115/10/27-115/11/24", kwh: "0", amount: "75" },
-      { floorMeter: "B2F_07805818025", poles: "B2F：5", period: "115/10/27-115/11/24", kwh: "前 600／本 720", amount: "前 1,399／本 1,625" },
-      { floorMeter: "B3F_07805818036", poles: "B3F：5", period: "115/10/27-115/11/24", kwh: "前 960／本 800", amount: "前 2,241／本 1,667" }
-    ];
+    function blankEvRow() {
+      return { floorMeter: "", poles: "", period: "", kwh: "", amount: "" };
+    }
 
-    const DEFAULT_MAINT_SCHEDULE = [
-      { no: "1", vendor: "太古-機電設備", freq: "2次/月", dates: "11/05（四）、11/16（一）【發電機】", remark: "定期巡檢、發電機測試" },
-      { no: "2", vendor: "三菱-電梯設備", freq: "1次/月", dates: "11/04（三）", remark: "電梯設備定期保養" },
-      { no: "3", vendor: "九如-園藝", freq: "2-3次/月", dates: "11/16（一）、10/17（二）", remark: "園藝、植栽維護" },
-      { no: "4", vendor: "瀧鍠特清", freq: "每月／特清", dates: "11/13(五)", remark: "1.挑高玻璃及鏡面清洗 2.大廳晶化保養 3.環保室蟑螂防治" }
-    ];
-
-    const DEFAULT_VENDOR_OVERVIEW = [
-      { vendor: "建設保固", period: "116/03/20 止", amount: "依保固約定", remark: "全棟建設保固" },
-      { vendor: "保全與物管", period: "115/04/01-116/03/31", amount: "依合約約定", remark: "伯克錸物業" },
-      { vendor: "電梯維護-三菱", period: "115/11/01-118/10/31", amount: "$25,800/月（含稅）", remark: "簽訂三年" },
-      { vendor: "機電保養-太古", period: "115/04/01-116/04/30", amount: "$7,000/月（含稅）", remark: "第一年簽訂 13 個月" },
-      { vendor: "園藝維護-九如", period: "尚無", amount: "建商保固回饋", remark: "園藝保固至 116/01/31（含維養）" },
-      { vendor: "充電樁-充壩", period: "尚無", amount: "待確認", remark: "6/1起開放申請" }
-    ];
+    function blankLastMonthMaintRow() {
+      return { no: "", vendor: "", freq: "", date: "", remark: "" };
+    }
 
     const DEFAULT_FINANCE_TABLE = [
       { bank: "合作金庫銀行-昌平分行", kind: "活儲", amount: "1,983,422 元", remark: "內含公共基金 557,646 元" },
@@ -757,13 +738,14 @@
         shouldAttend, presentCount, proxyCount, totalAttend,
         members, attendees,
         units,
-        facilityUseRows: cloneDefault(DEFAULT_FACILITY_USE),
-        mailLogRows: cloneDefault(DEFAULT_MAIL_LOG),
-        commonElecRows: cloneDefault(DEFAULT_COMMON_ELEC),
-        evMeterRows: cloneDefault(DEFAULT_EV_METER),
-        evPolesNote: { b1: "112、113、115、118", b2: "54、57、65、81、86", b3: "18、28、36、48、51" },
-        maintScheduleRows: cloneDefault(DEFAULT_MAINT_SCHEDULE),
-        vendorOverviewRows: cloneDefault(DEFAULT_VENDOR_OVERVIEW),
+        facilityPeriod: "",
+        facilityUseRows: [blankFacilityRow(), blankFacilityRow()],
+        mailPeriod: "",
+        mailLogRows: [blankMailRow(), blankMailRow()],
+        commonElecRows: [blankCommonElecRow(), blankCommonElecRow(), blankCommonElecRow(), blankCommonElecRow()],
+        evMeterRows: [blankEvRow(), blankEvRow(), blankEvRow()],
+        evPolesNote: { b1: "", b2: "", b3: "" },
+        lastMonthMaintRows: [blankLastMonthMaintRow(), blankLastMonthMaintRow(), blankLastMonthMaintRow(), blankLastMonthMaintRow()],
         financeRows: cloneDefault(DEFAULT_FINANCE_TABLE),
         collectionRows: cloneDefault(DEFAULT_COLLECTION_TABLE),
         workReportRows: cloneDefault(DEFAULT_WORK_TABLE),
@@ -1050,17 +1032,18 @@
                 decorating: m && m.units && m.units.decorating != null ? String(m.units.decorating) : fb.units.decorating,
                 unsold: m && m.units && m.units.unsold != null ? String(m.units.unsold) : fb.units.unsold
               },
+              facilityPeriod: m && m.facilityPeriod != null ? String(m.facilityPeriod) : "",
               facilityUseRows: Array.isArray(m && m.facilityUseRows) ? m.facilityUseRows : fb.facilityUseRows,
+              mailPeriod: m && m.mailPeriod != null ? String(m.mailPeriod) : "",
               mailLogRows: Array.isArray(m && m.mailLogRows) ? m.mailLogRows : fb.mailLogRows,
               commonElecRows: Array.isArray(m && m.commonElecRows) ? m.commonElecRows : fb.commonElecRows,
               evMeterRows: Array.isArray(m && m.evMeterRows) ? m.evMeterRows : fb.evMeterRows,
               evPolesNote: {
-                b1: m && m.evPolesNote && m.evPolesNote.b1 != null ? String(m.evPolesNote.b1) : fb.evPolesNote.b1,
-                b2: m && m.evPolesNote && m.evPolesNote.b2 != null ? String(m.evPolesNote.b2) : fb.evPolesNote.b2,
-                b3: m && m.evPolesNote && m.evPolesNote.b3 != null ? String(m.evPolesNote.b3) : fb.evPolesNote.b3
+                b1: m && m.evPolesNote && m.evPolesNote.b1 != null ? String(m.evPolesNote.b1) : "",
+                b2: m && m.evPolesNote && m.evPolesNote.b2 != null ? String(m.evPolesNote.b2) : "",
+                b3: m && m.evPolesNote && m.evPolesNote.b3 != null ? String(m.evPolesNote.b3) : ""
               },
-              maintScheduleRows: Array.isArray(m && m.maintScheduleRows) ? m.maintScheduleRows : fb.maintScheduleRows,
-              vendorOverviewRows: Array.isArray(m && m.vendorOverviewRows) ? m.vendorOverviewRows : fb.vendorOverviewRows,
+              lastMonthMaintRows: Array.isArray(m && m.lastMonthMaintRows) ? m.lastMonthMaintRows : fb.lastMonthMaintRows,
               financeRows: Array.isArray(m && m.financeRows) ? m.financeRows : fb.financeRows,
               collectionRows: Array.isArray(m && m.collectionRows) ? m.collectionRows : fb.collectionRows,
               workReportRows: Array.isArray(m && m.workReportRows) ? m.workReportRows : fb.workReportRows,
@@ -1248,30 +1231,30 @@
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">每月使用狀況跨月比較（公設使用／大公用電／電動車電表）</h2>
-            <button class="btn btn-teal" id="go-meetings-btn">前往例會紀錄與開會編輯</button>
+            <h2 class="card-title">115 年 03 月～12 月歷次例會一覽</h2>
+            <button class="btn btn-teal" id="go-meetings-btn">前往例會紀錄與開會填寫</button>
           </div>
           <div class="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th>公設使用期間</th>
-                  <th>健身房</th>
-                  <th>媽媽教室(包場)</th>
-                  <th>媽媽教室(扣點/空調)</th>
-                  <th>空中酒吧</th>
-                  <th>備註</th>
+                  <th>月份</th>
+                  <th>會議時間</th>
+                  <th>統計基準日</th>
+                  <th>入住率／戶數</th>
+                  <th>出席人數</th>
+                  <th>狀態</th>
                 </tr>
               </thead>
               <tbody>
-                ${DEFAULT_FACILITY_USE.map((r) => `
+                ${db.meetings.map((m) => `
                   <tr>
-                    <td><strong>${esc(r.period)}</strong></td>
-                    <td>${esc(r.gym)}</td>
-                    <td>${esc(r.classBook)}</td>
-                    <td>${esc(r.classPoint)}</td>
-                    <td>${esc(r.bar)}</td>
-                    <td>${esc(r.note)}</td>
+                    <td><strong>${esc(m.month)}</strong></td>
+                    <td>${esc(m.dateTime)}</td>
+                    <td>${esc(m.statDate)}</td>
+                    <td>${esc(m.units.rate)}（入住 ${esc(m.units.occupied)} 戶）</td>
+                    <td>應到 ${esc(m.shouldAttend || "—")}／實到 ${esc(m.presentCount || "—")}／委託 ${esc(m.proxyCount || "—")}</td>
+                    <td><span class="badge ${m.status === "official" ? "badge-official" : "badge-draft"}">${m.status === "official" ? "正式會議紀錄" : "會前草案・尚未成會"}</span></td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1308,7 +1291,7 @@
           </aside>
 
           <div>
-            <!-- 會議基本資料與主席致詞（對齊會議資料表頭） -->
+            <!-- 會議基本資料與主席致詞 -->
             <div class="card">
               <div class="card-head">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -1364,13 +1347,13 @@
               </div>
             </div>
 
-            <!-- 獨立卡片 1：社區概況（一、社區概況表） -->
+            <!-- 一、社區概況 -->
             <div class="card">
               <div class="card-head">
                 <h3 class="card-title">一、社區概況</h3>
                 <div style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--ink-muted);">
                   <span>統計至</span>
-                  <input type="text" class="inline-input" style="width: 140px;" data-mfield="statDate" value="${esc(cur.statDate)}" />
+                  <input type="text" class="inline-input" style="width: 150px;" data-mfield="statDate" value="${esc(cur.statDate)}" />
                 </div>
               </div>
               <div class="table-scroll">
@@ -1387,9 +1370,9 @@
                       <td><input type="text" data-ufield="rented" value="${esc(cur.units.rented)}" /></td>
                       <th>入住戶數</th>
                       <td><input type="text" data-ufield="occupied" value="${esc(cur.units.occupied)}" /></td>
-                      <td style="width: 220px;">
+                      <td style="width: 230px;">
                         <span style="font-size: 0.78rem; color: var(--ink-muted); font-weight: 700;">裝潢中：</span>
-                        <input type="text" class="inline-input" style="width: 120px;" data-ufield="decorating" value="${esc(cur.units.decorating)}" />
+                        <input type="text" class="inline-input" style="width: 125px;" data-ufield="decorating" value="${esc(cur.units.decorating)}" />
                       </td>
                     </tr>
                     <tr>
@@ -1402,11 +1385,15 @@
               </div>
             </div>
 
-            <!-- 獨立卡片 2：公設使用狀況（每月使用表＋跨月比較） -->
+            <!-- 獨立卡片：二、公設使用狀況（當月＋標題旁統計期間空格＋空白表格） -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">二、公設使用狀況（每月使用紀錄與跨月比較｜單位：次／元）</h3>
-                <button class="btn no-print" data-add-row="facilityUseRows">+ 新增使用期間</button>
+                <div class="title-with-period">
+                  <h3 class="card-title">二、公設使用狀況</h3>
+                  <span style="font-size: 0.82rem; font-weight: 600; color: var(--ink-sub);">統計期間：</span>
+                  <input type="text" class="period-tag-input" data-mfield="facilityPeriod" value="${esc(cur.facilityPeriod)}" placeholder="請填寫統計週期（如：11/15~12/20）" />
+                </div>
+                <button class="btn no-print" data-add-row="facilityUseRows">+ 新增一列</button>
               </div>
               <div class="table-scroll">
                 <table>
@@ -1417,27 +1404,35 @@
                       <th>媽媽教室(包場)</th>
                       <th>媽媽教室(扣點)+空調使用費</th>
                       <th>空中酒吧</th>
-                      <th>備註</th>
                       <th class="no-print" style="width: 60px;">刪除</th>
                     </tr>
                   </thead>
                   <tbody>
                     ${cur.facilityUseRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
-                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="gym" value="${esc(row.gym)}" /></td>
-                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="classBook" value="${esc(row.classBook)}" /></td>
-                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="classPoint" value="${esc(row.classPoint)}" /></td>
-                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="bar" value="${esc(row.bar)}" /></td>
-                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="note" value="${esc(row.note)}" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" placeholder="填寫週期" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="gym" value="${esc(row.gym)}" placeholder="次" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="classBook" value="${esc(row.classBook)}" placeholder="次 / 元" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="classPoint" value="${esc(row.classPoint)}" placeholder="次 / 元" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="bar" value="${esc(row.bar)}" placeholder="次 / 元" /></td>
                         <td class="no-print"><button class="btn btn-red" data-del-row="facilityUseRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
                   </tbody>
                 </table>
               </div>
+            </div>
 
-              <div class="sec-heading">三、信件／包裹收／領狀況（筆數）</div>
+            <!-- 獨立卡片：三、信件／包裹收／領狀況（當月＋標題旁統計期間空格＋空白表格） -->
+            <div class="card">
+              <div class="card-head">
+                <div class="title-with-period">
+                  <h3 class="card-title">三、信件／包裹收／領狀況</h3>
+                  <span style="font-size: 0.82rem; font-weight: 600; color: var(--ink-sub);">統計期間：</span>
+                  <input type="text" class="period-tag-input" data-mfield="mailPeriod" value="${esc(cur.mailPeriod)}" placeholder="請填寫統計週期（如：11/15~12/20）" />
+                </div>
+                <button class="btn no-print" data-add-row="mailLogRows">+ 新增一列</button>
+              </div>
               <div class="table-scroll">
                 <table>
                   <thead>
@@ -1454,12 +1449,12 @@
                   <tbody>
                     ${cur.mailLogRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="state" value="${esc(row.state)}" /></td>
-                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="reg" value="${esc(row.reg)}" /></td>
-                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="pkg" value="${esc(row.pkg)}" /></td>
-                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="keep" value="${esc(row.keep)}" /></td>
-                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="cash" value="${esc(row.cash)}" /></td>
-                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="ret" value="${esc(row.ret)}" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" placeholder="填寫期間／已領未領" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="reg" value="${esc(row.reg)}" placeholder="筆數" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="pkg" value="${esc(row.pkg)}" placeholder="筆數" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="keep" value="${esc(row.keep)}" placeholder="筆數" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="cash" value="${esc(row.cash)}" placeholder="筆數" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="ret" value="${esc(row.ret)}" placeholder="筆數" /></td>
                         <td class="no-print"><button class="btn btn-red" data-del-row="mailLogRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
@@ -1468,11 +1463,14 @@
               </div>
             </div>
 
-            <!-- 獨立卡片 3：大公電表（每月度數與需量表） -->
+            <!-- 獨立卡片：四、大公用電度數（全年度用電資訊＋空白表格） -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">四、大公用電度數（每月用電表）</h3>
-                <button class="btn no-print" data-add-row="commonElecRows">+ 新增月份</button>
+                <div>
+                  <h3 class="card-title">四、大公用電度數（全年度用電資訊）</h3>
+                  <div class="card-sub">請自行填寫全年度各月大公用電度數與需量</div>
+                </div>
+                <button class="btn no-print" data-add-row="commonElecRows">+ 新增一列</button>
               </div>
               <div class="table-scroll">
                 <table>
@@ -1489,11 +1487,11 @@
                   <tbody>
                     ${cur.commonElecRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="cap" value="${esc(row.cap)}" /></td>
-                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="max" value="${esc(row.max)}" /></td>
-                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="month" value="${esc(row.month)}" /></td>
-                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
-                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="kwh" value="${esc(row.kwh)}" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="cap" value="${esc(row.cap)}" placeholder="kW" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="max" value="${esc(row.max)}" placeholder="kW" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="month" value="${esc(row.month)}" placeholder="月份" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" placeholder="計費期間" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="kwh" value="${esc(row.kwh)}" placeholder="度數" /></td>
                         <td class="no-print"><button class="btn btn-red" data-del-row="commonElecRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
@@ -1502,11 +1500,14 @@
               </div>
             </div>
 
-            <!-- 獨立卡片 4：電動車電表（B1-B3 電動車電表度數表） -->
+            <!-- 獨立卡片：五、電動車電表度數（全年度用電資訊＋空白表格） -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">五、B1~B3 電動車電表度數</h3>
-                <button class="btn no-print" data-add-row="evMeterRows">+ 新增電表列</button>
+                <div>
+                  <h3 class="card-title">五、電動車電表度數（全年度用電資訊）</h3>
+                  <div class="card-sub">請自行填寫全年度 B1～B3 電動車電表度數與金額</div>
+                </div>
+                <button class="btn no-print" data-add-row="evMeterRows">+ 新增一列</button>
               </div>
               <div class="table-scroll">
                 <table>
@@ -1523,29 +1524,66 @@
                   <tbody>
                     ${cur.evMeterRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="floorMeter" value="${esc(row.floorMeter)}" /></td>
-                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="poles" value="${esc(row.poles)}" /></td>
-                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
-                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="kwh" value="${esc(row.kwh)}" /></td>
-                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="amount" value="${esc(row.amount)}" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="floorMeter" value="${esc(row.floorMeter)}" placeholder="樓層/電表號" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="poles" value="${esc(row.poles)}" placeholder="充電樁數量" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" placeholder="計費期間" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="kwh" value="${esc(row.kwh)}" placeholder="度數" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="amount" value="${esc(row.amount)}" placeholder="應繳金額" /></td>
                         <td class="no-print"><button class="btn btn-red" data-del-row="evMeterRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
                     <tr>
-                      <td><strong>B1F 車位：</strong><input type="text" class="inline-input" style="width: 140px;" data-evpole="b1" value="${esc(cur.evPolesNote.b1)}" /></td>
-                      <td colspan="2"><strong>B2F 車位：</strong><input type="text" class="inline-input" style="width: 170px;" data-evpole="b2" value="${esc(cur.evPolesNote.b2)}" /></td>
-                      <td colspan="3"><strong>B3F 車位：</strong><input type="text" class="inline-input" style="width: 170px;" data-evpole="b3" value="${esc(cur.evPolesNote.b3)}" /></td>
+                      <td><strong>B1F：</strong><input type="text" class="inline-input" style="width: 145px;" data-evpole="b1" value="${esc(cur.evPolesNote.b1)}" placeholder="填寫車位" /></td>
+                      <td colspan="2"><strong>B2F：</strong><input type="text" class="inline-input" style="width: 175px;" data-evpole="b2" value="${esc(cur.evPolesNote.b2)}" placeholder="填寫車位" /></td>
+                      <td colspan="3"><strong>B3F：</strong><input type="text" class="inline-input" style="width: 175px;" data-evpole="b3" value="${esc(cur.evPolesNote.b3)}" placeholder="填寫車位" /></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
 
-            <!-- 獨立卡片 5：財務明細與管理費收繳概況 -->
+            <!-- 獨立卡片：六、上個月保養維護登記（空白表格） -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">六、合約廠商保養維護日期表（登記上個月資訊）</h3>
+                  <div class="card-sub">請自行填寫上個月各廠商保養維護項目與日期</div>
+                </div>
+                <button class="btn no-print" data-add-row="lastMonthMaintRows">+ 新增一列</button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>項次</th>
+                      <th>專責廠商-保養設備</th>
+                      <th>保養次數</th>
+                      <th>日期</th>
+                      <th>備註</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${cur.lastMonthMaintRows.map((row, rIdx) => `
+                      <tr>
+                        <td><input type="text" data-tbl="lastMonthMaintRows" data-r="${rIdx}" data-k="no" value="${esc(row.no)}" placeholder="項次" /></td>
+                        <td><input type="text" data-tbl="lastMonthMaintRows" data-r="${rIdx}" data-k="vendor" value="${esc(row.vendor)}" placeholder="專責廠商-保養設備" /></td>
+                        <td><input type="text" data-tbl="lastMonthMaintRows" data-r="${rIdx}" data-k="freq" value="${esc(row.freq)}" placeholder="保養次數" /></td>
+                        <td><input type="text" data-tbl="lastMonthMaintRows" data-r="${rIdx}" data-k="date" value="${esc(row.date)}" placeholder="日期" /></td>
+                        <td><input type="text" data-tbl="lastMonthMaintRows" data-r="${rIdx}" data-k="remark" value="${esc(row.remark)}" placeholder="備註" /></td>
+                        <td class="no-print"><button class="btn btn-red" data-del-row="lastMonthMaintRows" data-r="${rIdx}">刪</button></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 獨立卡片：財務明細 -->
             <div class="card">
               <div class="card-head">
                 <h3 class="card-title">財務明細</h3>
-                <button class="btn no-print" data-add-row="financeRows">+ 新增帳戶列</button>
+                <button class="btn no-print" data-add-row="financeRows">+ 新增一列</button>
               </div>
               <div class="table-scroll">
                 <table>
@@ -1571,8 +1609,14 @@
                   </tbody>
                 </table>
               </div>
+            </div>
 
-              <div class="sec-heading">管理費收繳概況</div>
+            <!-- 獨立卡片：管理費收繳概況 -->
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">管理費收繳概況</h3>
+                <button class="btn no-print" data-add-row="collectionRows">+ 新增一列</button>
+              </div>
               <div class="table-scroll">
                 <table>
                   <thead>
@@ -1603,11 +1647,11 @@
               </div>
             </div>
 
-            <!-- 獨立卡片 6：工作報告與保養維護表 -->
+            <!-- 獨立卡片：工作報告 -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">工作報告（決議執行情形／工作事項）</h3>
-                <button class="btn no-print" data-add-row="workReportRows">+ 新增工作事項</button>
+                <h3 class="card-title">工作報告</h3>
+                <button class="btn no-print" data-add-row="workReportRows">+ 新增一列</button>
               </div>
               <div class="table-scroll">
                 <table>
@@ -1626,60 +1670,6 @@
                         <td><input type="text" data-tbl="workReportRows" data-r="${rIdx}" data-k="process" value="${esc(row.process)}" /></td>
                         <td><input type="text" data-tbl="workReportRows" data-r="${rIdx}" data-k="status" value="${esc(row.status)}" /></td>
                         <td class="no-print"><button class="btn btn-red" data-del-row="workReportRows" data-r="${rIdx}">刪</button></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="sec-heading">六、合約廠商保養維護日期表</div>
-              <div class="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>項次</th>
-                      <th>專責廠商-保養設備</th>
-                      <th>保養次數</th>
-                      <th>日期</th>
-                      <th>備註</th>
-                      <th class="no-print" style="width: 60px;">刪除</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${cur.maintScheduleRows.map((row, rIdx) => `
-                      <tr>
-                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="no" value="${esc(row.no)}" /></td>
-                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="vendor" value="${esc(row.vendor)}" /></td>
-                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="freq" value="${esc(row.freq)}" /></td>
-                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="dates" value="${esc(row.dates)}" /></td>
-                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="remark" value="${esc(row.remark)}" /></td>
-                        <td class="no-print"><button class="btn btn-red" data-del-row="maintScheduleRows" data-r="${rIdx}">刪</button></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="sec-heading">七、廠商合約/社區概況</div>
-              <div class="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>廠商</th>
-                      <th>合約期間</th>
-                      <th>合約金額</th>
-                      <th>備註</th>
-                      <th class="no-print" style="width: 60px;">刪除</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${cur.vendorOverviewRows.map((row, rIdx) => `
-                      <tr>
-                        <td><input type="text" data-tbl="vendorOverviewRows" data-r="${rIdx}" data-k="vendor" value="${esc(row.vendor)}" /></td>
-                        <td><input type="text" data-tbl="vendorOverviewRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
-                        <td><input type="text" data-tbl="vendorOverviewRows" data-r="${rIdx}" data-k="amount" value="${esc(row.amount)}" /></td>
-                        <td><input type="text" data-tbl="vendorOverviewRows" data-r="${rIdx}" data-k="remark" value="${esc(row.remark)}" /></td>
-                        <td class="no-print"><button class="btn btn-red" data-del-row="vendorOverviewRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
                   </tbody>
@@ -1890,7 +1880,7 @@
             </tbody>
           </table>
 
-          <div class="sec-heading">二、公設使用狀況</div>
+          <div class="sec-heading">二、公設使用狀況（統計期間：${esc(m.facilityPeriod || "—")}）</div>
           <table>
             <thead><tr><th>使用期間</th><th>健身房</th><th>媽媽教室(包場)</th><th>媽媽教室(扣點)+空調使用費</th><th>空中酒吧</th></tr></thead>
             <tbody>
@@ -1898,11 +1888,11 @@
             </tbody>
           </table>
 
-          <div class="sec-heading">三、信件／包裹收／領狀況</div>
+          <div class="sec-heading">三、信件／包裹收／領狀況（統計期間：${esc(m.mailPeriod || "—")}）</div>
           <table>
             <thead><tr><th>收/領期間</th><th>掛號(含雙掛)</th><th>包裹</th><th>寄物</th><th>現金</th><th>退貨</th></tr></thead>
             <tbody>
-              ${m.mailLogRows.map((r) => `<tr><td>${esc(r.state)}</td><td>${esc(r.reg)}</td><td>${esc(r.pkg)}</td><td>${esc(r.keep)}</td><td>${esc(r.cash)}</td><td>${esc(r.ret)}</td></tr>`).join("")}
+              ${m.mailLogRows.map((r) => `<tr><td>${esc(r.period)}</td><td>${esc(r.reg)}</td><td>${esc(r.pkg)}</td><td>${esc(r.keep)}</td><td>${esc(r.cash)}</td><td>${esc(r.ret)}</td></tr>`).join("")}
             </tbody>
           </table>
 
@@ -1914,12 +1904,20 @@
             </tbody>
           </table>
 
-          <div class="sec-heading">五、B1~B3 電動車電表度數</div>
+          <div class="sec-heading">五、電動車電表度數</div>
           <table>
             <thead><tr><th>樓層/電表號</th><th>各樓層充電樁數量</th><th>計費期間</th><th>度數</th><th>應繳金額</th></tr></thead>
             <tbody>
               ${m.evMeterRows.map((r) => `<tr><td>${esc(r.floorMeter)}</td><td>${esc(r.poles)}</td><td>${esc(r.period)}</td><td>${esc(r.kwh)}</td><td>${esc(r.amount)}</td></tr>`).join("")}
               <tr><td>B1F：${esc(m.evPolesNote.b1)}</td><td colspan="2">B2F：${esc(m.evPolesNote.b2)}</td><td colspan="2">B3F：${esc(m.evPolesNote.b3)}</td></tr>
+            </tbody>
+          </table>
+
+          <div class="sec-heading">六、合約廠商保養維護日期表（上個月資訊）</div>
+          <table>
+            <thead><tr><th>項次</th><th>專責廠商-保養設備</th><th>保養次數</th><th>日期</th><th>備註</th></tr></thead>
+            <tbody>
+              ${m.lastMonthMaintRows.map((r) => `<tr><td>${esc(r.no)}</td><td>${esc(r.vendor)}</td><td>${esc(r.freq)}</td><td>${esc(r.date)}</td><td>${esc(r.remark)}</td></tr>`).join("")}
             </tbody>
           </table>
 
@@ -1938,25 +1936,11 @@
             </tbody>
           </table>
 
-          <div class="sec-heading">工作報告、六、合約廠商保養維護日期表與七、廠商合約/社區概況</div>
+          <div class="sec-heading">工作報告</div>
           <table>
             <thead><tr><th>工作事項</th><th>執行過程暨辦理結果</th><th>完成狀況</th></tr></thead>
             <tbody>
               ${m.workReportRows.map((r) => `<tr><td>${esc(r.item)}</td><td>${esc(r.process)}</td><td>${esc(r.status)}</td></tr>`).join("")}
-            </tbody>
-          </table>
-
-          <table style="margin-top: 8px;">
-            <thead><tr><th>項次</th><th>專責廠商-保養設備</th><th>保養次數</th><th>日期</th><th>備註</th></tr></thead>
-            <tbody>
-              ${m.maintScheduleRows.map((r) => `<tr><td>${esc(r.no)}</td><td>${esc(r.vendor)}</td><td>${esc(r.freq)}</td><td>${esc(r.dates)}</td><td>${esc(r.remark)}</td></tr>`).join("")}
-            </tbody>
-          </table>
-
-          <table style="margin-top: 8px;">
-            <thead><tr><th>廠商</th><th>合約期間</th><th>合約金額</th><th>備註</th></tr></thead>
-            <tbody>
-              ${m.vendorOverviewRows.map((r) => `<tr><td>${esc(r.vendor)}</td><td>${esc(r.period)}</td><td>${esc(r.amount)}</td><td>${esc(r.remark)}</td></tr>`).join("")}
             </tbody>
           </table>
 
@@ -1990,12 +1974,11 @@
     }
 
     function newEmptyRow(tblName) {
-      if (tblName === "facilityUseRows") return { period: "", gym: "", classBook: "", classPoint: "", bar: "", note: "" };
-      if (tblName === "mailLogRows") return { state: "", reg: "", pkg: "", keep: "", cash: "", ret: "" };
-      if (tblName === "commonElecRows") return { cap: "", max: "", month: "", period: "", kwh: "" };
-      if (tblName === "evMeterRows") return { floorMeter: "", poles: "", period: "", kwh: "", amount: "" };
-      if (tblName === "maintScheduleRows") return { no: "", vendor: "", freq: "", dates: "", remark: "" };
-      if (tblName === "vendorOverviewRows") return { vendor: "", period: "", amount: "", remark: "" };
+      if (tblName === "facilityUseRows") return blankFacilityRow();
+      if (tblName === "mailLogRows") return blankMailRow();
+      if (tblName === "commonElecRows") return blankCommonElecRow();
+      if (tblName === "evMeterRows") return blankEvRow();
+      if (tblName === "lastMonthMaintRows") return blankLastMonthMaintRow();
       if (tblName === "financeRows") return { bank: "", kind: "", amount: "", remark: "" };
       if (tblName === "collectionRows") return { term: "", receivable: "", received: "", unpaidAmt: "", unpaidUnits: "", remark: "" };
       return { item: "", process: "", status: "" };
