@@ -6,18 +6,16 @@
   <title>大毅一嶼管理委員會｜例會專用系統</title>
   <style>
     :root {
-      --bg-page: #f4f7fb;
+      --bg-page: #f3f7f9;
       --bg-card: #ffffff;
-      --bg-soft: #f8fafd;
-      --bg-tint: #eef5ff;
-      --ink: #1e293b;
+      --bg-soft: #f7fafb;
+      --ink: #16232a;
       --ink-sub: #475569;
       --ink-muted: #64748b;
-      --line: #e6ecf5;
-      --line-strong: #d5dfec;
-      --accent: #3b82f6;
-      --accent-dark: #2563eb;
-      --accent-soft: #eff6ff;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
       --ok: #059669;
       --ok-bg: #ecfdf5;
       --ok-line: #a7f3d0;
@@ -31,8 +29,7 @@
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 9px;
-      --shadow-card: 0 6px 24px -4px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.025);
-      --shadow-hover: 0 10px 28px -6px rgba(37, 99, 235, 0.09);
+      --shadow-card: 0 6px 24px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
     * { box-sizing: border-box; }
@@ -40,16 +37,15 @@
     body {
       margin: 0;
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 12% 0%, #eef5ff 0%, #f4f7fb 42%, #f6f8fc 100%);
+      background: var(--bg-page);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
     .topbar {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
@@ -57,111 +53,257 @@
     }
 
     .topbar-inner {
-      max-width: 1400px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 14px 26px;
+      padding: 16px 28px;
+    }
+
+    .top-brand-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      margin-bottom: 14px;
     }
 
-    .brand-wrap {
+    .brand-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .brand-emblem {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #134e4a;
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
       flex-shrink: 0;
     }
 
     .site-title {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.32rem;
       font-weight: 700;
-      color: var(--ink);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      letter-spacing: 0.01em;
+      gap: 10px;
+      color: var(--ink);
     }
 
-    .site-tag {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      border: 1px solid #dbeafe;
+    .site-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #134e4a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
       padding: 2px 10px;
       border-radius: 999px;
     }
 
     .site-sub {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--ink-muted);
       margin-top: 2px;
     }
 
-    .nav-group {
+    .nav-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      background: var(--bg-soft);
-      padding: 5px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .tab-btn {
-      border: 1px solid transparent;
-      background: transparent;
+      border: 1px solid var(--line);
+      background: #ffffff;
       color: var(--ink-sub);
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: var(--radius-sm);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
 
     .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.8);
+      background: var(--bg-soft);
       color: var(--ink);
     }
 
     .tab-btn.active {
+      background: #134e4a;
+      border-color: #134e4a;
+      color: #ffffff;
+    }
+
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .util-btn {
+      border: 1px solid var(--line);
       background: #ffffff;
-      border-color: #dbeafe;
-      color: var(--accent-dark);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+      color: var(--ink-sub);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .util-btn:hover { background: var(--bg-soft); color: var(--ink); }
+
+    .util-btn.reset {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
     }
 
     .wrap {
-      max-width: 1400px;
-      margin: 24px auto;
-      padding: 0 26px 56px;
+      max-width: 1440px;
+      margin: 22px auto;
+      padding: 0 28px 56px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .kpi-main-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 10px 0 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-num {
+      font-size: 1.52rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .kpi-num.teal { color: #0f766e; }
+
+    .kpi-side {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.2;
+    }
+
+    .kpi-side.warn { color: #d97706; }
+    .kpi-side.teal { color: #0f766e; }
+
+    .kpi-desc {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .chart-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .chart-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .chart-tag.amber {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .chart-tag.mint {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .chart-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 22px 26px;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .card-head {
@@ -170,7 +312,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .card-title {
@@ -180,104 +322,39 @@
       color: var(--ink);
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 15px;
-      margin-bottom: 20px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .stat-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3.5px;
-      background: linear-gradient(90deg, #60a5fa, #38bdf8);
-    }
-
-    .stat-card.accent-teal::before {
-      background: linear-gradient(90deg, #14b8a6, #34d399);
-    }
-
-    .stat-card.accent-amber::before {
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .stat-num {
-      font-size: 1.32rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 6px 0 4px;
-      letter-spacing: -0.01em;
-    }
-
-    .stat-note {
-      font-size: 0.8rem;
-      color: var(--ink-sub);
-    }
-
     .meeting-grid {
       display: grid;
       grid-template-columns: 285px minmax(0, 1fr);
-      gap: 20px;
+      gap: 18px;
       align-items: start;
-      transition: grid-template-columns 0.2s ease;
     }
 
     .meeting-grid.is-collapsed {
-      grid-template-columns: 68px minmax(0, 1fr);
+      grid-template-columns: 66px minmax(0, 1fr);
     }
 
     .sidebar {
       background: var(--bg-card);
       border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 16px;
+      border-radius: var(--radius-lg);
+      padding: 14px;
       box-shadow: var(--shadow-card);
       position: sticky;
-      top: 82px;
+      top: 126px;
     }
 
-    .meeting-grid.is-collapsed .sidebar {
-      padding: 14px 8px;
-    }
+    .meeting-grid.is-collapsed .sidebar { padding: 12px 8px; }
 
     .sidebar-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .meeting-grid.is-collapsed .sidebar-label,
-    .meeting-grid.is-collapsed .session-stack {
-      display: none;
-    }
+    .meeting-grid.is-collapsed .session-stack { display: none; }
 
     .meeting-grid.is-collapsed .sidebar-bar {
       justify-content: center;
@@ -288,9 +365,8 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 72vh;
+      max-height: 70vh;
       overflow-y: auto;
-      padding-right: 2px;
     }
 
     .session-btn {
@@ -299,22 +375,14 @@
       border: 1px solid var(--line);
       background: var(--bg-soft);
       border-radius: var(--radius-md);
-      padding: 11px 13px;
+      padding: 10px 12px;
       cursor: pointer;
       color: var(--ink);
-      transition: all 0.15s ease;
-    }
-
-    .session-btn:hover {
-      background: #ffffff;
-      border-color: #bfdbfe;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.06);
     }
 
     .session-btn.active {
-      background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 100%);
-      border-color: #93c5fd;
-      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.09);
+      background: var(--accent-soft);
+      border-color: #5eead4;
     }
 
     .session-top {
@@ -335,74 +403,31 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.73rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .badge-draft {
-      background: var(--warn-bg);
-      color: var(--warn);
-      border: 1px solid var(--warn-line);
-    }
-
-    .badge-official {
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid var(--ok-line);
-    }
+    .badge-draft { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
+    .badge-official { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
 
     .btn {
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--line);
       background: #ffffff;
       color: var(--ink);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius-sm);
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .btn:hover {
-      background: var(--bg-soft);
-      border-color: #cbd5e1;
-    }
-
-    .btn-blue {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.22);
-    }
-
-    .btn-blue:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-    }
-
-    .btn-green {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
-    }
-
-    .btn-green:hover {
-      background: #047857;
-    }
-
-    .btn-red {
-      background: var(--err-bg);
-      border-color: var(--err-line);
-      color: var(--err);
-    }
-
-    .btn-red:hover {
-      background: #fee2e2;
-    }
+    .btn:hover { background: var(--bg-soft); }
+    .btn-teal { background: #134e4a; border-color: #134e4a; color: #ffffff; }
+    .btn-green { background: var(--ok); border-color: var(--ok); color: #ffffff; }
+    .btn-red { background: var(--err-bg); border-color: var(--err-line); color: var(--err); }
 
     .meta-table, .data-table {
       width: 100%;
@@ -418,34 +443,26 @@
     .data-table th, .data-table td {
       border-bottom: 1px solid var(--line);
       border-right: 1px solid var(--line);
-      padding: 12px 15px;
+      padding: 11px 14px;
       text-align: left;
       vertical-align: top;
     }
 
     .meta-table tr:last-child th, .meta-table tr:last-child td,
-    .data-table tbody tr:last-child td {
-      border-bottom: none;
-    }
+    .data-table tbody tr:last-child td { border-bottom: none; }
 
     .meta-table th:last-child, .meta-table td:last-child,
-    .data-table th:last-child, .data-table td:last-child {
-      border-right: none;
-    }
+    .data-table th:last-child, .data-table td:last-child { border-right: none; }
 
     .meta-table th, .data-table th {
-      background: #f6f9fe;
+      background: var(--bg-soft);
       font-weight: 700;
       color: #334155;
     }
 
-    .data-table tbody tr:hover td {
-      background: #fafcff;
-    }
-
     .mini-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 8px;
     }
 
@@ -456,24 +473,10 @@
       padding: 8px 10px;
     }
 
-    .mini-label {
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      margin-bottom: 2px;
-    }
+    .mini-label { font-size: 0.74rem; color: var(--ink-muted); }
+    .mini-val { font-size: 0.9rem; font-weight: 700; color: var(--ink); }
 
-    .mini-val {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .item-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
+    .item-lines { display: flex; flex-direction: column; gap: 6px; }
     .item-line {
       background: var(--bg-soft);
       border: 1px solid var(--line);
@@ -486,10 +489,10 @@
 
     .agenda-box {
       border: 1px solid var(--line);
-      background: #fbfdff;
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      margin-bottom: 14px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      margin-bottom: 12px;
     }
 
     .agenda-top {
@@ -499,55 +502,40 @@
       gap: 8px;
       margin-bottom: 8px;
       font-weight: 700;
-      color: var(--ink);
     }
 
     .compare-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 12px 0;
+      gap: 12px;
+      margin: 10px 0;
     }
 
     .compare-col {
       background: #ffffff;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
     }
 
     .compare-col.is-after {
-      border-color: #bfdbfe;
-      background: #f8fbff;
+      border-color: #99f6e4;
+      background: #f8fffd;
     }
 
     .compare-head {
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--ink-sub);
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .compare-col.is-after .compare-head {
       color: var(--accent-dark);
-      border-bottom-color: #dbeafe;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
     }
 
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.38);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.42);
       display: none;
       align-items: center;
       justify-content: center;
@@ -558,66 +546,47 @@
     .modal-bg.open { display: flex; }
 
     .modal-panel {
-      background: var(--bg-card);
+      background: #ffffff;
       border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-lg);
       max-width: 780px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+      padding: 22px;
     }
 
-    .modal-foot {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
     input[type="text"], textarea {
       width: 100%;
       font-family: inherit;
       font-size: 0.88rem;
-      border: 1px solid var(--line-strong);
+      border: 1px solid #cbd5e1;
       border-radius: var(--radius-sm);
-      padding: 8px 11px;
-      color: var(--ink);
-      background: #ffffff;
-    }
-
-    input[type="text"]:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+      padding: 8px 10px;
     }
 
     textarea { min-height: 76px; resize: vertical; }
 
     .pdf-paper {
       background: #ffffff;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-md);
-      padding: 26px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 24px;
     }
 
     .pdf-title-box {
       text-align: center;
-      border-bottom: 2px solid #1e293b;
+      border-bottom: 2px solid #0f172a;
       padding-bottom: 12px;
       margin-bottom: 16px;
     }
 
-    .chair-sign-wrap {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 26px;
-    }
-
+    .chair-sign-wrap { display: flex; justify-content: flex-end; margin-top: 24px; }
     .chair-sign-line {
       width: 240px;
-      border-top: 1.5px solid #1e293b;
+      border-top: 1.5px solid #0f172a;
       padding-top: 8px;
       text-align: center;
       font-weight: 700;
@@ -625,14 +594,13 @@
 
     .toast-box {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
-      background: #1e293b;
+      right: 20px;
+      bottom: 20px;
+      background: #134e4a;
       color: #ffffff;
-      padding: 10px 18px;
-      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
       font-size: 0.86rem;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
       opacity: 0;
       pointer-events: none;
       transform: translateY(8px);
@@ -642,7 +610,13 @@
 
     .toast-box.show { opacity: 1; transform: translateY(0); }
 
+    @media (max-width: 1220px) {
+      .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .charts-row { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 900px) {
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .meeting-grid, .meeting-grid.is-collapsed { grid-template-columns: 1fr; }
       .compare-grid { grid-template-columns: 1fr; }
       .sidebar { position: static; }
@@ -659,23 +633,33 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-wrap">
-        <div class="brand-emblem">一嶼</div>
-        <div>
-          <h1 class="site-title">
-            大毅一嶼管理委員會｜例會專用系統
-            <span class="site-tag">87 戶純住宅</span>
-          </h1>
-          <div class="site-sub">台中市北屯區豐樂北二路77號｜第一屆管理委員會（115/03～115/12 例會紀錄與會前草案）</div>
+      <div class="top-brand-row">
+        <div class="brand-left">
+          <div class="brand-logo">一嶼</div>
+          <div>
+            <h1 class="site-title">
+              大毅一嶼管理委員會｜例會專用系統
+              <span class="site-pill">ONE ISLAND・87戶純住宅</span>
+            </h1>
+            <div class="site-sub">台中市北屯區豐樂北二路77號｜第一屆管委會（115/03～115/12 例會＆二屆區權會籌備）</div>
+          </div>
         </div>
       </div>
-      <nav class="nav-group" id="top-nav">
+
+      <nav class="nav-bar" id="top-nav">
         <button class="tab-btn active" data-tab="dashboard">總覽儀表板</button>
         <button class="tab-btn" data-tab="meetings">歷次例會紀錄 (03~12月)</button>
         <button class="tab-btn" data-tab="contracts">廠商合約＆保固預警</button>
         <button class="tab-btn" data-tab="repairs">公設異常修繕看板</button>
         <button class="tab-btn" data-tab="rules">二屆區權會＆管理辦法</button>
       </nav>
+
+      <div class="utility-bar no-print">
+        <button class="util-btn" id="btn-export-json">備份 JSON</button>
+        <button class="util-btn" id="btn-import-json">匯入</button>
+        <button class="util-btn reset" id="btn-reset-data">重設原始資料</button>
+        <input type="file" id="json-file-input" accept=".json" style="display: none;" />
+      </div>
     </div>
   </header>
 
@@ -738,7 +722,7 @@
       <div class="card-head no-print">
         <h3 class="card-title">正式會議紀錄預覽與下載 PDF</h3>
         <div style="display: flex; gap: 8px;">
-          <button class="btn btn-blue" id="pdf-print">下載 PDF 版</button>
+          <button class="btn btn-teal" id="pdf-print">下載 PDF 版</button>
           <button class="btn" id="pdf-close">關閉</button>
         </div>
       </div>
@@ -749,7 +733,7 @@
   <div class="toast-box" id="toast-box"></div>
 
   <script>
-    const DATA_KEY = "dayi_yiyu_clean_v2";
+    const DATA_KEY = "dayi_yiyu_panel_v3";
     const COLLAPSE_KEY = "dayi_yiyu_sidebar_v1";
 
     function cloneDefault(obj) {
@@ -1443,48 +1427,182 @@
       return `<div class="item-lines">${arr.map((t) => `<div class="item-line">${esc(t)}</div>`).join("")}</div>`;
     }
 
-    function viewDashboard() {
-      const openCnt = db.repairs.filter((x) => x.status === "open").length;
-      const closedCnt = db.repairs.filter((x) => x.status === "closed").length;
+    function renderSvgChart(type) {
+      if (type === "occ") {
+        const labels = ["3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+        const vals = [20.7, 29.89, 29.89, 41.38, 42.53, 43.68, 47.13, 47.13, 47.13, 47.13];
+        const pts = vals.map((v, i) => {
+          const x = 36 + i * 33;
+          const y = 148 - ((v - 15) / 40) * 110;
+          return [x, y, v];
+        });
+        const poly = pts.map((p) => `${p[0]},${p[1]}`).join(" ");
+        return `
+          <svg viewBox="0 0 380 175" width="100%" height="175" role="img" aria-label="社區入住率演變圖">
+            <line x1="32" y1="148" x2="366" y2="148" stroke="#e2e8f0" stroke-width="1" />
+            <line x1="32" y1="93" x2="366" y2="93" stroke="#f1f5f9" stroke-width="1" />
+            <line x1="32" y1="38" x2="366" y2="38" stroke="#f1f5f9" stroke-width="1" />
+            <polyline fill="none" stroke="#0d9488" stroke-width="2.5" points="${poly}" />
+            ${pts.map((p, idx) => `
+              <circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#0d9488" />
+              <text x="${p[0]}" y="165" text-anchor="middle" font-size="10" fill="#64748b">${labels[idx]}</text>
+            `).join("")}
+          </svg>
+        `;
+      }
 
+      if (type === "elec") {
+        const months = ["114/11", "12", "115/01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
+        const kwh = [17640, 15760, 13120, 13520, 15200, 13440, 14720, 15600, 15520, 15840, 12800, 11760, 13760, 10960];
+        const maxVal = 20000;
+        return `
+          <svg viewBox="0 0 380 175" width="100%" height="175" role="img" aria-label="大公用電度數走勢圖">
+            <line x1="32" y1="148" x2="368" y2="148" stroke="#e2e8f0" stroke-width="1" />
+            ${kwh.map((v, i) => {
+              const barW = 14;
+              const x = 36 + i * 23.5;
+              const h = Math.max(8, (v / maxVal) * 112);
+              const y = 148 - h;
+              const color = i >= 10 ? "#0d9488" : "#3b82f6";
+              return `
+                <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${color}" opacity="0.88" />
+                <text x="${x + barW / 2}" y="165" text-anchor="middle" font-size="9" fill="#64748b">${months[i]}</text>
+              `;
+            }).join("")}
+          </svg>
+        `;
+      }
+
+      const labels = ["6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+      const usableWan = [239.0, 219.3, 198.1, 226.3, 238.2, 274.2, 254.3];
+      const maxWan = 320;
+      const pts = usableWan.map((v, i) => {
+        const x = 44 + i * 48;
+        const y = 146 - (v / maxWan) * 108;
+        return [x, y, v];
+      });
+      const poly = pts.map((p) => `${p[0]},${p[1]}`).join(" ");
       return `
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">社區入住現況（至 115/12/20）</div>
-            <div class="stat-num">47.13%（41 / 87 戶）</div>
-            <div class="stat-note">承租 2 戶｜裝潢中 8 戶｜未售 9 戶</div>
+        <svg viewBox="0 0 380 175" width="100%" height="175" role="img" aria-label="社區總資金與可活用金額圖">
+          <line x1="36" y1="146" x2="362" y2="146" stroke="#e2e8f0" stroke-width="1" />
+          <line x1="36" y1="92" x2="362" y2="92" stroke="#f1f5f9" stroke-width="1" />
+          <line x1="36" y1="38" x2="362" y2="38" stroke="#f1f5f9" stroke-width="1" />
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="${poly}" />
+          ${pts.map((p, idx) => `
+            <circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#2563eb" />
+            <text x="${p[0]}" y="${p[1] - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${p[2]}</text>
+            <text x="${p[0]}" y="165" text-anchor="middle" font-size="10" fill="#64748b">${labels[idx]}</text>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    function viewDashboard() {
+      return `
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>社區總戶數／入住率</span>
+              <span>🏠</span>
+            </div>
+            <div class="kpi-main-line">
+              <span class="kpi-num">47.13%</span>
+              <span class="kpi-side">41<br />/<br />87戶</span>
+            </div>
+            <div class="kpi-desc">承租 2 戶・裝潢中 8 戶・未售 9 戶</div>
           </div>
-          <div class="stat-card accent-teal">
-            <div class="stat-label">社區資金總計（115/12/20）</div>
-            <div class="stat-num">$9,100,654</div>
-            <div class="stat-note">活儲/專戶 $3,090,654｜定存 $6,000,000｜零用金 $10,000</div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>社區資金總計 (12/20)</span>
+              <span>🗓️</span>
+            </div>
+            <div class="kpi-main-line">
+              <span class="kpi-num">$9,100,654</span>
+            </div>
+            <div class="kpi-desc">活儲 $3,090,654・定存 $6,000,000・零用金 $10,000</div>
           </div>
-          <div class="stat-card accent-teal">
-            <div class="stat-label">可活用金額 / 公共基金</div>
-            <div class="stat-num">$2,543,008</div>
-            <div class="stat-note">公共基金 $6,557,646（不可動用）</div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>不可動用公共基金</span>
+              <span>🔒</span>
+            </div>
+            <div class="kpi-main-line">
+              <span class="kpi-num">$6,557,646</span>
+            </div>
+            <div class="kpi-desc">永豐定存 300萬・郵局定存 300萬・合庫活儲 55.76萬</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">10～12 月管理費收繳（115/12/20）</div>
-            <div class="stat-num">$1,412,451 / $1,516,251</div>
-            <div class="stat-note">未繳 $103,800（6 戶：A03、A22、B02、B22、C07、D14）</div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>可活用營運資金</span>
+              <span>💵</span>
+            </div>
+            <div class="kpi-main-line">
+              <span class="kpi-num teal">$2,543,008</span>
+            </div>
+            <div class="kpi-desc">含 7～11 月已入帳管理費（較 9 月增加 27.9萬）</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">115/12 大公用電（10/27~11/24）</div>
-            <div class="stat-num">10,960 度</div>
-            <div class="stat-note">契約容量 75 kW｜經常最高需量 48 kW</div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>10～12月管理費收繳率</span>
+              <span>🧾</span>
+            </div>
+            <div class="kpi-main-line">
+              <span class="kpi-num">93.15%</span>
+              <span class="kpi-side warn">剩 6<br />戶未<br />繳</span>
+            </div>
+            <div class="kpi-desc">已收 $1,412,451 / 應收 $1,516,251（未繳 $103,800）</div>
           </div>
-          <div class="stat-card accent-amber">
-            <div class="stat-label">修繕追蹤 / 12月例會狀態</div>
-            <div class="stat-num">追蹤 ${openCnt} 項 / 結案 ${closedCnt} 項</div>
-            <div class="stat-note">115/12/22 19:30 會前草案（尚未成會）</div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>115/12 大公用電度數</span>
+              <span>⚡</span>
+            </div>
+            <div class="kpi-main-line">
+              <span class="kpi-num">10,960</span>
+              <span class="kpi-side teal">度<br />(75kW)</span>
+            </div>
+            <div class="kpi-desc">最高需量 48kW，創 114/11 統計以來新低</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h2 class="chart-title">社區入住率演變（115/03 ～ 115/12）</h2>
+              <span class="chart-tag">總戶數<br />87戶</span>
+            </div>
+            <div class="chart-sub">從 3 月 18 戶（20.7%）穩步成長至 41 戶（47.13%）</div>
+            ${renderSvgChart("occ")}
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h2 class="chart-title">大公用電度數走勢（114/11 ～ 115/12）</h2>
+              <span class="chart-tag amber">75<br />kW</span>
+            </div>
+            <div class="chart-sub">115/09 起契約容量由 85kW 調降至 75kW 節省基本電費</div>
+            ${renderSvgChart("elec")}
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h2 class="chart-title">社區總資金與可活用金額（115/06 ～ 12）</h2>
+              <span class="chart-tag mint">單位：<br />萬元</span>
+            </div>
+            <div class="chart-sub">扣除不可動用公共基金 $6,557,646 後之可活用水位</div>
+            ${renderSvgChart("fund")}
           </div>
         </div>
 
         <div class="card">
           <div class="card-head">
             <h2 class="card-title">115 年 03 月～12 月歷次例會重點一覽</h2>
-            <button class="btn btn-blue" id="go-meetings-btn">前往例會紀錄與定稿</button>
+            <button class="btn btn-teal" id="go-meetings-btn">前往例會紀錄與定稿</button>
           </div>
           <div class="table-scroll">
             <table class="data-table">
@@ -1565,7 +1683,7 @@
                   ${cur.status !== "official"
                     ? `<button class="btn btn-green" id="to-official-btn">會議完成・轉為正式會議紀錄</button>`
                     : `<button class="btn" id="to-draft-btn">轉回會前草案</button>`}
-                  <button class="btn btn-blue" id="export-pdf-btn">下載 PDF 版</button>
+                  <button class="btn btn-teal" id="export-pdf-btn">下載 PDF 版</button>
                   <button class="btn btn-red" id="del-meeting-btn">刪除場次</button>
                 </div>
               </div>
@@ -1697,9 +1815,9 @@
         <div class="card">
           <div class="card-head">
             <h2 class="card-title">廠商合約＆保固預警（共 ${db.contracts.length} 項）</h2>
-            <div class="filter-bar" style="margin: 0;">
-              <button class="btn ${db.cFilter === "ALL" ? "btn-blue" : ""}" data-cf="ALL">全部 (${db.contracts.length})</button>
-              <button class="btn ${db.cFilter === "warning" ? "btn-blue" : ""}" data-cf="warning">保固／續約預警 (${warns.length})</button>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn ${db.cFilter === "ALL" ? "btn-teal" : ""}" data-cf="ALL">全部 (${db.contracts.length})</button>
+              <button class="btn ${db.cFilter === "warning" ? "btn-teal" : ""}" data-cf="warning">保固／續約預警 (${warns.length})</button>
             </div>
           </div>
 
@@ -1747,10 +1865,10 @@
         <div class="card">
           <div class="card-head">
             <h2 class="card-title">公設異常修繕看板</h2>
-            <div class="filter-bar" style="margin: 0;">
-              <button class="btn ${db.rFilter === "ALL" ? "btn-blue" : ""}" data-rf="ALL">全部 (${db.repairs.length})</button>
-              <button class="btn ${db.rFilter === "open" ? "btn-blue" : ""}" data-rf="open">追蹤中 (${openList.length})</button>
-              <button class="btn ${db.rFilter === "closed" ? "btn-blue" : ""}" data-rf="closed">已完成／結案 (${closedList.length})</button>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn ${db.rFilter === "ALL" ? "btn-teal" : ""}" data-rf="ALL">全部 (${db.repairs.length})</button>
+              <button class="btn ${db.rFilter === "open" ? "btn-teal" : ""}" data-rf="open">追蹤中 (${openList.length})</button>
+              <button class="btn ${db.rFilter === "closed" ? "btn-teal" : ""}" data-rf="closed">已完成／結案 (${closedList.length})</button>
             </div>
           </div>
 
@@ -1975,6 +2093,51 @@
       window.print();
     });
 
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dayi-yiyu-meeting-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("已匯出 JSON 備份");
+    });
+
+    const fileInput = document.getElementById("json-file-input");
+    document.getElementById("btn-import-json").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          db = normalizeDb(JSON.parse(String(reader.result || "{}")));
+          saveDb();
+          renderApp();
+          toast("已匯入 JSON 資料");
+        } catch (_) {
+          toast("JSON 格式無效");
+        }
+      };
+      reader.readAsText(file);
+      fileInput.value = "";
+    });
+
+    document.getElementById("btn-reset-data").addEventListener("click", () => {
+      askDelete(
+        "確認重設原始資料",
+        "這會將目前瀏覽器中的修改還原為系統預設原始資料，是否確定？",
+        "重設為 115/03～115/12 預設原始資料",
+        () => {
+          localStorage.removeItem(DATA_KEY);
+          db = cloneDefault(DEFAULT_DATA);
+          renderApp();
+          toast("已重設原始資料");
+        }
+      );
+    });
+
     function toggleList() {
       const grid = document.getElementById("meeting-grid");
       const btn = document.getElementById("toggle-list-btn");
@@ -2125,7 +2288,7 @@
           <div class="card">
             <h2 class="card-title" style="margin-bottom: 8px;">畫面載入發生異常</h2>
             <p style="margin: 0 0 12px; color: var(--ink-sub);">${esc(err && err.message ? err.message : "資料格式異常")}</p>
-            <button class="btn btn-blue" id="reset-safe-btn">還原為預設完整資料</button>
+            <button class="btn btn-teal" id="reset-safe-btn">還原為預設完整資料</button>
           </div>
         `;
         const resetBtn = document.getElementById("reset-safe-btn");
