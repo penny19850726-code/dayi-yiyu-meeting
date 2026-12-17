@@ -12,7 +12,8 @@
       --ink: #1e293b;
       --ink-sub: #475569;
       --ink-muted: #64748b;
-      --line: #e2e8f0;
+      --line: #cbd5e1;
+      --line-light: #e2e8f0;
       --teal: #134e4a;
       --teal-hover: #0f3f3c;
       --teal-soft: #f0fdfa;
@@ -38,21 +39,21 @@
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       background: var(--bg-page);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     .topbar {
       background: var(--bg-card);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-light);
       position: sticky;
       top: 0;
       z-index: 30;
     }
 
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1460px;
       margin: 0 auto;
-      padding: 14px 24px 12px;
+      padding: 12px 24px;
     }
 
     .brand-row {
@@ -61,7 +62,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brand-left { display: flex; align-items: center; gap: 12px; }
@@ -82,7 +83,7 @@
 
     .site-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       display: flex;
       flex-wrap: wrap;
@@ -91,16 +92,16 @@
     }
 
     .site-tag {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--teal);
       background: #f1f5f9;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--line);
       padding: 2px 10px;
       border-radius: 999px;
     }
 
-    .site-sub { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+    .site-sub { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
 
     .sub-bar {
       display: flex;
@@ -113,12 +114,12 @@
     .nav-group { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .tab-btn {
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       background: #ffffff;
       color: var(--ink-sub);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius-sm);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -129,7 +130,7 @@
     .util-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .util-btn {
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       background: #ffffff;
       color: var(--ink-sub);
       padding: 5px 11px;
@@ -142,7 +143,7 @@
     .util-btn:hover { background: var(--bg-soft); color: var(--ink); }
     .util-btn.danger { background: var(--err-bg); border-color: var(--err-line); color: var(--err); }
 
-    .wrap { max-width: 1440px; margin: 20px auto; padding: 0 24px 52px; }
+    .wrap { max-width: 1460px; margin: 18px auto; padding: 0 24px 52px; }
 
     .kpi-grid {
       display: grid;
@@ -153,7 +154,7 @@
 
     .kpi-box {
       background: var(--bg-card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       border-radius: var(--radius-lg);
       padding: 15px 16px;
       box-shadow: var(--shadow);
@@ -193,7 +194,7 @@
 
     .chart-box {
       background: var(--bg-card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       border-radius: var(--radius-lg);
       padding: 16px 18px;
       box-shadow: var(--shadow);
@@ -219,7 +220,7 @@
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       border-radius: var(--radius-lg);
       padding: 18px 22px;
       box-shadow: var(--shadow);
@@ -237,10 +238,11 @@
 
     .card-title { margin: 0; font-size: 1.04rem; font-weight: 700; }
     .card-sub { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+    .sec-heading { font-size: 0.98rem; font-weight: 700; margin: 14px 0 6px; color: var(--ink); }
 
     .meeting-grid {
       display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
+      grid-template-columns: 265px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
@@ -249,12 +251,12 @@
 
     .sidebar {
       background: var(--bg-card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       border-radius: var(--radius-lg);
       padding: 14px;
       box-shadow: var(--shadow);
       position: sticky;
-      top: 118px;
+      top: 112px;
     }
 
     .meeting-grid.is-collapsed .sidebar { padding: 12px 8px; }
@@ -283,7 +285,7 @@
     .session-btn {
       width: 100%;
       text-align: left;
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       background: var(--bg-soft);
       border-radius: var(--radius-md);
       padding: 10px 12px;
@@ -318,10 +320,10 @@
     .badge-official { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
 
     .btn {
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       background: #ffffff;
       color: var(--ink);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: var(--radius-sm);
       font-size: 0.84rem;
       font-weight: 600;
@@ -336,62 +338,61 @@
 
     select, input[type="text"], textarea {
       font-family: inherit;
-      font-size: 0.86rem;
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius-sm);
-      padding: 6px 9px;
-      background: #ffffff;
-      color: var(--ink);
-    }
-
-    input[type="text"], textarea { width: 100%; }
-    textarea { min-height: 76px; resize: vertical; }
-
-    .cell-input {
-      width: 100%;
-      min-width: 84px;
-      background: #ffffff;
-      border: 1px solid #dbe3ec;
+      font-size: 0.85rem;
+      border: 1px solid var(--line);
       border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 0.84rem;
+      padding: 6px 8px;
+      background: #ffffff;
       color: var(--ink);
+      width: 100%;
     }
 
-    .cell-input:focus, input[type="text"]:focus, textarea:focus {
+    textarea { min-height: 72px; resize: vertical; }
+
+    .inline-input {
+      width: auto;
+      display: inline-block;
+      min-width: 66px;
+      padding: 3px 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--teal);
       box-shadow: 0 0 0 2px rgba(19, 78, 74, 0.12);
     }
 
-    .table-scroll { overflow-x: auto; }
+    .table-scroll { overflow-x: auto; margin-bottom: 10px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
 
     th, td {
-      border-bottom: 1px solid var(--line);
-      padding: 8px 10px;
+      border: 1px solid var(--line);
+      padding: 7px 9px;
       text-align: left;
       vertical-align: middle;
     }
 
-    th { background: var(--bg-soft); font-weight: 700; color: var(--ink-sub); white-space: nowrap; }
-    .bordered-table th, .bordered-table td { border: 1px solid var(--line); }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-      gap: 8px;
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
-    .mini-box {
-      background: var(--bg-soft);
+    .speech-box {
       border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      background: #ffffff;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      margin: 8px 0 12px;
     }
-
-    .mini-label { font-size: 0.74rem; color: var(--ink-muted); margin-bottom: 4px; }
 
     .agenda-box {
       border: 1px solid var(--line);
@@ -419,12 +420,12 @@
 
     .compare-col {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
     }
 
-    .compare-col.is-after { border-color: #99f6e4; background: #f8fffd; }
+    .compare-col.is-after { border-color: #5eead4; background: #f8fffd; }
 
     .compare-head {
       font-size: 0.8rem;
@@ -432,7 +433,7 @@
       color: var(--teal);
       margin-bottom: 6px;
       padding-bottom: 4px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-light);
     }
 
     .modal-bg {
@@ -450,9 +451,9 @@
 
     .modal-panel {
       background: #ffffff;
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-light);
       border-radius: var(--radius-lg);
-      max-width: 860px;
+      max-width: 900px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -463,16 +464,16 @@
 
     .pdf-paper {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--line);
       border-radius: var(--radius-sm);
-      padding: 24px;
+      padding: 22px;
     }
 
     .pdf-title-box {
       text-align: center;
       border-bottom: 2px solid #0f172a;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .chair-sign-wrap { display: flex; justify-content: flex-end; margin-top: 24px; }
@@ -575,7 +576,7 @@
     <div class="modal-panel">
       <h3 class="card-title" style="margin-bottom: 8px;">草稿轉正式會議紀錄</h3>
       <p style="margin: 0 0 12px; color: var(--ink-sub); font-size: 0.88rem;">確認或補充本次會議出席與決議內容後，將正式轉為「正式會議紀錄」。</p>
-      <table class="bordered-table" style="margin-bottom: 12px;">
+      <table style="margin-bottom: 12px;">
         <tbody>
           <tr>
             <th>應出席委員</th>
@@ -647,7 +648,7 @@
   </div>
 
   <div class="modal-bg" id="pdf-modal" aria-hidden="true">
-    <div class="modal-panel" style="max-width: 880px;">
+    <div class="modal-panel" style="max-width: 920px;">
       <div class="card-head no-print">
         <h3 class="card-title">預覽會議紀錄 PDF 檔</h3>
         <div style="display: flex; gap: 8px;">
@@ -662,204 +663,176 @@
   <div class="toast-box" id="toast-box"></div>
 
   <script>
-    const DATA_KEY = "dayi_yiyu_cards_table_v5";
+    const DATA_KEY = "dayi_yiyu_sheet_table_v6";
     const COLLAPSE_KEY = "dayi_yiyu_sidebar_v1";
 
     function cloneDefault(obj) {
       return JSON.parse(JSON.stringify(obj));
     }
 
-    const MONTHLY_FINANCE = [
-      { period: "115/06（至6/20）", account: "合庫活儲 $374,580 + 永豐活儲 $8,563,381 + 零用金 $10,000", balance: "$8,947,961", note: "6/15代管匯入、6/22公共基金入帳" },
-      { period: "115/07（至7/20）", account: "帳戶合計 $5,720,037 + 定存 $3,000,000 + 零用金 $30,000", balance: "$8,750,037", note: "前期 $8,947,961" },
-      { period: "115/08（至8/19）", account: "帳戶合計 $2,528,641 + 定存 $6,000,000 + 零用金 $10,000", balance: "$8,538,641", note: "前期 $8,750,037" },
-      { period: "115/09（至9/21）", account: "帳戶合計 $2,810,987 + 定存 $6,000,000 + 零用金 $10,000", balance: "$8,820,987", note: "公共基金 $6,557,646｜可活用 $2,263,341" },
-      { period: "115/10（至10/16）", account: "帳戶合計 $2,929,378 + 定存 $6,000,000 + 零用金 $10,000", balance: "$8,939,378", note: "公共基金 $6,557,646｜可活用 $2,381,732" },
-      { period: "115/11（至11/14）", account: "帳戶合計 $3,282,928 + 定存 $6,000,000 + 零用金 $10,000", balance: "$9,292,928", note: "公共基金 $6,557,646｜可活用 $2,741,652" },
-      { period: "115/12（至12/20）", account: "合庫活儲 $1,983,422 + 永豐管理費 $861,176 + 永豐電動車 $13,339 + 郵政裝潢 $232,717（活儲合計 $3,090,654）＋定存 $6,000,000＋零用金 $10,000", balance: "$9,100,654", note: "公共基金 $6,557,646（不可動用）｜可活用 $2,543,008" }
+    const DEFAULT_FACILITY_USE = [
+      { period: "4/1~5/19", gym: "139 次", classBook: "1 次 / $900", classPoint: "0 次 / $0", bar: "0 次 / $0", note: "5月例會統計" },
+      { period: "5/20~6/20", gym: "85 次", classBook: "1 次 / $600", classPoint: "0 次 / $0", bar: "0 次 / $0", note: "6月例會統計" },
+      { period: "6/21~7/20", gym: "115 次", classBook: "4 次 / $3,300", classPoint: "0 次 / $0", bar: "0 次 / $0", note: "7月例會統計" },
+      { period: "7/21~8/19", gym: "165 次", classBook: "0 次 / $0", classPoint: "5 次", bar: "0 次 / $0", note: "8月例會統計" },
+      { period: "8/20~9/21", gym: "189 次", classBook: "5 次", classPoint: "4 次", bar: "1 次", note: "9月例會統計" },
+      { period: "9/22~10/16", gym: "121 次", classBook: "3 次 / $2,100", classPoint: "1 次+空調 / $360", bar: "0 次 / $0", note: "10月例會統計" },
+      { period: "10/17~11/14", gym: "82 次", classBook: "0 次 / $0", classPoint: "2 次+空調 / $0", bar: "2 次 / $750", note: "11月＆12月資料表載" }
     ];
 
-    const MONTHLY_COLLECTION = [
-      { term: "115/07～09月（8/19止）", receivable: "$1,513,200", received: "$798,120", unpaidAmt: "$715,080", unpaidUnits: "41戶", note: "首季收取管理費" },
-      { term: "115/07～09月（9/21止）", receivable: "$1,513,200", received: "$1,477,680", unpaidAmt: "$35,520", unpaidUnits: "2戶（B10、C20）", note: "催繳進行中" },
-      { term: "115/07～09月（10/16止）", receivable: "$1,513,200", received: "$1,495,440", unpaidAmt: "$17,760", unpaidUnits: "1戶（B10）", note: "依規約第32條辦理支付命令" },
-      { term: "115/10～12月（10/16止）", receivable: "$1,530,657", received: "$469,631", unpaidAmt: "$1,061,026", unpaidUnits: "61戶", note: "10月例會統計" },
-      { term: "115/10～12月（11/14止）", receivable: "$1,516,251", received: "$1,219,811", unpaidAmt: "$296,440", unpaidUnits: "17戶", note: "11月例會統計" },
-      { term: "115/10～12月（12/20止）", receivable: "$1,516,251", received: "$1,412,451", unpaidAmt: "$103,800", unpaidUnits: "6戶（A03、A22、B02、B22、C07、D14）", note: "收繳率約 93.15%" }
+    const DEFAULT_MAIL_LOG = [
+      { state: "〔已領取〕10/23~10/14", reg: "44", pkg: "287", keep: "61", cash: "17", ret: "5" },
+      { state: "〔未領取〕9/22~10/16", reg: "1", pkg: "30", keep: "13", cash: "4", ret: "1" }
     ];
 
-    const MONTHLY_COMMON_ELEC = [
-      { month: "114/11", period: "114/09/10~114/10/26", capKw: "85 kW", maxKw: "95 kW", kwh: "17,640", note: "歷史最高需量" },
-      { month: "114/12", period: "114/10/27~114/11/24", capKw: "85 kW", maxKw: "75 kW", kwh: "15,760", note: "" },
-      { month: "115/01", period: "114/11/25~114/12/22", capKw: "85 kW", maxKw: "55 kW", kwh: "13,120", note: "" },
-      { month: "115/02", period: "114/12/23~115/01/21", capKw: "85 kW", maxKw: "56 kW", kwh: "13,520", note: "" },
-      { month: "115/03", period: "115/01/22~115/02/22", capKw: "85 kW", maxKw: "45 kW", kwh: "15,200", note: "" },
-      { month: "115/04", period: "115/02/23~115/03/23", capKw: "85 kW", maxKw: "66 kW", kwh: "13,440", note: "" },
-      { month: "115/05", period: "115/03/24~115/04/23", capKw: "85 kW", maxKw: "58 kW", kwh: "14,720", note: "" },
-      { month: "115/06", period: "115/04/24~115/05/24", capKw: "85 kW", maxKw: "60 kW", kwh: "15,600", note: "" },
-      { month: "115/07", period: "115/05/25~115/06/24", capKw: "85 kW", maxKw: "64 kW", kwh: "15,520", note: "" },
-      { month: "115/08", period: "115/06/25~115/07/26", capKw: "85 kW", maxKw: "63 kW", kwh: "15,840", note: "" },
-      { month: "115/09", period: "115/07/27~115/08/25", capKw: "75 kW", maxKw: "54 kW", kwh: "12,800", note: "契約容量調降至 75kW" },
-      { month: "115/10", period: "115/08/26~115/09/22", capKw: "75 kW", maxKw: "50 kW", kwh: "11,760", note: "" },
-      { month: "115/11", period: "115/09/23~115/10/26", capKw: "75 kW", maxKw: "57 kW", kwh: "13,760", note: "" },
-      { month: "115/12", period: "115/10/27~115/11/24", capKw: "75 kW", maxKw: "48 kW", kwh: "10,960", note: "近期度數與需量新低" }
+    const DEFAULT_COMMON_ELEC = [
+      { cap: "85", max: "95", month: "114/11", period: "114/09/10-114/10/26", kwh: "17,640" },
+      { cap: "85", max: "75", month: "114/12", period: "114/10/27-114/11/24", kwh: "15,760" },
+      { cap: "85", max: "55", month: "115/01", period: "114/11/25-114/12/22", kwh: "13,120" },
+      { cap: "85", max: "56", month: "115/02", period: "114/12/23-115/01/21", kwh: "13,520" },
+      { cap: "85", max: "45", month: "115/03", period: "115/01/22-115/02/22", kwh: "15,200" },
+      { cap: "85", max: "66", month: "115/04", period: "115/02/23-115/03/23", kwh: "13,440" },
+      { cap: "85", max: "58", month: "115/05", period: "115/03/24-115/04/23", kwh: "14,720" },
+      { cap: "85", max: "60", month: "115/06", period: "115/04/24-115/05/24", kwh: "15,600" },
+      { cap: "85", max: "64", month: "115/07", period: "115/05/25-115/06/24", kwh: "15,520" },
+      { cap: "85", max: "63", month: "115/08", period: "115/06/25-115/07/26", kwh: "15,840" },
+      { cap: "75", max: "54", month: "115/09", period: "115/07/27-115/08/25", kwh: "12,800" },
+      { cap: "75", max: "50", month: "115/10", period: "115/08/26-115/09/22", kwh: "11,760" },
+      { cap: "75", max: "57", month: "115/11", period: "115/09/23-115/10/26", kwh: "13,760" },
+      { cap: "75", max: "48", month: "115/12", period: "115/10/27-115/11/24", kwh: "10,960" }
     ];
 
-    const MONTHLY_EV_METER = [
-      { month: "10月份表（115/08/26~09/22）", b1: "B1F_07805818014（4樁）0度 / $75", b2: "B2F_07805818025（2樁）480度 / $1,188", b3: "B3F_07805818036（4樁）960度 / $2,177", note: "10月例會報表" },
-      { month: "10月份表（115/09/23~10/26）", b1: "B1F_07805818014（4樁:112,113,115,118）0度 / $75", b2: "B2F_07805818025（5樁:54,57,65,81,86）前480/本600度 / 前$1,188本$1,399", b3: "B3F_07805818036（4樁:28,36,48,51）前960/本960度 / 前$2,177本$2,241", note: "11月例會報表" },
-      { month: "11月份表（115/10/27~11/24）", b1: "B1F_07805818014（4樁:112,113,115,118）0度 / $75", b2: "B2F_07805818025（5樁:54,57,65,81,86）前600/本720度 / 前$1,399本$1,625", b3: "B3F_07805818036（5樁:18,28,36,48,51）前960/本800度 / 前$2,241本$1,667", note: "12月會前資料" }
+    const DEFAULT_EV_METER = [
+      { floorMeter: "B1F_07805818014", poles: "B1F：4", period: "115/10/27-115/11/24", kwh: "0", amount: "75" },
+      { floorMeter: "B2F_07805818025", poles: "B2F：5", period: "115/10/27-115/11/24", kwh: "前 600／本 720", amount: "前 1,399／本 1,625" },
+      { floorMeter: "B3F_07805818036", poles: "B3F：5", period: "115/10/27-115/11/24", kwh: "前 960／本 800", amount: "前 2,241／本 1,667" }
     ];
 
-    const MONTHLY_FACILITY_USE = [
-      { period: "4/1~5/19（5月例會）", gym: "139次", classBook: "1次 / $900", classPoint: "0", bar: "0", note: "統計至115/5/19" },
-      { period: "5/20~6/20（6月例會）", gym: "85次", classBook: "1次 / $600", classPoint: "0", bar: "0", note: "統計至115/6/20" },
-      { period: "6/21~7/20（7月例會）", gym: "115次", classBook: "4次 / $3,300", classPoint: "0", bar: "0", note: "統計至115/7/20" },
-      { period: "7/21~8/19（8月例會）", gym: "165次", classBook: "0次", classPoint: "5次", bar: "0", note: "統計至115/8/19" },
-      { period: "8/20~9/21（9月例會）", gym: "189次", classBook: "5次", classPoint: "4次", bar: "1次", note: "統計至115/9/21" },
-      { period: "9/22~10/16（10月例會）", gym: "121次", classBook: "3次 / $2,100", classPoint: "1次+空調 / $360", bar: "0", note: "統計至115/10/16" },
-      { period: "10/17~11/14（11月＆12月資料）", gym: "82次", classBook: "0次 / $0", classPoint: "2次+空調 / $0", bar: "2次 / $750", note: "12月會前表載區間10/17~11/14" }
+    const DEFAULT_MAINT_SCHEDULE = [
+      { no: "1", vendor: "太古-機電設備", freq: "2次/月", dates: "11/05（四）、11/16（一）【發電機】", remark: "定期巡檢、發電機測試" },
+      { no: "2", vendor: "三菱-電梯設備", freq: "1次/月", dates: "11/04（三）", remark: "電梯設備定期保養" },
+      { no: "3", vendor: "九如-園藝", freq: "2-3次/月", dates: "11/16（一）、10/17（二）", remark: "園藝、植栽維護" },
+      { no: "4", vendor: "瀧鍠特清", freq: "每月／特清", dates: "11/13(五)", remark: "1.挑高玻璃及鏡面清洗 2.大廳晶化保養 3.環保室蟑螂防治" }
     ];
 
-    const MONTHLY_WORK_REPORT = [
-      { month: "115年03月", item: "組織報備與見證移交", detail: "申請管委會組織報備及統一編號後進行見證移交；外圍紅線及車格函請里長協助。", status: "已完成" },
-      { month: "115年04月", item: "13項管理辦法與排風調整", detail: "制定13項社區及公設管理辦法；地下室排風改為09:00~09:30、18:30~19:00；交通局會勘丈量。", status: "已完成" },
-      { month: "115年05月", item: "移交與公共基金核退申請", detail: "5/18見證移交、5/20線上申請公共基金核退、5/29財務移交；5/8外圍標線完成。", status: "已完成" },
-      { month: "115年06月", item: "公共基金入帳與公設試行", detail: "6/22公共基金核退入帳永豐銀行；6/12白色沙發定位；前庭魚池綠禾園3個月試行。", status: "已完成" },
-      { month: "115年07月", item: "外觀報備與大公契約容量調降", detail: "7/6外觀報備完成；大公用電契約容量由85kW調降至75kW；回覆A06、B13住戶意見。", status: "已完成" },
-      { month: "115年08月", item: "水井送件與垃圾子車升級", detail: "8/13水井使用權展延/移轉送件；8/12起垃圾子車改1,100L；處理仲介違規投遞信件。", status: "已完成" },
-      { month: "115年09月", item: "消防申報、揚水泵與噪音改善", detail: "9/3更換地下室揚水泵供電器；9/8消防申報完成；9/5發電機噪音60.3分貝限期30日改善。", status: "已完成" },
-      { month: "115年10月", item: "水井完成、消音箱與防焰標籤", detail: "10/14水井使用權展延/移轉完成；10/12消音箱送達、10/19更換完成；10/20交誼廳地毯防焰標籤送達。", status: "已完成" },
-      { month: "115年11月", item: "消音海棉與二屆區權會提案", detail: "11/10消音海棉送達包覆完成；擬定116/01/09第二屆區權會5大提案；修訂管理費逾期公告與點數流程。", status: "已完成" },
-      { month: "115年12月（至12/20）", item: "環保室紗窗、園藝比價、公安與噪音結案", detail: "12/1環保室後門DIY紗窗安裝完成（結案）；園藝四家報價比價表統整（12/2綠常春重報、12/3場勘待報）；12/3建築物公共安全檢查；11/20噪音測試、11/25毛先生簽署切結書傳送稽查人員（改案完成結案）。", status: "辦理中／結案" }
+    const DEFAULT_VENDOR_OVERVIEW = [
+      { vendor: "建設保固", period: "116/03/20 止", amount: "依保固約定", remark: "全棟建設保固" },
+      { vendor: "保全與物管", period: "115/04/01-116/03/31", amount: "依合約約定", remark: "伯克錸物業" },
+      { vendor: "電梯維護-三菱", period: "115/11/01-118/10/31", amount: "$25,800/月（含稅）", remark: "簽訂三年" },
+      { vendor: "機電保養-太古", period: "115/04/01-116/04/30", amount: "$7,000/月（含稅）", remark: "第一年簽訂 13 個月" },
+      { vendor: "園藝維護-九如", period: "尚無", amount: "建商保固回饋", remark: "園藝保固至 116/01/31（含維養）" },
+      { vendor: "充電樁-充壩", period: "尚無", amount: "待確認", remark: "6/1起開放申請" }
     ];
+
+    const DEFAULT_FINANCE_TABLE = [
+      { bank: "合作金庫銀行-昌平分行", kind: "活儲", amount: "1,983,422 元", remark: "內含公共基金 557,646 元" },
+      { bank: "永豐銀行-北台中分行(管理費)", kind: "活儲", amount: "861,176 元", remark: "管理費帳戶" },
+      { bank: "永豐銀行-北台中分行(電動車)", kind: "專戶", amount: "13,339 元", remark: "電動車專戶" },
+      { bank: "中華郵政-四張犁郵局(裝潢相關)", kind: "專戶", amount: "232,717 元", remark: "裝潢保證金／管理費專戶" },
+      { bank: "合計金額 (a)", kind: "活儲/專戶小計", amount: "3,090,654 元", remark: "活儲與專戶合計" },
+      { bank: "永豐銀行-北台中分行 / 中華郵政-四張犁郵局", kind: "定存", amount: "6,000,000 元", remark: "各 3,000,000 元；公共基金 6,557,646 元不可動用" },
+      { bank: "管理中心零用金 (c)", kind: "零用金", amount: "10,000 元", remark: "零用金" },
+      { bank: "總計 (a+b+c) / 可活用金額", kind: "資金總計", amount: "9,100,654 元", remark: "前期 9,292,928 元｜可活用金額 2,543,008 元（含7-11月已入帳管理費）" }
+    ];
+
+    const DEFAULT_COLLECTION_TABLE = [
+      { term: "10-12月（統計至115年12月20日止）", receivable: "1,516,251 元", received: "1,412,451 元", unpaidAmt: "103,800 元", unpaidUnits: "6 戶", remark: "A03、A22、B02、B22、C07、D14" }
+    ];
+
+    const DEFAULT_WORK_TABLE = [
+      { item: "環保室後門紗網增設討論案", process: "1.洽中華電線電纜 2.搜尋網購商品 3.7/22中華鋁門丈量 4.8/7洽穎晨鐵件 5.12/1保全完成DIY紗窗備件安裝", status: "已完成(結案)" },
+      { item: "11月例會 案二、社區園藝維護廠商合約討論案", process: "1.三家報價未齊暫緩 2.12/2綠常春重新報價、12/3園藝場勘待報價 3.四家廠商完成報價並統整比價表", status: "比價表已統整" },
+      { item: "11月例會 案三、太古瑋倫機電消防安全講習討論案", process: "於第二屆區分所有權人會議前30分鐘辦理住戶消防安全及滅火器宣導，並安排委員、住戶及管理中心進行受信總機及廣播設備實機操作訓練", status: "籌備安排中" },
+      { item: "115年度社區應報備項目", process: "4/15組織報備、4/20統一編配書、5/18見證移交、5/29財務移交、6/22公共基金入帳、7/06外觀報備、10/14水井使用權展延/移轉、12/3建築物公共安全檢查", status: "12/3公安檢查" },
+      { item: "發電機排煙區音量改善單", process: "9/5超標限期30日改善；10/12送消音箱4座、10/19更換完成；11/10消音海棉包覆完成；11/20大毅協理與毛先生噪音測試；11/25毛先生簽署噪音改善同意切結書並傳送稽查人員", status: "改案完成(結案)" }
+    ];
+
+    function buildMeetingBase(id, month, title, status, dateTime, statDate, shouldAttend, presentCount, proxyCount, totalAttend, members, attendees, units, nextMeeting, agendas, motion) {
+      return {
+        id, month, title, status, dateTime,
+        location: "1F 媽媽教室",
+        chair: "主任委員 林培君",
+        recorder: "社區經理 陳鉦沛",
+        statDate,
+        shouldAttend, presentCount, proxyCount, totalAttend,
+        members, attendees,
+        units,
+        facilityUseRows: cloneDefault(DEFAULT_FACILITY_USE),
+        mailLogRows: cloneDefault(DEFAULT_MAIL_LOG),
+        commonElecRows: cloneDefault(DEFAULT_COMMON_ELEC),
+        evMeterRows: cloneDefault(DEFAULT_EV_METER),
+        evPolesNote: { b1: "112、113、115、118", b2: "54、57、65、81、86", b3: "18、28、36、48、51" },
+        maintScheduleRows: cloneDefault(DEFAULT_MAINT_SCHEDULE),
+        vendorOverviewRows: cloneDefault(DEFAULT_VENDOR_OVERVIEW),
+        financeRows: cloneDefault(DEFAULT_FINANCE_TABLE),
+        collectionRows: cloneDefault(DEFAULT_COLLECTION_TABLE),
+        workReportRows: cloneDefault(DEFAULT_WORK_TABLE),
+        nextMeeting,
+        agendas,
+        motion
+      };
+    }
 
     const DEFAULT_DATA = {
-      tab: "dashboard",
+      tab: "meetings",
       selectedId: "m-115-12",
       cFilter: "ALL",
       rFilter: "ALL",
       meetings: [
-        {
-          id: "m-115-03",
-          month: "115年03月",
-          title: "第一屆第一次例會會議紀錄",
-          status: "official",
-          dateTime: "115年03月23日 星期一 19:30",
-          location: "1F 媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年03月22日",
-          shouldAttend: "5員",
-          presentCount: "5員",
-          proxyCount: "0員",
-          members: "監委-林欣逸、財委-翁宜岑、行政委員-彭玉安、行政委員-李怡慶",
-          attendees: "A16、D11、伯克錸處長-石心怡",
-          units: { total: 87, rate: "20.7%", occupied: 18, rented: 1, decorating: 15, unsold: 14 },
-          financeRows: [
-            { period: "115/03（至3/22）", account: "建商預收6個月管理費支應至115/03/31；4/1起社區自行負擔支出", balance: "尚未移交", note: "第一屆第一次例會" },
-            ...cloneDefault(MONTHLY_FINANCE)
-          ],
-          collectionRows: [
-            { term: "建商預收6個月", receivable: "支應至115/03/31", received: "建商代收支應", unpaidAmt: "$0", unpaidUnits: "0戶", note: "4/1起由社區負擔" },
-            ...cloneDefault(MONTHLY_COLLECTION)
-          ],
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年04月24日 19:30",
-          agendas: [
+        buildMeetingBase(
+          "m-115-03", "115年03月", "第一屆第一次例會會議紀錄", "official",
+          "115年03月23日 星期一 19:30", "115年03月22日",
+          "5", "5", "0", "5",
+          "監委-林欣逸、財委-翁宜岑、行政委員-彭玉安、行政委員-李怡慶",
+          "A16、D11、伯克錸處長-石心怡",
+          { total: "87", rate: "20.7%", occupied: "18", rented: "1(D23)", decorating: "15", unsold: "14" },
+          "115年04月24日 19:30",
+          [
             { title: "案一、物業公司合約討論事宜", desc: "邀請伯克錸物業及另外二家公司提供標單參與評選（第三家放棄投標）。", decision: "由現行「伯克錸物業公司」續約，持續提供物業管理服務。", isRule: false },
             { title: "案二、各項合約討論事宜", desc: "建設保固至116/03/20止；電梯三菱2號機115/10/31、1號機116/01/31（建設回饋）；園藝九如保固維養至116/01止；瀧鍠資源回收每週2次月$1,000（含稅）；健發垃圾清運每週3次月$10,500（含稅）；鈞頓廚餘清運每月1次每桶$1,250（含稅）；富源事務機月$1,500（含稅）；機電待國霖、太古、真禾報價；充電樁充壩說明會另行公告；公意險伯克錸贊助投保中。", decision: "依說明確認各項合約承接、續約與報價追蹤事項。", isRule: false },
             { title: "案三、公設點交討論事宜", desc: "討論管委會與大毅建設移交相關事宜。", decision: "辦理第一屆管理委員會組織報備流程，申請統一編號後進行見證移交。", isRule: false }
           ],
-          motion: "動議一、公共意外險由物業公司提供回饋方式投保；動議二、大廳交誼廳及健身房自4/1起開放；動議三、劃設5個物業人員機車停車位。"
-        },
-        {
-          id: "m-115-04",
-          month: "115年04月",
-          title: "第一屆第二次例會會議資料",
-          status: "official",
-          dateTime: "115年04月24日 星期五 19:30",
-          location: "1F 媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年04月21日",
-          shouldAttend: "5員",
-          presentCount: "3員",
-          proxyCount: "2員",
-          members: "出席：監察委員-林欣逸、財務委員-翁宜岑；未出席：事務委員-彭玉安、事務委員-李怡慶（委託出席2員）",
-          attendees: "B09、C20",
-          units: { total: 87, rate: "29.89%", occupied: 26, rented: 2, decorating: 16, unsold: 11 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年05月23日 19:30",
-          agendas: [
+          "動議一、公共意外險由物業公司提供回饋方式投保；動議二、大廳交誼廳及健身房自4/1起開放；動議三、劃設5個物業人員機車停車位。"
+        ),
+        buildMeetingBase(
+          "m-115-04", "115年04月", "第一屆第二次例會會議資料", "official",
+          "115年04月24日 星期五 19:30", "115年04月21日",
+          "5", "3", "2", "5",
+          "出席：監察委員-林欣逸、財務委員-翁宜岑；未出席：事務委員-彭玉安、事務委員-李怡慶",
+          "B09、C20",
+          { total: "87", rate: "29.89%", occupied: "26", rented: "2", decorating: "16", unsold: "11" },
+          "115年05月23日 19:30",
+          [
             { title: "案一、各項合約討論案", desc: "機電保養、清潔特清、充電樁、公共意外險及今網合約討論。", decision: "機電由太古華電接任（每月2次/$7,000含稅）；清潔特清由瀧鍠環保接任；充壩已於04/18召開說明會；公意險由中國信託承保（115/04/02～116/04/02）；今網合約流程進行中。", isRule: false },
             { title: "案二、服勤人員設置討論案", desc: "依消防法第13-1條配置合格證照服勤人員，先行公告調查住戶是否持有證照並願意提供使用。", decision: "公告向全體住戶調查證照意願，審核通過後每月支付新台幣2,000元津貼。", isRule: false },
-            { title: "案三、社區管理辦法及公設各項管理辦法討論案", desc: "制定13項社區與公設管理辦法（公設、公布欄、外觀、仲介帶看、地下室停車場、空調、門禁、租售、郵件包裹、裝潢施工、電動車充電設備、管理費收支、環境清潔及垃圾分類）。", decision: "決議制定上述13項管理辦法（115.04.24）。", isRule: false }
+            { title: "案三、社區管理辦法及公設各項管理辦法討論案", desc: "制定13項社區與公設管理辦法。", decision: "決議制定13項管理辦法（115.04.24）。", isRule: false }
           ],
-          motion: "動議一、第一屆管理費自第三季（7月）起收取，收費期間為7月至9月。"
-        },
-        {
-          id: "m-115-05",
-          month: "115年05月",
-          title: "第一屆第三次例會會議資料",
-          status: "official",
-          dateTime: "115年05月23日 星期六 19:30",
-          location: "1F 媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年04月19日（公設／郵務統計至115年5月19日止）",
-          shouldAttend: "5員",
-          presentCount: "5員",
-          proxyCount: "0員",
-          members: "監察委員 林欣逸、財務委員 翁宜岑、事務委員 彭玉安、事務委員 李怡慶",
-          attendees: "伯克錸處長石心怡",
-          units: { total: 87, rate: "29.89%", occupied: 26, rented: 2, decorating: 23, unsold: 11 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年06月25日(四) 19:30",
-          agendas: [
+          "動議一、第一屆管理費自第三季（7月）起收取，收費期間為7月至9月。"
+        ),
+        buildMeetingBase(
+          "m-115-05", "115年05月", "第一屆第三次例會會議資料", "official",
+          "115年05月23日 星期六 19:30", "115年04月19日",
+          "5", "5", "0", "5",
+          "監察委員 林欣逸、財務委員 翁宜岑、事務委員 彭玉安、事務委員 李怡慶",
+          "伯克錸處長石心怡",
+          { total: "87", rate: "29.89%", occupied: "26", rented: "2", decorating: "23", unsold: "11" },
+          "115年06月25日(四) 19:30",
+          [
             { title: "案一、修訂門禁、租售、管理費收支及電動車充電設備裝設辦法部分條文", desc: "配合門禁分級權限、租售與管理費作業及電動車改採台電「簡易型（二段式）時間電價」。", decision: "全體出席委員決議通過修訂上述四項辦法部分條文。", isRule: false },
             { title: "案二、社區服勤人員證照提供及津貼案", desc: "4月公告詢問住戶尚無提供證照，擬由社區經理提供服勤人員證照供社區使用。", decision: "同意由社區經理提供服勤人員證照，管委會每月提撥新台幣2,000元津貼。", isRule: false },
             { title: "案三、社區開放電動車充電設備安裝申請案", desc: "電動車專用電表過戶及時間電價調整已完成。", decision: "同意自民國115年6月1日起開放住戶申請安裝電動車充電設備。", isRule: false }
           ],
-          motion: "動議一、管理費信用卡手續費外扣；動議二、管理中心代影印黑白2元/彩色5元；動議三、收取07月-09月管理費。"
-        },
-        {
-          id: "m-115-06",
-          month: "115年06月",
-          title: "第一屆第四次例會會議紀錄",
-          status: "official",
-          dateTime: "115年06月25日 星期四 19:30",
-          location: "1F 媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年06月20日",
-          shouldAttend: "5員",
-          presentCount: "5員",
-          proxyCount: "0員",
-          members: "監察委員 林欣逸、財務委員 翁宜岑、事務委員 彭玉安、事務委員 李怡慶",
-          attendees: "B06",
-          units: { total: 87, rate: "41.38%", occupied: 36, rented: 2, decorating: 19, unsold: 9 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年07月23日(四) 19:30",
-          agendas: [
+          "動議一、管理費信用卡手續費外扣；動議二、管理中心代影印黑白2元/彩色5元；動議三、收取07月-09月管理費。"
+        ),
+        buildMeetingBase(
+          "m-115-06", "115年06月", "第一屆第四次例會會議紀錄", "official",
+          "115年06月25日 星期四 19:30", "115年06月20日",
+          "5", "5", "0", "5",
+          "監察委員 林欣逸、財務委員 翁宜岑、事務委員 彭玉安、事務委員 李怡慶",
+          "B06",
+          { total: "87", rate: "41.38%", occupied: "36", rented: "2", decorating: "19", unsold: "9" },
+          "115年07月23日(四) 19:30",
+          [
             { title: "案四、社區公共基金定期存款銀行討論案", desc: "比較合庫、永豐、台中、高雄、中華郵政定存利率，提升資金運用效益。", decision: "決議將公共基金300萬存永豐銀行、300萬存中華郵政、200萬存合作金庫辦理定存。", isRule: false },
             { title: "案五、前庭魚池（水生植物）維養廠商討論案", desc: "綠禾園報價每月2次、10,000元/月（未稅）。", decision: "由綠禾園景觀園藝社辦理前庭魚池維養，先採三個月短期合約試行。", isRule: false },
             {
@@ -871,98 +844,53 @@
               isRule: true
             }
           ],
-          motion: "動議一、制定膠囊咖啡機使用辦法（每顆25元）；動議二、環保室後門紗網及排風扇洽報價；動議三、修訂門禁及地下室停車場管理辦法（私有車位訪客及代步車登記流程）。"
-        },
-        {
-          id: "m-115-07",
-          month: "115年07月",
-          title: "第一屆第五次例行會議<115年07月>",
-          status: "official",
-          dateTime: "115年07月23日 星期四 19:30",
-          location: "1F 媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年07月20日",
-          shouldAttend: "5員",
-          presentCount: "4員",
-          proxyCount: "1員",
-          members: "財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安（委託1員）",
-          attendees: "B06",
-          units: { total: 87, rate: "42.53%", occupied: 37, rented: 2, decorating: 19, unsold: 9 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年08月20日(四) 19:30",
-          agendas: [
+          "動議一、制定膠囊咖啡機使用辦法（每顆25元）；動議二、環保室後門紗網及排風扇洽報價；動議三、修訂門禁及地下室停車場管理辦法（私有車位訪客及代步車登記流程）。"
+        ),
+        buildMeetingBase(
+          "m-115-07", "115年07月", "第一屆第五次例行會議<115年07月>", "official",
+          "115年07月23日 星期四 19:30", "115年07月20日",
+          "5", "4", "1", "5",
+          "財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
+          "B06",
+          { total: "87", rate: "42.53%", occupied: "37", rented: "2", decorating: "19", unsold: "9" },
+          "115年08月20日(四) 19:30",
+          [
             { title: "案一、115年7月至9月管理費收取住戶意見討論案", desc: "審閱A06及B13住戶書面意見、財務資料及法律顧問意見。", decision: "維持原決議自115年7月起收取7月至9月管理費，依附件四正式回覆住戶；必要時得召開臨時區權會以營運備用金3個月為替代方案。", isRule: false },
             { title: "案二、訂定「搬家管理辦法」討論案", desc: "規範搬家、家具配送及大型物品搬運管理，維護公設安全。", decision: "同意訂定「搬家管理辦法」，自公告日起實施。", isRule: false },
             { title: "案三、社區大公用電契約容量調整討論案", desc: "依太古華冠電力規控報告，大公用電契約容量由85kW調降至75kW。", decision: "同意將社區公共用電契約容量調降至75kW，授權管理中心向台電辦理。", isRule: false }
           ],
-          motion: "無另列臨時動議。"
-        },
-        {
-          id: "m-115-08",
-          month: "115年08月",
-          title: "第一屆第六次例行會議<115年08月>",
-          status: "official",
-          dateTime: "115年08月20日 星期四 19:30",
-          location: "1F 媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年08月19日",
-          shouldAttend: "5員",
-          presentCount: "5員",
-          proxyCount: "0員",
-          members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
-          attendees: "無",
-          units: { total: 87, rate: "43.68%", occupied: 38, rented: 2, decorating: 9, unsold: 9 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年09月22日(二) 19:30",
-          agendas: [
+          "無另列臨時動議。"
+        ),
+        buildMeetingBase(
+          "m-115-08", "115年08月", "第一屆第六次例行會議<115年08月>", "official",
+          "115年08月20日 星期四 19:30", "115年08月19日",
+          "5", "5", "0", "5",
+          "監察委員-林欣逸、財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
+          "無",
+          { total: "87", rate: "43.68%", occupied: "38", rented: "2", decorating: "9", unsold: "9" },
+          "115年09月22日(二) 19:30",
+          [
             { title: "案一、115年度消防安全設備檢修申報討論案", desc: "由太古機電協助辦理115年度消防安全設備檢修及申報，報價28,000元（含稅）。", decision: "消防安全設備檢修申報由太古機電辦理（含稅28,000元），以零瑕疵申報為目標。", isRule: false },
             { title: "案二、建設公司借用社區公共設施管理方式討論案", desc: "規範大毅建設借用媽媽教室等公設之申請、使用與費用。", decision: "建立借用管理原則，非住戶性質或較早預約應由管委會知悉並決議；同意9/8(二)上午嘉義市不動產開發公會參訪由大毅接待。", isRule: false },
-            { title: "案三、垃圾清運設備及費用調整討論案", desc: "660L垃圾子車更換為1,100L（子車免費提供），8/12起分段計費（8月合計11,666元未稅、含稅12,249元），9月起每月12,000元（未稅）、含稅12,600元。", decision: "追認8/12起更換1,100L子車及分段計費，並同意自115年9月起垃圾清運費調整為每月12,000元（未稅）、含稅12,600元。", isRule: false }
+            { title: "案三、垃圾清運設備及費用調整討論案", desc: "660L垃圾子車更換為1,100L（子車免費提供），8/12起分段計費，9月起每月12,000元（未稅）、含稅12,600元。", decision: "追認8/12起更換1,100L子車及分段計費，並同意自115年9月起垃圾清運費調整為每月12,000元（未稅）、含稅12,600元。", isRule: false }
           ],
-          motion: "動議一、修訂裝潢施工管理辦法裝潢保證金及裝潢管理費改採匯款並指定中華郵政專戶；動議二、修訂仲介帶看收費為「每組每戶收取100元」；動議三、115年10月辦理社區手作活動課程。"
-        },
-        {
-          id: "m-115-09",
-          month: "115年09月",
-          title: "第一屆第七次例行會議<115年09月>",
-          status: "official",
-          dateTime: "115年09月22日 星期二 19:30",
-          location: "1F 媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年09月21日",
-          shouldAttend: "5員",
-          presentCount: "5員",
-          proxyCount: "0員",
-          members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-彭玉安、事務委員-李怡慶",
-          attendees: "伯克錸處長-石心怡",
-          units: { total: 87, rate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年10月20日(一) 19:30",
-          agendas: [
+          "動議一、修訂裝潢施工管理辦法裝潢保證金及裝潢管理費改採匯款並指定中華郵政專戶；動議二、修訂仲介帶看收費為「每組每戶收取100元」；動議三、115年10月辦理社區手作活動課程。"
+        ),
+        buildMeetingBase(
+          "m-115-09", "115年09月", "第一屆第七次例行會議<115年09月>", "official",
+          "115年09月22日 星期二 19:30", "115年09月21日",
+          "5", "5", "0", "5",
+          "監察委員-林欣逸、財務委員-翁宜岑、事務委員-彭玉安、事務委員-李怡慶",
+          "伯克錸處長-石心怡",
+          { total: "87", rate: "47.13%", occupied: "41", rented: "2", decorating: "8", unsold: "9" },
+          "115年10月20日(一) 19:30",
+          [
             { title: "案一、媽媽教室濾水器濾芯更換討論", desc: "比較偉能、亞洲淨水（更換濾芯2,520元含稅／六道RO首次安裝4,557元含稅）、仟水飲水工程行。", decision: "決議採用亞洲淨水六道RO逆滲透設備方案，首次安裝費用4,557元（含稅）。", isRule: false },
             { title: "案二、社區電梯維護保養新約方案討論", desc: "115/11/01起由管委會簽訂新約，比較新機方案、三年方案、配合交接方案。", decision: "二次議價後採三年期（36個月，115/11/01～118/10/31）每月25,800元（含稅），三年總額928,800元（含稅）。", isRule: false },
             { title: "案三、115年7月至9月管理費起收事由提報第二屆區權會說明", desc: "依規約第30條第2款授權訂定起收日期，說明預繳款支應情形與7月起收理由。", decision: "於第二屆區分所有權人會議就115年7月至9月管理費起收事由進行說明。", isRule: false },
             {
               title: "案四、修訂裝潢施工、公設使用、搬家、管理費收支、電動車充電設備及地下室停車場管理辦法",
-              desc: "增訂遺失收據退款切結書流程、信用卡手續費10元外扣、B1-066機車位600元/月（6個月一期）、B1-77及B1-84無障礙車位700元/月（6個月一期）、專有車位清潔自理。",
+              desc: "增訂遺失收據退款切結書流程、信用卡手續費10元外扣、B1-066機車位600元/月、B1-77及B1-84無障礙車位700元/月。",
               beforeRule: "管理費收支辦法第七款第一目之3、4、5：電話柔性通知後，於次月21日至月底前郵寄催繳函；未繳再寄發存證信函；再未繳向法院申請支付命令、取得債權憑證並強制執行。",
               afterRule: "管理費收支辦法第七款第一目之3、4：電話柔性通知後，於次月21日至月底前由主委用印寄發「存證信函」正式催告；7日內未繳且無異議者，即向法院申請「支付命令」、「取得債權憑證」並訴請強制執行。",
               decision: "同意依討論內容修訂相關管理辦法並公告實施。",
@@ -971,94 +899,49 @@
             { title: "案五、垃圾清運合約廠商討論", desc: "比價健發（12,000元未稅/12,600元含稅）與廣銓、台安。", decision: "仍由健發廢棄物清理續行承作。", isRule: false },
             { title: "案六、生態池水生植物維養狀況及後續合作討論", desc: "綠禾園3個月試做到期，提供每月2次10,500元/月、每月1次6,300元/月、單次保養8,400元/次。", decision: "暫採方案三：單次保養（8,400元/次）辦理，持續觀察。", isRule: false }
           ],
-          motion: "動議一、B1-77、B1-84無障礙車位每月700元（6個月一期）及B1-066機車位每月600元（6個月一期）納入地下室停車場管理辦法。"
-        },
-        {
-          id: "m-115-10",
-          month: "115年10月",
-          title: "第一屆第八次例行會議<115年10月>",
-          status: "official",
-          dateTime: "115年10月20日 星期二 19:30",
-          location: "1F 媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年10月16日",
-          shouldAttend: "5員",
-          presentCount: "5員",
-          proxyCount: "0員",
-          members: "監察委員-林欣逸、財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
-          attendees: "B10、伯克錸處長-石心怡",
-          units: { total: 87, rate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年11月17日(二) 19:30",
-          agendas: [
+          "動議一、B1-77、B1-84無障礙車位每月700元（6個月一期）及B1-066機車位每月600元（6個月一期）納入地下室停車場管理辦法。"
+        ),
+        buildMeetingBase(
+          "m-115-10", "115年10月", "第一屆第八次例行會議<115年10月>", "official",
+          "115年10月20日 星期二 19:30", "115年10月16日",
+          "5", "5", "0", "5",
+          "監察委員-林欣逸、財務委員-翁宜岑、事務委員-李怡慶、事務委員-彭玉安",
+          "B10、伯克錸處長-石心怡",
+          { total: "87", rate: "47.13%", occupied: "41", rented: "2", decorating: "8", unsold: "9" },
+          "115年11月17日(二) 19:30",
+          [
             { title: "案一、第二屆區分所有權人會議召開日期及籌備討論", desc: "第一屆管委會任期屆滿前需召開第二屆區權會並選任第二屆管理委員。", decision: "第二屆區分所有權人會議訂於116年1月9日（星期六）召開，由管理中心辦理籌備作業。", isRule: false },
             { title: "案二、建築物公共安全檢查廠商討論", desc: "比較大台北（18,900元含稅）、大台中（15,750元含稅）、戴台津建築師事務所（30,000元）。", decision: "委由「大台中建築物公共安全檢查有限公司」辦理，委託費用新台幣15,750元（含稅）。", isRule: false },
             { title: "案三、新增「監視器影像調閱管理辦法」討論", desc: "規範監視器影像申請、審核、調閱及保密作業，維護住戶隱私與影像安全。", decision: "同意新增「大毅一嶼社區監視器影像調閱管理辦法」並公告實施。", isRule: false },
             { title: "案四、12月份彩虹愛家劇團演出暨聖誕市集活動討論案", desc: "彩虹劇團12/19演出費6,000元，聖誕市集華市集檔期無法同日辦理。", decision: "考量現階段參與人數有限，決議取消原訂115年12月19日彩虹愛家劇團演出及12月份聖誕市集活動。", isRule: false },
             { title: "案五、資源回收清運廠商合約及報價比較討論案", desc: "比較瀧鍠（1,000元/月含稅、保麗龍包月500元/月）、豐揚、翔佑。", decision: "繼續委由「瀧鍠環保」承作，資源回收月1,000元（含稅）加保麗龍包月500元/月，合計每月1,500元。", isRule: false }
           ],
-          motion: "動議一、B2F-104卸貨車位由建設公司提供社區使用期間免收車位清潔費，待不再提供時再依規定收取。"
-        },
-        {
-          id: "m-115-11",
-          month: "115年11月",
-          title: "第一屆第九次例行會議<115年11月>",
-          status: "official",
-          dateTime: "115年11月17日 星期二 19:30",
-          location: "1F媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年11月14日（管理費收繳統計至115年10月16日止）",
-          shouldAttend: "5員",
-          presentCount: "4員",
-          proxyCount: "1員",
-          members: "財務委員-翁宜岑、行政委員-李怡慶、行政委員-彭玉安（委託1員）",
-          attendees: "伯克錸協理-石心怡",
-          units: { total: 87, rate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "115年12月22日(二) 19:30",
-          agendas: [
-            { title: "案一、第二屆區分所有權人會議提案及社區規約修訂討論", desc: "擬提送116年1月9日第二屆區權會5大提案：1.管理費逾期繳納規約修訂；2.增訂違反社區規約違約金（停車場違規停車、社區禁菸、垃圾分類、公設及地下停車場堆放雜物）；3.管理費年繳95折優惠（3/31前完成、欠繳前期不適用、四捨五入）；4.宜居陽台政府回饋金運用；5.管委會席次增加及規約修訂。", decision: "同意本次社區規約修訂及第二屆區權會各項提案方向，由管理中心彙整條文與提案後提送區權會審議表決。", isRule: false },
-            { title: "案二、社區園藝維護廠商合約討論案", desc: "建設園藝保固至116年1月31日止，116年2月1日起由管委會負擔；已比價綠禾園（12次、23,100元/次、含稅總價277,200元）與綠常春（8次、53,500元/次、含稅總價428,000元），第三家和景園藝尚未報價。", decision: "因第三家園藝廠商尚未提供報價，決議暫緩審議，待三家報價資料齊全後再提下次例會討論。", isRule: false },
+          "動議一、B2F-104卸貨車位由建設公司提供社區使用期間免收車位清潔費，待不再提供時再依規定收取。"
+        ),
+        buildMeetingBase(
+          "m-115-11", "115年11月", "第一屆第九次例行會議<115年11月>", "official",
+          "115年11月17日 星期二 19:30", "115年11月14日",
+          "5", "4", "1", "5",
+          "財務委員-翁宜岑、行政委員-李怡慶、行政委員-彭玉安",
+          "伯克錸協理-石心怡",
+          { total: "87", rate: "47.13%", occupied: "41", rented: "2", decorating: "8", unsold: "9" },
+          "115年12月22日(二) 19:30",
+          [
+            { title: "案一、第二屆區分所有權人會議提案及社區規約修訂討論", desc: "擬提送116年1月9日第二屆區權會5大提案。", decision: "同意本次社區規約修訂及第二屆區權會各項提案方向，由管理中心彙整條文與提案後提送區權會審議表決。", isRule: false },
+            { title: "案二、社區園藝維護廠商合約討論案", desc: "建設園藝保固至116年1月31日止，116年2月1日起由管委會負擔；已比價綠禾園與綠常春，第三家和景園藝尚未報價。", decision: "因第三家園藝廠商尚未提供報價，決議暫緩審議，待三家報價資料齊全後再提下次例會討論。", isRule: false },
             { title: "案三、邀請太古瑋倫機電辦理社區消防安全講習討論案", desc: "提升住戶及物業人員消防安全觀念與應變能力。", decision: "邀請太古瑋倫機電於第二屆區分所有權人會議前30分鐘辦理住戶消防安全及滅火器宣導，並安排委員、住戶及管理中心進行受信總機及廣播設備實機操作訓練。", isRule: false }
           ],
-          motion: "動議一、依規約第32條第3款修訂「管理費收支辦法」逾期繳費提醒及未繳戶別公告機制，並增訂公設使用點數發放流程，公告實施。"
-        },
-        {
-          id: "m-115-12",
-          month: "115年12月",
-          title: "第一屆第十次例會會議資料（會前草案・尚未成會）",
-          status: "draft",
-          dateTime: "115年12月22日 星期二 19:30",
-          location: "1F媽媽教室",
-          chair: "主任委員 林培君",
-          recorder: "社區經理 陳鉦沛",
-          statDate: "115年12月20日",
-          shouldAttend: "（尚未成會，待會中填寫）",
-          presentCount: "（尚未成會，待會中填寫）",
-          proxyCount: "（尚未成會，待會中填寫）",
-          members: "（尚未成會，待會中填寫）",
-          attendees: "（尚未成會，待會中填寫）",
-          units: { total: 87, rate: "47.13%", occupied: 41, rented: 2, decorating: 8, unsold: 9 },
-          financeRows: cloneDefault(MONTHLY_FINANCE),
-          collectionRows: cloneDefault(MONTHLY_COLLECTION),
-          commonElecRows: cloneDefault(MONTHLY_COMMON_ELEC),
-          evMeterRows: cloneDefault(MONTHLY_EV_METER),
-          facilityUseRows: cloneDefault(MONTHLY_FACILITY_USE),
-          workReportRows: cloneDefault(MONTHLY_WORK_REPORT),
-          nextMeeting: "116年01月  日(  ）19:30",
-          agendas: [
+          "動議一、依規約第32條第3款修訂「管理費收支辦法」逾期繳費提醒及未繳戶別公告機制，並增訂公設使用點數發放流程，公告實施。"
+        ),
+        buildMeetingBase(
+          "m-115-12", "115年12月", "第一屆第十次例會會議資料<115年12月>", "draft",
+          "115年12月22日 星期二 19:30", "115年12月20日",
+          "", "", "", "",
+          "",
+          "",
+          { total: "87", rate: "47.13%", occupied: "41", rented: "2", decorating: "8", unsold: "9" },
+          "116年01月  日(  ）19:30",
+          [
             {
               title: "案一、規約第三十二條第四款至第五款增訂案",
               desc: "為健全管理費催繳及違規處置機制，增訂訴訟及律師費負擔（10萬以下6萬、逾10～150萬10萬、逾150萬20萬，並另給付等額款項納入公共基金）及房屋出售／移轉欠費結清或書面承接並經管委會同意，通過後納入第二屆區權會表決。",
@@ -1079,7 +962,7 @@
             { title: "案四、住戶意見單討論", desc: "截至12月16日止，收到意見單共計1份，詳如（附件一）。", decision: "（尚未成會，待會中決議）", isRule: false }
           ],
           motion: "（尚未成會，待會中填寫）"
-        }
+        )
       ],
       contracts: [
         { statusLabel: "近期到期/議約", name: "廚餘清運－鈞頓（阿祥牧場）", period: "115/01/31 ~ 115/12/31", amount: "$1,313 /桶(含稅)", alert: "warning", note: "【12月例會案三續約】116年1-6月維持$1,313/月，7-12月含焚化廠處理費$1,730/月（含稅）" },
@@ -1139,7 +1022,7 @@
       const base = cloneDefault(DEFAULT_DATA);
       if (!parsed || typeof parsed !== "object") return base;
       const validTabs = ["dashboard", "meetings", "contracts", "repairs", "rules"];
-      const tab = validTabs.includes(parsed.tab) ? parsed.tab : "dashboard";
+      const tab = validTabs.includes(parsed.tab) ? parsed.tab : "meetings";
       const meetings = Array.isArray(parsed.meetings) && parsed.meetings.length > 0
         ? parsed.meetings.map((m, idx) => {
             const fb = base.meetings[idx] || base.meetings[base.meetings.length - 1];
@@ -1156,6 +1039,7 @@
               shouldAttend: m && m.shouldAttend != null ? String(m.shouldAttend) : fb.shouldAttend,
               presentCount: m && m.presentCount != null ? String(m.presentCount) : fb.presentCount,
               proxyCount: m && m.proxyCount != null ? String(m.proxyCount) : fb.proxyCount,
+              totalAttend: m && m.totalAttend != null ? String(m.totalAttend) : fb.totalAttend,
               members: m && m.members != null ? String(m.members) : fb.members,
               attendees: m && m.attendees != null ? String(m.attendees) : fb.attendees,
               units: {
@@ -1166,11 +1050,19 @@
                 decorating: m && m.units && m.units.decorating != null ? String(m.units.decorating) : fb.units.decorating,
                 unsold: m && m.units && m.units.unsold != null ? String(m.units.unsold) : fb.units.unsold
               },
-              financeRows: Array.isArray(m && m.financeRows) ? m.financeRows : fb.financeRows,
-              collectionRows: Array.isArray(m && m.collectionRows) ? m.collectionRows : fb.collectionRows,
+              facilityUseRows: Array.isArray(m && m.facilityUseRows) ? m.facilityUseRows : fb.facilityUseRows,
+              mailLogRows: Array.isArray(m && m.mailLogRows) ? m.mailLogRows : fb.mailLogRows,
               commonElecRows: Array.isArray(m && m.commonElecRows) ? m.commonElecRows : fb.commonElecRows,
               evMeterRows: Array.isArray(m && m.evMeterRows) ? m.evMeterRows : fb.evMeterRows,
-              facilityUseRows: Array.isArray(m && m.facilityUseRows) ? m.facilityUseRows : fb.facilityUseRows,
+              evPolesNote: {
+                b1: m && m.evPolesNote && m.evPolesNote.b1 != null ? String(m.evPolesNote.b1) : fb.evPolesNote.b1,
+                b2: m && m.evPolesNote && m.evPolesNote.b2 != null ? String(m.evPolesNote.b2) : fb.evPolesNote.b2,
+                b3: m && m.evPolesNote && m.evPolesNote.b3 != null ? String(m.evPolesNote.b3) : fb.evPolesNote.b3
+              },
+              maintScheduleRows: Array.isArray(m && m.maintScheduleRows) ? m.maintScheduleRows : fb.maintScheduleRows,
+              vendorOverviewRows: Array.isArray(m && m.vendorOverviewRows) ? m.vendorOverviewRows : fb.vendorOverviewRows,
+              financeRows: Array.isArray(m && m.financeRows) ? m.financeRows : fb.financeRows,
+              collectionRows: Array.isArray(m && m.collectionRows) ? m.collectionRows : fb.collectionRows,
               workReportRows: Array.isArray(m && m.workReportRows) ? m.workReportRows : fb.workReportRows,
               nextMeeting: m && m.nextMeeting != null ? String(m.nextMeeting) : fb.nextMeeting,
               agendas: Array.isArray(m && m.agendas) ? m.agendas : fb.agendas,
@@ -1302,9 +1194,6 @@
     }
 
     function viewDashboard() {
-      const latest = db.meetings.find((m) => m.id === "m-115-12") || db.meetings[db.meetings.length - 1];
-      const latestCol = latest && latest.collectionRows && latest.collectionRows[latest.collectionRows.length - 1];
-
       return `
         <div class="kpi-grid">
           <div class="kpi-box">
@@ -1359,37 +1248,32 @@
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">115 年 03 月～12 月歷次例會重點一覽</h2>
+            <h2 class="card-title">每月使用狀況跨月比較（公設使用／大公用電／電動車電表）</h2>
             <button class="btn btn-teal" id="go-meetings-btn">前往例會紀錄與開會編輯</button>
           </div>
           <div class="table-scroll">
-            <table class="bordered-table">
+            <table>
               <thead>
                 <tr>
-                  <th>月份</th>
-                  <th>會議時間</th>
-                  <th>統計基準日</th>
-                  <th>入住率／戶數</th>
-                  <th>出席人數</th>
-                  <th>管理費收繳概況</th>
-                  <th>狀態</th>
+                  <th>公設使用期間</th>
+                  <th>健身房</th>
+                  <th>媽媽教室(包場)</th>
+                  <th>媽媽教室(扣點/空調)</th>
+                  <th>空中酒吧</th>
+                  <th>備註</th>
                 </tr>
               </thead>
               <tbody>
-                ${db.meetings.map((m) => {
-                  const col = latestCol ? `${latestCol.term}：已收 ${latestCol.received} / 應收 ${latestCol.receivable}（未繳 ${latestCol.unpaidUnits}）` : "";
-                  return `
-                    <tr>
-                      <td><strong>${esc(m.month)}</strong></td>
-                      <td>${esc(m.dateTime)}</td>
-                      <td>${esc(m.statDate)}</td>
-                      <td>${esc(m.units.rate)}（入住 ${esc(m.units.occupied)} 戶）</td>
-                      <td>應到 ${esc(m.shouldAttend)}／實到 ${esc(m.presentCount)}／委託 ${esc(m.proxyCount)}</td>
-                      <td>${esc(col)}</td>
-                      <td><span class="badge ${m.status === "official" ? "badge-official" : "badge-draft"}">${m.status === "official" ? "正式會議紀錄" : "會前草案・尚未成會"}</span></td>
-                    </tr>
-                  `;
-                }).join("")}
+                ${DEFAULT_FACILITY_USE.map((r) => `
+                  <tr>
+                    <td><strong>${esc(r.period)}</strong></td>
+                    <td>${esc(r.gym)}</td>
+                    <td>${esc(r.classBook)}</td>
+                    <td>${esc(r.classPoint)}</td>
+                    <td>${esc(r.bar)}</td>
+                    <td>${esc(r.note)}</td>
+                  </tr>
+                `).join("")}
               </tbody>
             </table>
           </div>
@@ -1424,6 +1308,7 @@
           </aside>
 
           <div>
+            <!-- 會議基本資料與主席致詞（對齊會議資料表頭） -->
             <div class="card">
               <div class="card-head">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -1439,73 +1324,143 @@
                 </div>
               </div>
 
-              <table class="bordered-table">
-                <tbody>
-                  <tr>
-                    <th style="width: 130px;">會議時間</th>
-                    <td><input type="text" data-mfield="dateTime" value="${esc(cur.dateTime)}" /></td>
-                    <th style="width: 130px;">會議地點</th>
-                    <td><input type="text" data-mfield="location" value="${esc(cur.location)}" /></td>
-                  </tr>
-                  <tr>
-                    <th>主席</th>
-                    <td><input type="text" data-mfield="chair" value="${esc(cur.chair)}" /></td>
-                    <th>紀錄</th>
-                    <td><input type="text" data-mfield="recorder" value="${esc(cur.recorder)}" /></td>
-                  </tr>
-                  <tr>
-                    <th>出席人數</th>
-                    <td colspan="3">
-                      <div class="mini-grid">
-                        <div class="mini-box"><div class="mini-label">應出席</div><input type="text" data-mfield="shouldAttend" value="${esc(cur.shouldAttend)}" /></div>
-                        <div class="mini-box"><div class="mini-label">實際出席</div><input type="text" data-mfield="presentCount" value="${esc(cur.presentCount)}" /></div>
-                        <div class="mini-box"><div class="mini-label">委託出席</div><input type="text" data-mfield="proxyCount" value="${esc(cur.proxyCount)}" /></div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>出席委員</th>
-                    <td colspan="3"><input type="text" data-mfield="members" value="${esc(cur.members)}" /></td>
-                  </tr>
-                  <tr>
-                    <th>列席人員</th>
-                    <td colspan="3"><input type="text" data-mfield="attendees" value="${esc(cur.attendees)}" /></td>
-                  </tr>
-                  <tr>
-                    <th>統計基準日</th>
-                    <td><input type="text" data-mfield="statDate" value="${esc(cur.statDate)}" /></td>
-                    <th>下次會議時間</th>
-                    <td><input type="text" data-mfield="nextMeeting" value="${esc(cur.nextMeeting)}" /></td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="table-scroll">
+                <table>
+                  <tbody>
+                    <tr>
+                      <th style="width: 120px;">會議時間</th>
+                      <td colspan="3"><input type="text" data-mfield="dateTime" value="${esc(cur.dateTime)}" /></td>
+                    </tr>
+                    <tr>
+                      <th>會議地點</th>
+                      <td colspan="3"><input type="text" data-mfield="location" value="${esc(cur.location)}" /></td>
+                    </tr>
+                    <tr>
+                      <th>主席</th>
+                      <td><input type="text" data-mfield="chair" value="${esc(cur.chair)}" /></td>
+                      <th style="width: 90px;">紀錄</th>
+                      <td><input type="text" data-mfield="recorder" value="${esc(cur.recorder)}" /></td>
+                    </tr>
+                    <tr>
+                      <th>出席委員</th>
+                      <td colspan="3"><input type="text" data-mfield="members" value="${esc(cur.members)}" /></td>
+                    </tr>
+                    <tr>
+                      <th>列席人員</th>
+                      <td colspan="3"><input type="text" data-mfield="attendees" value="${esc(cur.attendees)}" /></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sec-heading">壹、主席致詞</div>
+              <div class="speech-box">
+                感謝各位委員撥冗出席會議。本次會議應出席委員
+                <input type="text" class="inline-input" data-mfield="shouldAttend" value="${esc(cur.shouldAttend)}" /> 員，
+                實際出席委員 <input type="text" class="inline-input" data-mfield="presentCount" value="${esc(cur.presentCount)}" /> 員，
+                委託出席 <input type="text" class="inline-input" data-mfield="proxyCount" value="${esc(cur.proxyCount)}" /> 員，
+                計 <input type="text" class="inline-input" data-mfield="totalAttend" value="${esc(cur.totalAttend)}" /> 員，
+                已達法定開議人數，會議主席宣布開會。
+              </div>
             </div>
 
-            <!-- 獨立卡片 1：財務明細 -->
+            <!-- 獨立卡片 1：社區概況（一、社區概況表） -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">財務明細（逐月資金與餘額表）</h3>
-                <button class="btn no-print" data-add-row="financeRows">+ 新增一列</button>
+                <h3 class="card-title">一、社區概況</h3>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--ink-muted);">
+                  <span>統計至</span>
+                  <input type="text" class="inline-input" style="width: 140px;" data-mfield="statDate" value="${esc(cur.statDate)}" />
+                </div>
               </div>
               <div class="table-scroll">
-                <table class="bordered-table">
+                <table>
+                  <tbody>
+                    <tr>
+                      <th style="width: 120px;">總戶數</th>
+                      <td><input type="text" data-ufield="total" value="${esc(cur.units.total)}" /></td>
+                      <th style="width: 120px;">入住率</th>
+                      <td colspan="2"><input type="text" data-ufield="rate" value="${esc(cur.units.rate)}" /></td>
+                    </tr>
+                    <tr>
+                      <th>承租戶數</th>
+                      <td><input type="text" data-ufield="rented" value="${esc(cur.units.rented)}" /></td>
+                      <th>入住戶數</th>
+                      <td><input type="text" data-ufield="occupied" value="${esc(cur.units.occupied)}" /></td>
+                      <td style="width: 220px;">
+                        <span style="font-size: 0.78rem; color: var(--ink-muted); font-weight: 700;">裝潢中：</span>
+                        <input type="text" class="inline-input" style="width: 120px;" data-ufield="decorating" value="${esc(cur.units.decorating)}" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>未售戶數</th>
+                      <td><input type="text" data-ufield="unsold" value="${esc(cur.units.unsold)}" /></td>
+                      <td colspan="3"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 獨立卡片 2：公設使用狀況（每月使用表＋跨月比較） -->
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">二、公設使用狀況（每月使用紀錄與跨月比較｜單位：次／元）</h3>
+                <button class="btn no-print" data-add-row="facilityUseRows">+ 新增使用期間</button>
+              </div>
+              <div class="table-scroll">
+                <table>
                   <thead>
                     <tr>
-                      <th style="width: 155px;">月份／基準</th>
-                      <th>帳戶／定存／零用金明細</th>
-                      <th style="width: 135px;">資金合計</th>
-                      <th style="width: 210px;">備註說明</th>
-                      <th class="no-print" style="width: 64px;">刪除</th>
+                      <th>使用期間</th>
+                      <th>健身房</th>
+                      <th>媽媽教室(包場)</th>
+                      <th>媽媽教室(扣點)+空調使用費</th>
+                      <th>空中酒吧</th>
+                      <th>備註</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
                     </tr>
                   </thead>
                   <tbody>
-                    ${cur.financeRows.map((row, rIdx) => `
+                    ${cur.facilityUseRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" class="cell-input" data-tbl="financeRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="financeRows" data-r="${rIdx}" data-k="account" value="${esc(row.account)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="financeRows" data-r="${rIdx}" data-k="balance" value="${esc(row.balance)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="financeRows" data-r="${rIdx}" data-k="note" value="${esc(row.note)}" /></td>
-                        <td class="no-print"><button class="btn btn-red" data-del-row="financeRows" data-r="${rIdx}">刪</button></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="gym" value="${esc(row.gym)}" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="classBook" value="${esc(row.classBook)}" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="classPoint" value="${esc(row.classPoint)}" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="bar" value="${esc(row.bar)}" /></td>
+                        <td><input type="text" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="note" value="${esc(row.note)}" /></td>
+                        <td class="no-print"><button class="btn btn-red" data-del-row="facilityUseRows" data-r="${rIdx}">刪</button></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sec-heading">三、信件／包裹收／領狀況（筆數）</div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>收/領期間</th>
+                      <th>掛號(含雙掛)</th>
+                      <th>包裹</th>
+                      <th>寄物</th>
+                      <th>現金</th>
+                      <th>退貨</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${cur.mailLogRows.map((row, rIdx) => `
+                      <tr>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="state" value="${esc(row.state)}" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="reg" value="${esc(row.reg)}" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="pkg" value="${esc(row.pkg)}" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="keep" value="${esc(row.keep)}" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="cash" value="${esc(row.cash)}" /></td>
+                        <td><input type="text" data-tbl="mailLogRows" data-r="${rIdx}" data-k="ret" value="${esc(row.ret)}" /></td>
+                        <td class="no-print"><button class="btn btn-red" data-del-row="mailLogRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
                   </tbody>
@@ -1513,70 +1468,32 @@
               </div>
             </div>
 
-            <!-- 獨立卡片 2：管理費收繳概況 -->
+            <!-- 獨立卡片 3：大公電表（每月度數與需量表） -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">管理費收繳概況（各期／各月收繳明細表）</h3>
-                <button class="btn no-print" data-add-row="collectionRows">+ 新增一列</button>
+                <h3 class="card-title">四、大公用電度數（每月用電表）</h3>
+                <button class="btn no-print" data-add-row="commonElecRows">+ 新增月份</button>
               </div>
               <div class="table-scroll">
-                <table class="bordered-table">
+                <table>
                   <thead>
                     <tr>
-                      <th style="width: 195px;">收繳期別／統計日</th>
-                      <th style="width: 130px;">應收總額</th>
-                      <th style="width: 130px;">已收總額</th>
-                      <th style="width: 120px;">未繳金額</th>
-                      <th style="width: 175px;">未繳戶數／戶別</th>
-                      <th>備註</th>
-                      <th class="no-print" style="width: 64px;">刪除</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${cur.collectionRows.map((row, rIdx) => `
-                      <tr>
-                        <td><input type="text" class="cell-input" data-tbl="collectionRows" data-r="${rIdx}" data-k="term" value="${esc(row.term)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="collectionRows" data-r="${rIdx}" data-k="receivable" value="${esc(row.receivable)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="collectionRows" data-r="${rIdx}" data-k="received" value="${esc(row.received)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="collectionRows" data-r="${rIdx}" data-k="unpaidAmt" value="${esc(row.unpaidAmt)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="collectionRows" data-r="${rIdx}" data-k="unpaidUnits" value="${esc(row.unpaidUnits)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="collectionRows" data-r="${rIdx}" data-k="note" value="${esc(row.note)}" /></td>
-                        <td class="no-print"><button class="btn btn-red" data-del-row="collectionRows" data-r="${rIdx}">刪</button></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- 獨立卡片 3：大公電表 -->
-            <div class="card">
-              <div class="card-head">
-                <h3 class="card-title">大公電表（每月用電度數與需量表）</h3>
-                <button class="btn no-print" data-add-row="commonElecRows">+ 新增一列</button>
-              </div>
-              <div class="table-scroll">
-                <table class="bordered-table">
-                  <thead>
-                    <tr>
-                      <th style="width: 105px;">月份</th>
-                      <th style="width: 195px;">計費期間</th>
-                      <th style="width: 105px;">契約容量</th>
-                      <th style="width: 105px;">最高需量</th>
-                      <th style="width: 110px;">度數</th>
-                      <th>備註</th>
-                      <th class="no-print" style="width: 64px;">刪除</th>
+                      <th>契約容量</th>
+                      <th>經常最高需量</th>
+                      <th>月份</th>
+                      <th>計費期間</th>
+                      <th>度數</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
                     </tr>
                   </thead>
                   <tbody>
                     ${cur.commonElecRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" class="cell-input" data-tbl="commonElecRows" data-r="${rIdx}" data-k="month" value="${esc(row.month)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="commonElecRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="commonElecRows" data-r="${rIdx}" data-k="capKw" value="${esc(row.capKw)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="commonElecRows" data-r="${rIdx}" data-k="maxKw" value="${esc(row.maxKw)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="commonElecRows" data-r="${rIdx}" data-k="kwh" value="${esc(row.kwh)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="commonElecRows" data-r="${rIdx}" data-k="note" value="${esc(row.note)}" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="cap" value="${esc(row.cap)}" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="max" value="${esc(row.max)}" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="month" value="${esc(row.month)}" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
+                        <td><input type="text" data-tbl="commonElecRows" data-r="${rIdx}" data-k="kwh" value="${esc(row.kwh)}" /></td>
                         <td class="no-print"><button class="btn btn-red" data-del-row="commonElecRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
@@ -1585,69 +1502,100 @@
               </div>
             </div>
 
-            <!-- 獨立卡片 4：電動車電表 -->
+            <!-- 獨立卡片 4：電動車電表（B1-B3 電動車電表度數表） -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">電動車電表（每月 B1F～B3F 電表度數與費用表）</h3>
-                <button class="btn no-print" data-add-row="evMeterRows">+ 新增一列</button>
+                <h3 class="card-title">五、B1~B3 電動車電表度數</h3>
+                <button class="btn no-print" data-add-row="evMeterRows">+ 新增電表列</button>
               </div>
               <div class="table-scroll">
-                <table class="bordered-table">
+                <table>
                   <thead>
                     <tr>
-                      <th style="width: 215px;">月份／計費期間</th>
-                      <th>B1F 電表（度／金額）</th>
-                      <th>B2F 電表（度／金額）</th>
-                      <th>B3F 電表（度／金額）</th>
-                      <th style="width: 140px;">備註</th>
-                      <th class="no-print" style="width: 64px;">刪除</th>
+                      <th>樓層/電表號</th>
+                      <th>各樓層充電樁數量</th>
+                      <th>計費期間</th>
+                      <th>度數</th>
+                      <th>應繳金額</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
                     </tr>
                   </thead>
                   <tbody>
                     ${cur.evMeterRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" class="cell-input" data-tbl="evMeterRows" data-r="${rIdx}" data-k="month" value="${esc(row.month)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="evMeterRows" data-r="${rIdx}" data-k="b1" value="${esc(row.b1)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="evMeterRows" data-r="${rIdx}" data-k="b2" value="${esc(row.b2)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="evMeterRows" data-r="${rIdx}" data-k="b3" value="${esc(row.b3)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="evMeterRows" data-r="${rIdx}" data-k="note" value="${esc(row.note)}" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="floorMeter" value="${esc(row.floorMeter)}" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="poles" value="${esc(row.poles)}" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="kwh" value="${esc(row.kwh)}" /></td>
+                        <td><input type="text" data-tbl="evMeterRows" data-r="${rIdx}" data-k="amount" value="${esc(row.amount)}" /></td>
                         <td class="no-print"><button class="btn btn-red" data-del-row="evMeterRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
+                    <tr>
+                      <td><strong>B1F 車位：</strong><input type="text" class="inline-input" style="width: 140px;" data-evpole="b1" value="${esc(cur.evPolesNote.b1)}" /></td>
+                      <td colspan="2"><strong>B2F 車位：</strong><input type="text" class="inline-input" style="width: 170px;" data-evpole="b2" value="${esc(cur.evPolesNote.b2)}" /></td>
+                      <td colspan="3"><strong>B3F 車位：</strong><input type="text" class="inline-input" style="width: 170px;" data-evpole="b3" value="${esc(cur.evPolesNote.b3)}" /></td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
             </div>
 
-            <!-- 獨立卡片 5：公設使用狀況 -->
+            <!-- 獨立卡片 5：財務明細與管理費收繳概況 -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">公設使用狀況（每月健身房、媽媽教室與空中酒吧使用表）</h3>
-                <button class="btn no-print" data-add-row="facilityUseRows">+ 新增一列</button>
+                <h3 class="card-title">財務明細</h3>
+                <button class="btn no-print" data-add-row="financeRows">+ 新增帳戶列</button>
               </div>
               <div class="table-scroll">
-                <table class="bordered-table">
+                <table>
                   <thead>
                     <tr>
-                      <th style="width: 210px;">使用期間／期別</th>
-                      <th style="width: 110px;">健身房</th>
-                      <th style="width: 150px;">媽媽教室(包場)</th>
-                      <th style="width: 175px;">媽媽教室(扣點/空調)</th>
-                      <th style="width: 120px;">空中酒吧</th>
+                      <th>行庫／項目名稱</th>
+                      <th>類別</th>
+                      <th>金額</th>
                       <th>備註</th>
-                      <th class="no-print" style="width: 64px;">刪除</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
                     </tr>
                   </thead>
                   <tbody>
-                    ${cur.facilityUseRows.map((row, rIdx) => `
+                    ${cur.financeRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" class="cell-input" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="gym" value="${esc(row.gym)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="classBook" value="${esc(row.classBook)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="classPoint" value="${esc(row.classPoint)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="bar" value="${esc(row.bar)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="facilityUseRows" data-r="${rIdx}" data-k="note" value="${esc(row.note)}" /></td>
-                        <td class="no-print"><button class="btn btn-red" data-del-row="facilityUseRows" data-r="${rIdx}">刪</button></td>
+                        <td><input type="text" data-tbl="financeRows" data-r="${rIdx}" data-k="bank" value="${esc(row.bank)}" /></td>
+                        <td><input type="text" data-tbl="financeRows" data-r="${rIdx}" data-k="kind" value="${esc(row.kind)}" /></td>
+                        <td><input type="text" data-tbl="financeRows" data-r="${rIdx}" data-k="amount" value="${esc(row.amount)}" /></td>
+                        <td><input type="text" data-tbl="financeRows" data-r="${rIdx}" data-k="remark" value="${esc(row.remark)}" /></td>
+                        <td class="no-print"><button class="btn btn-red" data-del-row="financeRows" data-r="${rIdx}">刪</button></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sec-heading">管理費收繳概況</div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>期別</th>
+                      <th>總應收總額</th>
+                      <th>已收總額</th>
+                      <th>未繳總額</th>
+                      <th>未繳戶數</th>
+                      <th>備註</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${cur.collectionRows.map((row, rIdx) => `
+                      <tr>
+                        <td><input type="text" data-tbl="collectionRows" data-r="${rIdx}" data-k="term" value="${esc(row.term)}" /></td>
+                        <td><input type="text" data-tbl="collectionRows" data-r="${rIdx}" data-k="receivable" value="${esc(row.receivable)}" /></td>
+                        <td><input type="text" data-tbl="collectionRows" data-r="${rIdx}" data-k="received" value="${esc(row.received)}" /></td>
+                        <td><input type="text" data-tbl="collectionRows" data-r="${rIdx}" data-k="unpaidAmt" value="${esc(row.unpaidAmt)}" /></td>
+                        <td><input type="text" data-tbl="collectionRows" data-r="${rIdx}" data-k="unpaidUnits" value="${esc(row.unpaidUnits)}" /></td>
+                        <td><input type="text" data-tbl="collectionRows" data-r="${rIdx}" data-k="remark" value="${esc(row.remark)}" /></td>
+                        <td class="no-print"><button class="btn btn-red" data-del-row="collectionRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
                   </tbody>
@@ -1655,40 +1603,93 @@
               </div>
             </div>
 
-            <!-- 獨立卡片 6：工作報告 -->
+            <!-- 獨立卡片 6：工作報告與保養維護表 -->
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">工作報告（每月重點工作與辦理進度表）</h3>
-                <button class="btn no-print" data-add-row="workReportRows">+ 新增一列</button>
+                <h3 class="card-title">工作報告（決議執行情形／工作事項）</h3>
+                <button class="btn no-print" data-add-row="workReportRows">+ 新增工作事項</button>
               </div>
               <div class="table-scroll">
-                <table class="bordered-table">
+                <table>
                   <thead>
                     <tr>
-                      <th style="width: 155px;">月份</th>
-                      <th style="width: 210px;">工作項目</th>
+                      <th>工作事項</th>
                       <th>執行過程暨辦理結果</th>
-                      <th style="width: 120px;">完成狀況</th>
-                      <th class="no-print" style="width: 64px;">刪除</th>
+                      <th>完成狀況</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
                     </tr>
                   </thead>
                   <tbody>
                     ${cur.workReportRows.map((row, rIdx) => `
                       <tr>
-                        <td><input type="text" class="cell-input" data-tbl="workReportRows" data-r="${rIdx}" data-k="month" value="${esc(row.month)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="workReportRows" data-r="${rIdx}" data-k="item" value="${esc(row.item)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="workReportRows" data-r="${rIdx}" data-k="detail" value="${esc(row.detail)}" /></td>
-                        <td><input type="text" class="cell-input" data-tbl="workReportRows" data-r="${rIdx}" data-k="status" value="${esc(row.status)}" /></td>
+                        <td><input type="text" data-tbl="workReportRows" data-r="${rIdx}" data-k="item" value="${esc(row.item)}" /></td>
+                        <td><input type="text" data-tbl="workReportRows" data-r="${rIdx}" data-k="process" value="${esc(row.process)}" /></td>
+                        <td><input type="text" data-tbl="workReportRows" data-r="${rIdx}" data-k="status" value="${esc(row.status)}" /></td>
                         <td class="no-print"><button class="btn btn-red" data-del-row="workReportRows" data-r="${rIdx}">刪</button></td>
                       </tr>
                     `).join("")}
                   </tbody>
                 </table>
               </div>
+
+              <div class="sec-heading">六、合約廠商保養維護日期表</div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>項次</th>
+                      <th>專責廠商-保養設備</th>
+                      <th>保養次數</th>
+                      <th>日期</th>
+                      <th>備註</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${cur.maintScheduleRows.map((row, rIdx) => `
+                      <tr>
+                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="no" value="${esc(row.no)}" /></td>
+                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="vendor" value="${esc(row.vendor)}" /></td>
+                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="freq" value="${esc(row.freq)}" /></td>
+                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="dates" value="${esc(row.dates)}" /></td>
+                        <td><input type="text" data-tbl="maintScheduleRows" data-r="${rIdx}" data-k="remark" value="${esc(row.remark)}" /></td>
+                        <td class="no-print"><button class="btn btn-red" data-del-row="maintScheduleRows" data-r="${rIdx}">刪</button></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sec-heading">七、廠商合約/社區概況</div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>廠商</th>
+                      <th>合約期間</th>
+                      <th>合約金額</th>
+                      <th>備註</th>
+                      <th class="no-print" style="width: 60px;">刪除</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${cur.vendorOverviewRows.map((row, rIdx) => `
+                      <tr>
+                        <td><input type="text" data-tbl="vendorOverviewRows" data-r="${rIdx}" data-k="vendor" value="${esc(row.vendor)}" /></td>
+                        <td><input type="text" data-tbl="vendorOverviewRows" data-r="${rIdx}" data-k="period" value="${esc(row.period)}" /></td>
+                        <td><input type="text" data-tbl="vendorOverviewRows" data-r="${rIdx}" data-k="amount" value="${esc(row.amount)}" /></td>
+                        <td><input type="text" data-tbl="vendorOverviewRows" data-r="${rIdx}" data-k="remark" value="${esc(row.remark)}" /></td>
+                        <td class="no-print"><button class="btn btn-red" data-del-row="vendorOverviewRows" data-r="${rIdx}">刪</button></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
+            <!-- 議題討論與規約修訂／增訂並排對照 -->
             <div class="card">
-              <div class="card-head"><h3 class="card-title">議題討論與規約修訂／增訂並排對照</h3></div>
+              <div class="card-head"><h3 class="card-title">參、議題討論與規約修訂／增訂並排對照</h3></div>
               ${cur.agendas.map((ag, i) => `
                 <div class="agenda-box">
                   <div class="agenda-top">
@@ -1718,9 +1719,14 @@
                 </div>
               `).join("")}
 
-              <div class="agenda-box" style="margin-bottom: 0;">
+              <div class="agenda-box" style="margin-bottom: 10px;">
                 <div style="font-weight: 700; margin-bottom: 6px;">肆、臨時動議</div>
                 <textarea data-mfield="motion">${esc(cur.motion)}</textarea>
+              </div>
+
+              <div>
+                <span style="font-weight: 700; font-size: 0.9rem;">伍、下次會議時間：</span>
+                <input type="text" class="inline-input" style="width: 240px;" data-mfield="nextMeeting" value="${esc(cur.nextMeeting)}" />
               </div>
             </div>
           </div>
@@ -1739,7 +1745,7 @@
               <div class="card-sub">依據 115 年 12 月例會資料彙整，含建設保固、電梯／機電／清潔／環保合約及水井／宜居陽台法定申報時程</div>
             </div>
             <div class="no-print" style="display: flex; align-items: center; gap: 8px;">
-              <select id="contract-filter-select">
+              <select id="contract-filter-select" style="width: auto;">
                 <option value="ALL" ${db.cFilter === "ALL" ? "selected" : ""}>全部項目 (${db.contracts.length} 項)</option>
                 <option value="warning" ${db.cFilter === "warning" ? "selected" : ""}>近期到期/議約</option>
                 <option value="normal" ${db.cFilter === "normal" ? "selected" : ""}>正常履約中</option>
@@ -1795,7 +1801,7 @@
           </div>
 
           <div class="table-scroll">
-            <table class="bordered-table">
+            <table>
               <thead>
                 <tr>
                   <th>報修日期</th>
@@ -1860,104 +1866,118 @@
             <div style="font-weight: 700;">${esc(m.title)}（${m.status === "official" ? "正式會議紀錄" : "會前草案"}）</div>
           </div>
 
-          <table class="bordered-table" style="margin-bottom: 14px;">
+          <table>
             <tbody>
-              <tr>
-                <th style="width: 130px;">會議時間</th>
-                <td>${esc(m.dateTime)}</td>
-                <th style="width: 130px;">會議地點</th>
-                <td>${esc(m.location)}</td>
-              </tr>
-              <tr>
-                <th>主席</th>
-                <td>${esc(m.chair)}</td>
-                <th>紀錄</th>
-                <td>${esc(m.recorder)}</td>
-              </tr>
-              <tr>
-                <th>出席人數</th>
-                <td colspan="3">應出席 ${esc(m.shouldAttend)}｜實際出席 ${esc(m.presentCount)}｜委託出席 ${esc(m.proxyCount)}</td>
-              </tr>
-              <tr>
-                <th>出席委員</th>
-                <td colspan="3">${esc(m.members)}</td>
-              </tr>
-              <tr>
-                <th>列席人員</th>
-                <td colspan="3">${esc(m.attendees)}</td>
-              </tr>
+              <tr><th>會議時間</th><td colspan="3">${esc(m.dateTime)}</td></tr>
+              <tr><th>會議地點</th><td colspan="3">${esc(m.location)}</td></tr>
+              <tr><th>主席</th><td>${esc(m.chair)}</td><th>紀錄</th><td>${esc(m.recorder)}</td></tr>
+              <tr><th>出席委員</th><td colspan="3">${esc(m.members)}</td></tr>
+              <tr><th>列席人員</th><td colspan="3">${esc(m.attendees)}</td></tr>
             </tbody>
           </table>
 
-          <h3 style="margin: 14px 0 8px; font-size: 0.96rem;">貳、社區概況、財務報告與管理費收繳（統計至 ${esc(m.statDate)}）</h3>
-          <p style="margin: 0 0 10px; font-size: 0.88rem;">總戶數 ${esc(m.units.total)} 戶｜入住率 ${esc(m.units.rate)}｜入住 ${esc(m.units.occupied)} 戶｜承租 ${esc(m.units.rented)} 戶｜裝潢中 ${esc(m.units.decorating)} 戶｜未售 ${esc(m.units.unsold)} 戶</p>
+          <div class="sec-heading">壹、主席致詞</div>
+          <div class="speech-box">
+            感謝各位委員撥冗出席會議。本次會議應出席委員 ${esc(m.shouldAttend)} 員，實際出席委員 ${esc(m.presentCount)} 員，委託出席 ${esc(m.proxyCount)} 員，計 ${esc(m.totalAttend)} 員，已達法定開議人數，會議主席宣布開會。
+          </div>
 
-          <div style="font-weight: 700; font-size: 0.9rem; margin: 10px 0 6px;">一、財務明細</div>
-          <table class="bordered-table" style="margin-bottom: 12px;">
-            <thead><tr><th>月份／基準</th><th>帳戶／定存／零用金明細</th><th>資金合計</th><th>備註</th></tr></thead>
+          <div class="sec-heading">一、社區概況（統計至 ${esc(m.statDate)}）</div>
+          <table>
             <tbody>
-              ${m.financeRows.map((r) => `<tr><td>${esc(r.period)}</td><td>${esc(r.account)}</td><td>${esc(r.balance)}</td><td>${esc(r.note)}</td></tr>`).join("")}
+              <tr><th>總戶數</th><td>${esc(m.units.total)} 戶</td><th>入住率</th><td colspan="2">${esc(m.units.rate)}</td></tr>
+              <tr><th>承租戶數</th><td>${esc(m.units.rented)} 戶</td><th>入住戶數</th><td>${esc(m.units.occupied)} 戶</td><td>裝潢中：${esc(m.units.decorating)} 戶</td></tr>
+              <tr><th>未售戶數</th><td>${esc(m.units.unsold)} 戶</td><td colspan="3"></td></tr>
             </tbody>
           </table>
 
-          <div style="font-weight: 700; font-size: 0.9rem; margin: 10px 0 6px;">二、管理費收繳概況</div>
-          <table class="bordered-table" style="margin-bottom: 12px;">
-            <thead><tr><th>收繳期別／統計日</th><th>應收總額</th><th>已收總額</th><th>未繳金額</th><th>未繳戶數／戶別</th><th>備註</th></tr></thead>
+          <div class="sec-heading">二、公設使用狀況</div>
+          <table>
+            <thead><tr><th>使用期間</th><th>健身房</th><th>媽媽教室(包場)</th><th>媽媽教室(扣點)+空調使用費</th><th>空中酒吧</th></tr></thead>
             <tbody>
-              ${m.collectionRows.map((r) => `<tr><td>${esc(r.term)}</td><td>${esc(r.receivable)}</td><td>${esc(r.received)}</td><td>${esc(r.unpaidAmt)}</td><td>${esc(r.unpaidUnits)}</td><td>${esc(r.note)}</td></tr>`).join("")}
+              ${m.facilityUseRows.map((r) => `<tr><td>${esc(r.period)}</td><td>${esc(r.gym)}</td><td>${esc(r.classBook)}</td><td>${esc(r.classPoint)}</td><td>${esc(r.bar)}</td></tr>`).join("")}
             </tbody>
           </table>
 
-          <div style="font-weight: 700; font-size: 0.9rem; margin: 10px 0 6px;">三、大公電表</div>
-          <table class="bordered-table" style="margin-bottom: 12px;">
-            <thead><tr><th>月份</th><th>計費期間</th><th>契約容量</th><th>最高需量</th><th>度數</th><th>備註</th></tr></thead>
+          <div class="sec-heading">三、信件／包裹收／領狀況</div>
+          <table>
+            <thead><tr><th>收/領期間</th><th>掛號(含雙掛)</th><th>包裹</th><th>寄物</th><th>現金</th><th>退貨</th></tr></thead>
             <tbody>
-              ${m.commonElecRows.map((r) => `<tr><td>${esc(r.month)}</td><td>${esc(r.period)}</td><td>${esc(r.capKw)}</td><td>${esc(r.maxKw)}</td><td>${esc(r.kwh)}</td><td>${esc(r.note)}</td></tr>`).join("")}
+              ${m.mailLogRows.map((r) => `<tr><td>${esc(r.state)}</td><td>${esc(r.reg)}</td><td>${esc(r.pkg)}</td><td>${esc(r.keep)}</td><td>${esc(r.cash)}</td><td>${esc(r.ret)}</td></tr>`).join("")}
             </tbody>
           </table>
 
-          <div style="font-weight: 700; font-size: 0.9rem; margin: 10px 0 6px;">四、電動車電表</div>
-          <table class="bordered-table" style="margin-bottom: 12px;">
-            <thead><tr><th>月份／計費期間</th><th>B1F 電表</th><th>B2F 電表</th><th>B3F 電表</th><th>備註</th></tr></thead>
+          <div class="sec-heading">四、大公用電度數</div>
+          <table>
+            <thead><tr><th>契約容量</th><th>經常最高需量</th><th>月份</th><th>計費期間</th><th>度數</th></tr></thead>
             <tbody>
-              ${m.evMeterRows.map((r) => `<tr><td>${esc(r.month)}</td><td>${esc(r.b1)}</td><td>${esc(r.b2)}</td><td>${esc(r.b3)}</td><td>${esc(r.note)}</td></tr>`).join("")}
+              ${m.commonElecRows.map((r) => `<tr><td>${esc(r.cap)}</td><td>${esc(r.max)}</td><td>${esc(r.month)}</td><td>${esc(r.period)}</td><td>${esc(r.kwh)}</td></tr>`).join("")}
             </tbody>
           </table>
 
-          <div style="font-weight: 700; font-size: 0.9rem; margin: 10px 0 6px;">五、公設使用狀況</div>
-          <table class="bordered-table" style="margin-bottom: 12px;">
-            <thead><tr><th>使用期間／期別</th><th>健身房</th><th>媽媽教室(包場)</th><th>媽媽教室(扣點/空調)</th><th>空中酒吧</th><th>備註</th></tr></thead>
+          <div class="sec-heading">五、B1~B3 電動車電表度數</div>
+          <table>
+            <thead><tr><th>樓層/電表號</th><th>各樓層充電樁數量</th><th>計費期間</th><th>度數</th><th>應繳金額</th></tr></thead>
             <tbody>
-              ${m.facilityUseRows.map((r) => `<tr><td>${esc(r.period)}</td><td>${esc(r.gym)}</td><td>${esc(r.classBook)}</td><td>${esc(r.classPoint)}</td><td>${esc(r.bar)}</td><td>${esc(r.note)}</td></tr>`).join("")}
+              ${m.evMeterRows.map((r) => `<tr><td>${esc(r.floorMeter)}</td><td>${esc(r.poles)}</td><td>${esc(r.period)}</td><td>${esc(r.kwh)}</td><td>${esc(r.amount)}</td></tr>`).join("")}
+              <tr><td>B1F：${esc(m.evPolesNote.b1)}</td><td colspan="2">B2F：${esc(m.evPolesNote.b2)}</td><td colspan="2">B3F：${esc(m.evPolesNote.b3)}</td></tr>
             </tbody>
           </table>
 
-          <div style="font-weight: 700; font-size: 0.9rem; margin: 10px 0 6px;">六、工作報告</div>
-          <table class="bordered-table" style="margin-bottom: 14px;">
-            <thead><tr><th>月份</th><th>工作項目</th><th>執行過程暨辦理結果</th><th>完成狀況</th></tr></thead>
+          <div class="sec-heading">財務明細與管理費收繳概況</div>
+          <table>
+            <thead><tr><th>行庫／項目名稱</th><th>類別</th><th>金額</th><th>備註</th></tr></thead>
             <tbody>
-              ${m.workReportRows.map((r) => `<tr><td>${esc(r.month)}</td><td>${esc(r.item)}</td><td>${esc(r.detail)}</td><td>${esc(r.status)}</td></tr>`).join("")}
+              ${m.financeRows.map((r) => `<tr><td>${esc(r.bank)}</td><td>${esc(r.kind)}</td><td>${esc(r.amount)}</td><td>${esc(r.remark)}</td></tr>`).join("")}
             </tbody>
           </table>
 
-          <h3 style="margin: 14px 0 8px; font-size: 0.96rem;">參、議題討論</h3>
+          <table style="margin-top: 8px;">
+            <thead><tr><th>期別</th><th>總應收總額</th><th>已收總額</th><th>未繳總額</th><th>未繳戶數</th><th>備註</th></tr></thead>
+            <tbody>
+              ${m.collectionRows.map((r) => `<tr><td>${esc(r.term)}</td><td>${esc(r.receivable)}</td><td>${esc(r.received)}</td><td>${esc(r.unpaidAmt)}</td><td>${esc(r.unpaidUnits)}</td><td>${esc(r.remark)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+
+          <div class="sec-heading">工作報告、六、合約廠商保養維護日期表與七、廠商合約/社區概況</div>
+          <table>
+            <thead><tr><th>工作事項</th><th>執行過程暨辦理結果</th><th>完成狀況</th></tr></thead>
+            <tbody>
+              ${m.workReportRows.map((r) => `<tr><td>${esc(r.item)}</td><td>${esc(r.process)}</td><td>${esc(r.status)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+
+          <table style="margin-top: 8px;">
+            <thead><tr><th>項次</th><th>專責廠商-保養設備</th><th>保養次數</th><th>日期</th><th>備註</th></tr></thead>
+            <tbody>
+              ${m.maintScheduleRows.map((r) => `<tr><td>${esc(r.no)}</td><td>${esc(r.vendor)}</td><td>${esc(r.freq)}</td><td>${esc(r.dates)}</td><td>${esc(r.remark)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+
+          <table style="margin-top: 8px;">
+            <thead><tr><th>廠商</th><th>合約期間</th><th>合約金額</th><th>備註</th></tr></thead>
+            <tbody>
+              ${m.vendorOverviewRows.map((r) => `<tr><td>${esc(r.vendor)}</td><td>${esc(r.period)}</td><td>${esc(r.amount)}</td><td>${esc(r.remark)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+
+          <div class="sec-heading">參、議題討論</div>
           ${m.agendas.map((ag) => `
-            <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
+            <div style="border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
               <div style="font-weight: 700; margin-bottom: 4px;">${esc(ag.title)}</div>
-              <div style="font-size: 0.88rem; margin-bottom: 6px;">說明：${brText(ag.desc)}</div>
+              <div style="font-size: 0.86rem; margin-bottom: 6px;">說明：${brText(ag.desc)}</div>
               ${ag.isRule ? `
                 <div class="compare-grid" style="margin: 8px 0;">
-                  <div class="compare-col"><div class="compare-head">修訂／增訂前</div><div style="font-size: 0.85rem;">${brText(ag.beforeRule)}</div></div>
-                  <div class="compare-col is-after"><div class="compare-head">修訂／增訂後</div><div style="font-size: 0.85rem;">${brText(ag.afterRule)}</div></div>
+                  <div class="compare-col"><div class="compare-head">修訂／增訂前</div><div style="font-size: 0.84rem;">${brText(ag.beforeRule)}</div></div>
+                  <div class="compare-col is-after"><div class="compare-head">修訂／增訂後</div><div style="font-size: 0.84rem;">${brText(ag.afterRule)}</div></div>
                 </div>
               ` : ""}
-              <div style="font-size: 0.88rem; font-weight: 600;">決議：${brText(ag.decision)}</div>
+              <div style="font-size: 0.86rem; font-weight: 600;">決議：${brText(ag.decision)}</div>
             </div>
           `).join("")}
 
-          <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
+          <div style="border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px;">
             <div style="font-weight: 700; margin-bottom: 4px;">肆、臨時動議</div>
-            <div style="font-size: 0.88rem;">${brText(m.motion)}</div>
+            <div style="font-size: 0.86rem;">${brText(m.motion)}</div>
           </div>
 
           <div style="font-size: 0.9rem; font-weight: 600;">伍、下次會議時間：${esc(m.nextMeeting)}</div>
@@ -1970,24 +1990,27 @@
     }
 
     function newEmptyRow(tblName) {
-      if (tblName === "financeRows") return { period: "", account: "", balance: "", note: "" };
-      if (tblName === "collectionRows") return { term: "", receivable: "", received: "", unpaidAmt: "", unpaidUnits: "", note: "" };
-      if (tblName === "commonElecRows") return { month: "", period: "", capKw: "", maxKw: "", kwh: "", note: "" };
-      if (tblName === "evMeterRows") return { month: "", b1: "", b2: "", b3: "", note: "" };
       if (tblName === "facilityUseRows") return { period: "", gym: "", classBook: "", classPoint: "", bar: "", note: "" };
-      return { month: "", item: "", detail: "", status: "" };
+      if (tblName === "mailLogRows") return { state: "", reg: "", pkg: "", keep: "", cash: "", ret: "" };
+      if (tblName === "commonElecRows") return { cap: "", max: "", month: "", period: "", kwh: "" };
+      if (tblName === "evMeterRows") return { floorMeter: "", poles: "", period: "", kwh: "", amount: "" };
+      if (tblName === "maintScheduleRows") return { no: "", vendor: "", freq: "", dates: "", remark: "" };
+      if (tblName === "vendorOverviewRows") return { vendor: "", period: "", amount: "", remark: "" };
+      if (tblName === "financeRows") return { bank: "", kind: "", amount: "", remark: "" };
+      if (tblName === "collectionRows") return { term: "", receivable: "", received: "", unpaidAmt: "", unpaidUnits: "", remark: "" };
+      return { item: "", process: "", status: "" };
     }
 
     function openFinalize() {
       const m = db.meetings.find((item) => item.id === db.selectedId);
       if (!m) return;
       targetFinId = m.id;
-      document.getElementById("f-should").value = m.shouldAttend.includes("尚未成會") ? "5員" : m.shouldAttend;
-      document.getElementById("f-present").value = m.presentCount.includes("尚未成會") ? "" : m.presentCount;
-      document.getElementById("f-proxy").value = m.proxyCount.includes("尚未成會") ? "" : m.proxyCount;
+      document.getElementById("f-should").value = m.shouldAttend || "5";
+      document.getElementById("f-present").value = m.presentCount || "";
+      document.getElementById("f-proxy").value = m.proxyCount || "";
       document.getElementById("f-next").value = m.nextMeeting;
-      document.getElementById("f-members").value = m.members.includes("尚未成會") ? "" : m.members;
-      document.getElementById("f-attendees").value = m.attendees.includes("尚未成會") ? "" : m.attendees;
+      document.getElementById("f-members").value = m.members || "";
+      document.getElementById("f-attendees").value = m.attendees || "";
       document.getElementById("f-motion").value = m.motion.includes("尚未成會") ? "" : m.motion;
 
       document.getElementById("f-agendas").innerHTML = m.agendas.map((ag, idx) => `
@@ -2016,6 +2039,11 @@
       m.shouldAttend = document.getElementById("f-should").value.trim() || m.shouldAttend;
       m.presentCount = document.getElementById("f-present").value.trim() || m.presentCount;
       m.proxyCount = document.getElementById("f-proxy").value.trim() || m.proxyCount;
+      const nS = Number(m.shouldAttend) || 0;
+      const nP = Number(m.presentCount) || 0;
+      const nX = Number(m.proxyCount) || 0;
+      if (nP + nX > 0) m.totalAttend = String(nP + nX);
+      else if (nS > 0) m.totalAttend = String(nS);
       m.nextMeeting = document.getElementById("f-next").value.trim() || m.nextMeeting;
       m.members = document.getElementById("f-members").value.trim() || m.members;
       m.attendees = document.getElementById("f-attendees").value.trim() || m.attendees;
@@ -2148,6 +2176,13 @@
         });
       });
 
+      document.querySelectorAll("[data-evpole]").forEach((el) => {
+        el.addEventListener("input", () => {
+          cur.evPolesNote[el.dataset.evpole] = el.value;
+          saveDb();
+        });
+      });
+
       document.querySelectorAll("[data-tbl]").forEach((el) => {
         el.addEventListener("input", () => {
           const tbl = el.dataset.tbl;
@@ -2178,7 +2213,7 @@
           const r = Number(btn.dataset.r);
           if (!cur[tbl] || !cur[tbl][r]) return;
           const row = cur[tbl][r];
-          const label = row.period || row.term || row.month || `第 ${r + 1} 列`;
+          const label = row.period || row.term || row.month || row.bank || row.item || row.vendor || `第 ${r + 1} 列`;
           askDelete("確認刪除此列資料", "是否確定刪除此筆表格資料？", label, () => {
             cur[tbl].splice(r, 1);
             saveDb();
