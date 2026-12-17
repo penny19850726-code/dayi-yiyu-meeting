@@ -244,7 +244,7 @@
     }
 
     .period-tag-input {
-      width: 210px !important;
+      width: 220px !important;
       display: inline-block !important;
       padding: 4px 9px !important;
       font-size: 0.82rem !important;
@@ -678,7 +678,7 @@
   <div class="toast-box" id="toast-box"></div>
 
   <script>
-    const DATA_KEY = "dayi_yiyu_custom_sections_v7";
+    const DATA_KEY = "dayi_yiyu_stable_v8";
     const COLLAPSE_KEY = "dayi_yiyu_sidebar_v1";
 
     function cloneDefault(obj) {
@@ -756,7 +756,7 @@
     }
 
     const DEFAULT_DATA = {
-      tab: "meetings",
+      tab: "dashboard",
       selectedId: "m-115-12",
       cFilter: "ALL",
       rFilter: "ALL",
@@ -1004,7 +1004,7 @@
       const base = cloneDefault(DEFAULT_DATA);
       if (!parsed || typeof parsed !== "object") return base;
       const validTabs = ["dashboard", "meetings", "contracts", "repairs", "rules"];
-      const tab = validTabs.includes(parsed.tab) ? parsed.tab : "meetings";
+      const tab = validTabs.includes(parsed.tab) ? parsed.tab : "dashboard";
       const meetings = Array.isArray(parsed.meetings) && parsed.meetings.length > 0
         ? parsed.meetings.map((m, idx) => {
             const fb = base.meetings[idx] || base.meetings[base.meetings.length - 1];
@@ -1291,7 +1291,6 @@
           </aside>
 
           <div>
-            <!-- 會議基本資料與主席致詞 -->
             <div class="card">
               <div class="card-head">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -1347,7 +1346,6 @@
               </div>
             </div>
 
-            <!-- 一、社區概況 -->
             <div class="card">
               <div class="card-head">
                 <h3 class="card-title">一、社區概況</h3>
@@ -1385,13 +1383,13 @@
               </div>
             </div>
 
-            <!-- 獨立卡片：二、公設使用狀況（當月＋標題旁統計期間空格＋空白表格） -->
+            <!-- 二、公設使用狀況 -->
             <div class="card">
               <div class="card-head">
                 <div class="title-with-period">
                   <h3 class="card-title">二、公設使用狀況</h3>
                   <span style="font-size: 0.82rem; font-weight: 600; color: var(--ink-sub);">統計期間：</span>
-                  <input type="text" class="period-tag-input" data-mfield="facilityPeriod" value="${esc(cur.facilityPeriod)}" placeholder="請填寫統計週期（如：11/15~12/20）" />
+                  <input type="text" class="period-tag-input" data-mfield="facilityPeriod" value="${esc(cur.facilityPeriod)}" placeholder="自行填寫當月統計週期" />
                 </div>
                 <button class="btn no-print" data-add-row="facilityUseRows">+ 新增一列</button>
               </div>
@@ -1423,13 +1421,13 @@
               </div>
             </div>
 
-            <!-- 獨立卡片：三、信件／包裹收／領狀況（當月＋標題旁統計期間空格＋空白表格） -->
+            <!-- 三、信件／包裹收／領狀況 -->
             <div class="card">
               <div class="card-head">
                 <div class="title-with-period">
                   <h3 class="card-title">三、信件／包裹收／領狀況</h3>
                   <span style="font-size: 0.82rem; font-weight: 600; color: var(--ink-sub);">統計期間：</span>
-                  <input type="text" class="period-tag-input" data-mfield="mailPeriod" value="${esc(cur.mailPeriod)}" placeholder="請填寫統計週期（如：11/15~12/20）" />
+                  <input type="text" class="period-tag-input" data-mfield="mailPeriod" value="${esc(cur.mailPeriod)}" placeholder="自行填寫當月統計週期" />
                 </div>
                 <button class="btn no-print" data-add-row="mailLogRows">+ 新增一列</button>
               </div>
@@ -1463,7 +1461,7 @@
               </div>
             </div>
 
-            <!-- 獨立卡片：四、大公用電度數（全年度用電資訊＋空白表格） -->
+            <!-- 四、大公用電度數（全年度用電資訊） -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -1500,7 +1498,7 @@
               </div>
             </div>
 
-            <!-- 獨立卡片：五、電動車電表度數（全年度用電資訊＋空白表格） -->
+            <!-- 五、電動車電表度數（全年度用電資訊） -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -1542,7 +1540,7 @@
               </div>
             </div>
 
-            <!-- 獨立卡片：六、上個月保養維護登記（空白表格） -->
+            <!-- 六、合約廠商保養維護日期表（登記上個月資訊） -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -1579,7 +1577,7 @@
               </div>
             </div>
 
-            <!-- 獨立卡片：財務明細 -->
+            <!-- 財務明細 -->
             <div class="card">
               <div class="card-head">
                 <h3 class="card-title">財務明細</h3>
@@ -1611,7 +1609,7 @@
               </div>
             </div>
 
-            <!-- 獨立卡片：管理費收繳概況 -->
+            <!-- 管理費收繳概況 -->
             <div class="card">
               <div class="card-head">
                 <h3 class="card-title">管理費收繳概況</h3>
@@ -1647,7 +1645,7 @@
               </div>
             </div>
 
-            <!-- 獨立卡片：工作報告 -->
+            <!-- 工作報告 -->
             <div class="card">
               <div class="card-head">
                 <h3 class="card-title">工作報告</h3>
@@ -1677,7 +1675,7 @@
               </div>
             </div>
 
-            <!-- 議題討論與規約修訂／增訂並排對照 -->
+            <!-- 參、議題討論與規約修訂／增訂並排對照 -->
             <div class="card">
               <div class="card-head"><h3 class="card-title">參、議題討論與規約修訂／增訂並排對照</h3></div>
               ${cur.agendas.map((ag, i) => `
